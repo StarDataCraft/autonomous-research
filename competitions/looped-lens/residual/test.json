@@ -1,0 +1,59 @@
+{
+  "states": "f28c1576cba293260a5dc3e7950171cc2073db7787eee2dca3b446f8b2c97ec2",
+  "weights": "126364b89d802663a2987c83588cbe8ed716a3c69859946522fde37333539260",
+  "scores": {
+    "0": {
+      "macro": 0.14426809210526315,
+      "by_family": {
+        "calendar": 0.07894736842105263,
+        "hop_landmark": 0.228125,
+        "hop_person": 0.20333333333333334,
+        "math_one": 0.06666666666666667
+      },
+      "hits": 294,
+      "covered": 87,
+      "visits": [
+        2,
+        7,
+        6,
+        7,
+        16,
+        42,
+        57,
+        65,
+        68,
+        24
+      ],
+      "items": 288
+    },
+    "180": {
+      "macro": 0.6417955043859649,
+      "by_family": {
+        "calendar": 0.9894736842105263,
+        "hop_landmark": 0.484375,
+        "hop_person": 0.67,
+        "math_one": 0.42333333333333334
+      },
+      "hits": 1743,
+      "covered": 247,
+      "visits": [
+        148,
+        172,
+        166,
+        155,
+        167,
+        180,
+        192,
+        195,
+        194,
+        174
+      ],
+      "items": 288
+    }
+  },
+  "outputs": {
+    "0": "f2fb6901d5a8050d29d83bece27c8f1df61ebdc7bd2aa7af49137d27da8258d0",
+    "180": "b4b333fa1bba1e5e6993f6a98bdc32baa7099dea164ea17ea8a29594f049ebae"
+  },
+  "gain": 180
+}
