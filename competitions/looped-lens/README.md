@@ -12,6 +12,10 @@ Unzip and run `python -B demo.py` with Python 3.10 or later. The included exampl
 
 The starter's ten highest scores may include punctuation, control tokens or several variants of the same word. Lexical Lens keeps the model scores and visits fixed, skips nonlexical tokens, then retains the highest-ranked representative of each word after trimming whitespace and folding case. A static class table maps 200,058 vocabulary IDs to 133,802 groups and excludes 5,751 IDs. The [builder](build_lexical.py) uses the public tokenizer alone. This can lose information on tasks requiring symbols or partial characters.
 
+### What the additional hits mean
+
+In [a follow-up with a same-operation control](NUMERIC.md), 253 of 261 earlier misses never named the target in the ten returned lists. We tested a numeric variant on 352 new arithmetic questions. It passed 72 against 60 for Lexical Lens, yet its lift was larger when readouts were assigned to unrelated questions of the same operation kind. The previous lexical filter also showed this pattern on the two arithmetic families. Increased coverage of common numbers can raise the exact-match score. The evidence is insufficient to claim better decoding of individual intermediate values. The numeric variant remains experimental and the kit is unchanged.
+
 ### Round three · 323 previously unscored public questions
 
 | Family | Plain | Lexical Lens | Extra passes |

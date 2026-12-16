@@ -12,7 +12,7 @@ Extract the archive, then open either HTML file. The two example CSVs use differ
 
 **[Download Lexical Lens](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/lexical-lens.zip)** · [Quick start](competitions/looped-lens/KIT.md) · [Results](competitions/looped-lens/lexical.json) · [Reproduction](competitions/looped-lens/REPLAY.md)
 
-Lexical Lens uses ten token slots to show distinct words and numbers. On 323 public auxiliary questions, it passed 62 against 48 for the plain logit lens. Both passed 6/10 public practice questions. Offline replay only, with no official submission. Extract the kit and run `python -B demo.py` for a dependency-free example.
+Lexical Lens uses ten token slots to show distinct words and numbers. On 323 public auxiliary questions, it passed 62 against 48 for the plain logit lens. Both passed 6/10 public practice questions. A [follow-up control](competitions/looped-lens/NUMERIC.md) found that wider number coverage can raise arithmetic scores even with unrelated readouts. Offline replay only, with no official submission. Extract the kit and run `python -B demo.py` for a dependency-free example.
 
 ## SplitCheck · Audit your validation folds
 

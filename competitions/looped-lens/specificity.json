@@ -1,0 +1,114 @@
+{
+  "arithmetic": {
+    "plain": {
+      "counts": {
+        "math_two": [
+          17,
+          132
+        ],
+        "math_two_sd": [
+          33,
+          220
+        ]
+      },
+      "assignment": {
+        "math_two": {
+          "eligible": 132,
+          "comparisons": 2810,
+          "matched": 0.12878787878787878,
+          "mismatched": 0.021316119660555403
+        },
+        "math_two_sd": {
+          "eligible": 219,
+          "comparisons": 2632,
+          "matched": 0.1506849315068493,
+          "mismatched": 0.01917184793897123
+        }
+      }
+    },
+    "lexical": {
+      "counts": {
+        "math_two": [
+          23,
+          132
+        ],
+        "math_two_sd": [
+          37,
+          220
+        ]
+      },
+      "assignment": {
+        "math_two": {
+          "eligible": 132,
+          "comparisons": 2810,
+          "matched": 0.17424242424242425,
+          "mismatched": 0.06486841376143881
+        },
+        "math_two_sd": {
+          "eligible": 219,
+          "comparisons": 2632,
+          "matched": 0.1689497716894977,
+          "mismatched": 0.07054429588676166
+        }
+      }
+    },
+    "matched_delta": 0.031859692818596935,
+    "mismatched_delta": 0.047462371024336925
+  },
+  "lexical": {
+    "plain": {
+      "counts": {
+        "math_two": [
+          6,
+          80
+        ],
+        "math_two_sd": [
+          13,
+          80
+        ]
+      },
+      "assignment": {
+        "math_two": {
+          "eligible": 80,
+          "comparisons": 990,
+          "matched": 0.075,
+          "mismatched": 0.008884803921568627
+        },
+        "math_two_sd": {
+          "eligible": 80,
+          "comparisons": 360,
+          "matched": 0.1625,
+          "mismatched": 0.024166666666666666
+        }
+      }
+    },
+    "lexical": {
+      "counts": {
+        "math_two": [
+          13,
+          80
+        ],
+        "math_two_sd": [
+          18,
+          80
+        ]
+      },
+      "assignment": {
+        "math_two": {
+          "eligible": 80,
+          "comparisons": 990,
+          "matched": 0.1625,
+          "mismatched": 0.09141921191553545
+        },
+        "math_two_sd": {
+          "eligible": 80,
+          "comparisons": 360,
+          "matched": 0.225,
+          "mismatched": 0.13
+        }
+      }
+    },
+    "matched_delta": 0.07500000000000001,
+    "mismatched_delta": 0.09418387066365008
+  }
+}
