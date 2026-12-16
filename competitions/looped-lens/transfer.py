@@ -47,13 +47,17 @@ def evaluate(cache, rows, raw, tok, method, visits, query):
     states=torch.stack([transform(method,r[v],blocks(r,v),query)
                         for r in raw for v in visits])
     ids=predict(cache,states,method in ['clean','clip','native','late']).view(len(rows),len(visits),10)
+    return judge(rows,tok,ids,visits,FAMILIES)
+
+
+def judge(rows,tok,ids,visits,families):
     per_family={}
     passed=set()
     with TemporaryDirectory() as tmp:
         d=Path(tmp)
         (d/'private').mkdir()
         (d/'inputs').mkdir()
-        for family in FAMILIES:
+        for family in families:
             indices=[j for j,(r,q) in enumerate(rows) if q['family']==family]
             items=[dict(rows[i][1],task_type='Public retrieval',rules='') for i in indices]
             (d/'private/questions.jsonl').write_text(''.join(json.dumps(q)+'\n' for q in items))
