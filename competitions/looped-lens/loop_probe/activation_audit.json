@@ -1,0 +1,26 @@
+{
+  "activation_sha256": "5380b99d61f4dcc80347009586d1f5d06581524baf76290945bc1b0958fd5c56",
+  "unique_rows": 5029,
+  "visits": [
+    9,
+    13,
+    17,
+    21,
+    25,
+    29,
+    33,
+    37,
+    41,
+    47
+  ],
+  "checks": [
+    "full token sequence",
+    "last-token position",
+    "loop resets",
+    "finite",
+    "distinct raw states"
+  ],
+  "train": "868102eebfc026b5cfdcdca1fb8dab19617a560e8ef5e0c72a71fe269a9b0249",
+  "dev": "7ce07c4fda1da373167b5c215b1c10af132c3ff00e86907dde2b27787a9db12f",
+  "test": "f869f1f247fe65866b217231fc3ef53ec440e70d5555877099199c6dab9810c9"
+}
