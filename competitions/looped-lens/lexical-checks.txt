@@ -1,0 +1,6 @@
+  packaged 2 files, 0.3 MB
+Official function loader, manifest and archive passed
+Full tokenizer round trip passed for 200058 IDs
+Adversarial top 128 fallback and variant priority passed
+Full CPU output head passed 20 callbacks on ten cached practice states
+Generated module SHA256 22e7e39349cac13cfefa060ccb17a0c904bf8dcf0108f15b231c3988bf8744f5

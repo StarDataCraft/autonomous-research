@@ -1,0 +1,130 @@
+{
+  "split": "lexical",
+  "visits": [
+    12,
+    24,
+    34,
+    35,
+    36,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "rows_sha256": "32b0d00eb1660c165a7f3e701162ac72f22f423ec2ce0366e8583cacac24cdd8",
+  "counts": {
+    "plain": {
+      "math_two": [
+        6,
+        80
+      ],
+      "math_steps": [
+        0,
+        62
+      ],
+      "mind": [
+        1,
+        62
+      ],
+      "typo": [
+        28,
+        39
+      ],
+      "math_two_sd": [
+        13,
+        80
+      ]
+    },
+    "lexical": {
+      "math_two": [
+        13,
+        80
+      ],
+      "math_steps": [
+        1,
+        62
+      ],
+      "mind": [
+        1,
+        62
+      ],
+      "typo": [
+        29,
+        39
+      ],
+      "math_two_sd": [
+        18,
+        80
+      ]
+    }
+  },
+  "paired": {
+    "lexical": {
+      "math_two": {
+        "gains": 7,
+        "losses": 0,
+        "both": 6,
+        "neither": 67
+      },
+      "math_steps": {
+        "gains": 1,
+        "losses": 0,
+        "both": 0,
+        "neither": 61
+      },
+      "mind": {
+        "gains": 0,
+        "losses": 0,
+        "both": 1,
+        "neither": 61
+      },
+      "typo": {
+        "gains": 1,
+        "losses": 0,
+        "both": 28,
+        "neither": 10
+      },
+      "math_two_sd": {
+        "gains": 5,
+        "losses": 0,
+        "both": 13,
+        "neither": 62
+      }
+    }
+  },
+  "macro": {
+    "plain": 0.1943155500413565,
+    "lexical": 0.23266956162117453
+  },
+  "selected": "lexical",
+  "uncertainty": {
+    "method": "lexical",
+    "macro_delta": 0.038354011579818034,
+    "paired_bootstrap_95": [
+      0.02,
+      0.060001550868486325
+    ],
+    "family_delta": {
+      "math_two": 0.0875,
+      "math_steps": 0.016129032258064516,
+      "mind": 0.0,
+      "typo": 0.02564102564102564,
+      "math_two_sd": 0.0625
+    },
+    "omit_one_family_delta": {
+      "math_two": 0.02606751447477254,
+      "math_steps": 0.04391025641025641,
+      "mind": 0.04794251447477254,
+      "typo": 0.04153225806451613,
+      "math_two_sd": 0.03231751447477254
+    },
+    "advance": true,
+    "seed": 20261216,
+    "replicates": 10000
+  },
+  "practice": {
+    "plain": 0.6,
+    "lexical": 0.6
+  }
+}
