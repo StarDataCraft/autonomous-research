@@ -2,6 +2,10 @@
 
 A collection of working tools and reproducible experiments for applied machine learning.
 
+**[Download both offline apps and examples (.zip)](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/downloads/validation-tools.zip)** · [SHA-256](downloads/SHA256SUMS)
+
+Extract the archive, then open either HTML file. The two example CSVs use different datasets. For individual HTML links below, save the file locally if your browser displays source text.
+
 ## SplitCheck · Audit your validation folds
 
 **[Download SplitCheck](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/splitcheck/index.html)** · [Example CSV](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/splitcheck/example.csv) · [Results](splitcheck/)
