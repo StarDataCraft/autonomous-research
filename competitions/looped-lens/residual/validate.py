@@ -50,6 +50,10 @@ def check(cache):
         overlap.append(len(set(out)&set(ids[0,j])))
     assert min(overlap)>=9,overlap
     print('Full vocabulary CLI vs replay, first development item, per-visit top-ten overlap',overlap)
+    first = inspect(raw[0,0],VISITS[0],'merge',cache)['token_ids'][0]
+    original = np.load(cache/'residual'/'dev-0.npy',allow_pickle=False)[0,0]
+    assert len(set(first))==10 and first[0]==original[0]
+    print('Merged decoder returned ten distinct IDs with original first choice.')
     for split in ['audit','transfer','lexical','test']:
         detail = json.loads((HERE/(split+'_scores.json')).read_text())
         primary = detail['primary']

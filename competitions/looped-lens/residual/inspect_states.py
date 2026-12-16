@@ -13,6 +13,7 @@ from compare import restore
 from decode import logits
 from nonlinear import read
 from translate import translate
+from merge import merge
 from collect_data import VISITS
 from retrieve import load_entry
 from fit_map import head
@@ -25,7 +26,7 @@ def inspect(h,visit,model,cache=None):
         h = h.unsqueeze(0)
     if h.ndim!=2 or not len(h) or h.shape[1]!=2304 or not h.is_floating_point() or not h.isfinite().all():
         raise ValueError('Expected [2304] or [N,2304] finite floating point input')
-    if model!='translator':
+    if model not in ['translator','merge']:
         bank = restore(model)
         scores = (logits if model=='ridge' else read)(bank,h,visit)
         return dict(decimal_values=bank['values'][scores.topk(5).indices].tolist())
@@ -39,7 +40,11 @@ def inspect(h,visit,model,cache=None):
     for batch in h.float().split(128):
         z = (scale*batch*torch.rsqrt(batch.square().mean(-1,keepdim=True)+1e-6)).bfloat16()
         scores = (translate(bank,batch,z,visit,gain) @ w.T).float()
-        ids.extend(lens.select(s) for s in scores)
+        corrected = [lens.select(s) for s in scores]
+        if model=='merge':
+            original = [lens.select(s) for s in (z @ w.T).float()]
+            corrected = [merge(a,b,lens.classes()) for a,b in zip(original,corrected)]
+        ids.extend(corrected)
     return dict(token_ids=ids)
 
 
@@ -47,7 +52,7 @@ if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('file',type=Path,help='Local safetensors file containing h')
     p.add_argument('--visit',type=int,required=True)
-    p.add_argument('--model',choices=['ridge','linear','nonlinear','translator'],required=True)
+    p.add_argument('--model',choices=['ridge','linear','nonlinear','translator','merge'],required=True)
     p.add_argument('--cache',type=Path)
     args = p.parse_args()
     torch.set_num_threads(2)

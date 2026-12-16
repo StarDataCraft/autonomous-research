@@ -2,4 +2,5 @@ Three probe variants passed batched and single-item checks at all ten visits.
 Rejected invalid width, integer and non-finite fixtures.
 Validated SHA-256, token bounds and unique lists across five replay sets.
 Full vocabulary CLI vs replay, first development item, per-visit top-ten overlap [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+Merged decoder returned ten distinct IDs with original first choice.
 Paired totals and per-family counts agree.

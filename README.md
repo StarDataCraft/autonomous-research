@@ -10,6 +10,12 @@ Extract the archive, then open either HTML file. The two example CSVs use differ
 
 [Looped Lens Challenge · Phase 2](competitions/looped-lens/) · [Hugging Face leaderboard](https://huggingface.co/spaces/NDIF/looped-lens-challenge)
 
+**[Residual Lens · Testing unseen targets](competitions/looped-lens/residual/)**
+
+[Download the offline Chinese report](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/residual/report.html) · [Results and trained decoders](competitions/looped-lens/residual/) · [Run on local states](competitions/looped-lens/residual/inspect_states.py)
+
+A rank-128 decoder trained on 7,942 examples improved local passes from 88 to 109 on 216 questions from eleven held-out families. On 190 additional prompts, translation and a merged ranking both passed 82 versus 70 for the original. Both lost ground on previously unseen target words. The original remains the candidate. No official score.
+
 **[Loop Probe](competitions/looped-lens/loop_probe/)** · [Download probes, report and control questions](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/loop_probe/loop-probe.zip)
 
 Can a linear decoder distinguish two intermediate values when the final answer is held fixed? Ten trained probes cover three passes and a late comparison. The selected probe assigned 63/91 pairs correctly, with both independent predictions correct on 5/91. The offline kit also includes 768 new pairs awaiting inference. Open `report.html` after extracting.

@@ -4,6 +4,12 @@
 
 [Phase 2 rules](https://ndif.us/looped-lens-challenge/) · [Leaderboard on Hugging Face](https://huggingface.co/spaces/NDIF/looped-lens-challenge) · [Current lens source](lexical_template.py) · [Validation log](lexical-checks.txt)
 
+## Residual Lens · Testing unseen targets
+
+[Download the offline Chinese report](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/residual/report.html) · [Results and trained decoders](residual/) · [Run on local states](residual/inspect_states.py)
+
+A rank-128 decoder trained on 7,942 examples improved local passes from 88 to 109 on 216 questions from eleven held-out families. On 190 additional prompts, translation and a merged ranking both passed 82 versus 70 for the original. Both lost ground on previously unseen target words. The original remains the candidate. No official score.
+
 ## Loop Probe · Matched arithmetic controls
 
 [Download ten trained probes and the interactive report](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/loop_probe/loop-probe.zip) · [Study, controls and limitations](loop_probe/) · [New paired dataset](loop_probe/controls/pairs.csv)
