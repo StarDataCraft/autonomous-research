@@ -55,6 +55,8 @@ def select(root):
         questions = [json.loads(line) for line in (root / name).read_text().splitlines()]
         count = 0
         for q in ordered(questions):
+            if not q["license"].startswith("MIT"):
+                continue
             if q['id'] in ids or q['model_input'] in seen:
                 continue
             r = mapping[family, q['id']]
