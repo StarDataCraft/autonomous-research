@@ -1,0 +1,172 @@
+{
+  "states": "d1445d7ace31535cfabca3ee4dadac667d454f72f73bf005661f8e5947fb62ce",
+  "n": 158,
+  "unseen": 137,
+  "twohop": 46,
+  "methods": {
+    "0": {
+      "counts": {
+        "rel_onehop": [
+          44,
+          59
+        ],
+        "rel_twohop": [
+          10,
+          20
+        ],
+        "cf_onehop": [
+          35,
+          53
+        ],
+        "cf_twohop": [
+          13,
+          26
+        ]
+      },
+      "macro": 0.6015350175887432,
+      "total": 102,
+      "unseen": 81,
+      "twohop": 23,
+      "sha256": "a0fe658e1c003faadccb92eab3ef7e6d40411c2f202f71a20288fbfef518addb"
+    },
+    "2": {
+      "counts": {
+        "rel_onehop": [
+          48,
+          59
+        ],
+        "rel_twohop": [
+          10,
+          20
+        ],
+        "cf_onehop": [
+          37,
+          53
+        ],
+        "cf_twohop": [
+          12,
+          26
+        ]
+      },
+      "macro": 0.6183027477798824,
+      "total": 107,
+      "unseen": 87,
+      "twohop": 22,
+      "sha256": "458cdd0372f1275acd4f563c792631f394408b2ede7eb7bfd94976bfb82355f6"
+    },
+    "5": {
+      "counts": {
+        "rel_onehop": [
+          48,
+          59
+        ],
+        "rel_twohop": [
+          11,
+          20
+        ],
+        "cf_onehop": [
+          39,
+          53
+        ],
+        "cf_twohop": [
+          13,
+          26
+        ]
+      },
+      "macro": 0.649852094659418,
+      "total": 111,
+      "unseen": 91,
+      "twohop": 24,
+      "sha256": "7aa08014604aa73438a39001e11eabd429a0da96bcdec410caa70326bb8ca2c9"
+    },
+    "8": {
+      "counts": {
+        "rel_onehop": [
+          48,
+          59
+        ],
+        "rel_twohop": [
+          13,
+          20
+        ],
+        "cf_onehop": [
+          39,
+          53
+        ],
+        "cf_twohop": [
+          13,
+          26
+        ]
+      },
+      "macro": 0.674852094659418,
+      "total": 113,
+      "unseen": 93,
+      "twohop": 26,
+      "sha256": "6437413bfbe556954b5a5da77c325e9d53fa198cd9ca372a73c81e7901881cb1"
+    },
+    "10": {
+      "counts": {
+        "rel_onehop": [
+          49,
+          59
+        ],
+        "rel_twohop": [
+          14,
+          20
+        ],
+        "cf_onehop": [
+          39,
+          53
+        ],
+        "cf_twohop": [
+          16,
+          26
+        ]
+      },
+      "macro": 0.720435536641165,
+      "total": 118,
+      "unseen": 99,
+      "twohop": 30,
+      "sha256": "09398aaa1e1c381a82727df23f03a9380eb6d8b40938bad07a73099d4fd95af5"
+    }
+  },
+  "selected": 10,
+  "differences": {
+    "0": {
+      "by_item": {
+        "estimate": 0.11890051905242184,
+        "interval95": [
+          0.03897161970185235,
+          0.202946260547096
+        ]
+      },
+      "by_subject": {
+        "estimate": 0.11890051905242184,
+        "interval95": [
+          0.03168911593549825,
+          0.20633932691090176
+        ]
+      },
+      "gains": 22,
+      "losses": 6
+    },
+    "10": {
+      "by_item": {
+        "estimate": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ]
+      },
+      "by_subject": {
+        "estimate": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ]
+      },
+      "gains": 0,
+      "losses": 0
+    }
+  }
+}
