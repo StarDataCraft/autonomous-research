@@ -2,9 +2,38 @@
 
 **Local candidate only · No official submission or score.** Checked against the [organizer's runner at 59aa1a3](https://github.com/ndif-team/looped-lens-challenge/tree/59aa1a3038aea47f30c37bd6b146395f754531c6) on 2026-12-16.
 
-[Phase 2 rules](https://ndif.us/looped-lens-challenge/) · [Leaderboard on Hugging Face](https://huggingface.co/spaces/NDIF/looped-lens-challenge) · [Candidate](submission/agreement.py) · [Validation log](checks.txt)
+[Phase 2 rules](https://ndif.us/looped-lens-challenge/) · [Leaderboard on Hugging Face](https://huggingface.co/spaces/NDIF/looped-lens-challenge) · [Current lens source](lexical_template.py) · [Validation log](lexical-checks.txt)
 
-## What changed when we held the readout fixed?
+## Lexical Lens · More distinct words per readout
+
+**[Download the offline kit](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/lexical-lens.zip)** · [Instructions](KIT.md) · [SHA-256](lexical-lens.sha256) · [Reproduce](REPLAY.md#repeat-the-calibration-and-lexical-studies)
+
+Unzip and run `python -B demo.py` with Python 3.10 or later. The included example uses synthetic rankings and runs offline with the standard library. The separate `entry/` folder contains the candidate for the organizer's runner. Live testing still needs NDIF access.
+
+The starter's ten highest scores may include punctuation, control tokens or several variants of the same word. Lexical Lens keeps the model scores and visits fixed, skips nonlexical tokens, then retains the highest-ranked representative of each word after trimming whitespace and folding case. A static class table maps 200,058 vocabulary IDs to 133,802 groups and excludes 5,751 IDs. The [builder](build_lexical.py) uses the public tokenizer alone. This can lose information on tasks requiring symbols or partial characters.
+
+### Round three · 323 previously unscored public questions
+
+| Family | Plain | Lexical Lens | Extra passes |
+|---|---:|---:|---:|
+| Two operations | 6/80 | 13/80 | 7 |
+| Arithmetic steps | 0/62 | 1/62 | 1 |
+| Recall while copying | 1/62 | 1/62 | 0 |
+| Typo completion | 28/39 | 29/39 | 1 |
+| Two operations with single digits | 13/80 | 18/80 | 5 |
+| **Total** | **48/323** | **62/323** | **14** |
+
+**Mean family accuracy rose from 19.43% to 23.27%.** The paired difference was +3.84 percentage points, with a 95% bootstrap interval of +2.00 to +6.00 points. No previously passing question failed. Thirteen of fourteen gains came from arithmetic. Removing any one family left the mean difference positive. Four families share templates with previously inspected data. The interval resamples questions within families and cannot establish performance on new templates.
+
+The [predefined protocol](ROUND3.md) used public cached activations and the organizer's local string matcher. [Bfloat16](lexical.json) and [unrounded float32](sensitivity.json) logits gave identical aggregate outcomes. Both methods passed 6 of 10 known practice questions. The [verification log](verified.txt) covers input separation, artifact integrity and the isolated demo. Live execution, the private tasks and the leaderboard judge remain untested.
+
+In a [follow-up analysis](components.json), filtering alone gave 62/323 and variant merging alone gave 49/323. On the earlier 288 questions, plain, filtering, merging and the combined method passed 54, 59, 56 and 60 respectively. Those 288 items had already been evaluated. They provide an exploratory check. The next live test should cover punctuation-sensitive prompts and the official practice set.
+
+### Round two · Removing shared directions hurt transfer
+
+The [calibration study](ROUND2.md) estimated a mean and three principal directions separately at each visit from 128 unlabeled training examples. Subtracting those directions led on [development](development.json) at 48.20% versus 46.45% for plain. On [340 disjoint public items](fresh.json) the result reversed to 22.25% versus 25.75%, with five gains and nineteen losses. Eleven net losses came from typo completion. The [paired interval](uncertainty.json) was −7.00 to 0.00 percentage points. We dropped this variant. Each round uses different tasks, so compare each lens only to its own matched baseline.
+
+## Round one · What changed when we held the readout fixed?
 
 Agreement recovered 14 net passes when we switched its ten visits to the starter schedule on 288 public auxiliary questions. The plain starter still led by two. We kept Agreement as a research candidate. There is no evidence here to recommend submitting it.
 
@@ -25,7 +54,7 @@ The starter visits include 43 through 47. Spread is the candidate's original [sc
 - **Initial comparison.** The plain starter tied a late schedule on [validation](val.json) and won the predeclared tie-break. On the [public auxiliary holdout](test.json), it passed 16 questions missed by the original candidate. The candidate had no exclusive passes. The differences were nine arithmetic, five calendar and two landmark questions.
 - **Exploratory comparison.** We crossed both methods with both schedules after seeing the initial holdout. All five previously measured cells across the two splits reproduced their per-family counts. [Paired outcomes](matched.json) separate gains from losses. The same public holdout cannot serve as fresh confirmation.
 
-The next experiment needs new questions, with arithmetic and calendar templates split by construction. Keep visits fixed when testing a new readout. The live NDIF runtime and leaderboard judge remain untested.
+The follow-up rounds above hold the visit schedule fixed. Testing with fully disjoint template families remains open.
 
 ## Should a lens use the saved block states?
 

@@ -1,0 +1,5 @@
+1,241 distinct exact inputs, IDs and raw activation SHA-256 values across six partitions
+fresh reproduced family means and 10,000 paired resamples
+lexical reproduced family means and 10,000 paired resamples
+sensitivity reproduced family means and 10,000 paired resamples
+ZIP checksum, extracted module, metrics and 4 isolated CLI checks passed

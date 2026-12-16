@@ -12,12 +12,18 @@ from transfer import judge, macro
 from uncertainty import summarize
 
 
-def rank(states, scale, head, lens):
+def rank(states, scale, head, lens, unrounded=False):
     x = states.flatten(0, 1).float()
     x = (scale * x * torch.rsqrt(x.square().mean(-1, keepdim=True) + 1e-6)).bfloat16()
     base, clean = [], []
     for batch in x.split(256):
-        logits = (batch @ head.T).float()
+        if unrounded:
+            logits = torch.empty(len(batch), len(head))
+            for i in range(0, len(head), 16384):
+                weights = head[i:i+16384].float()
+                logits[:, i:i+len(weights)] = batch.float() @ weights.T
+        else:
+            logits = (batch @ head.T).float()
         initial = logits.topk(10).indices
         base.append(initial)
         clean.extend(lens.select(row) for row in logits)
@@ -28,7 +34,7 @@ def rank(states, scale, head, lens):
 
 
 @torch.no_grad()
-def run(cache, upstream, entry):
+def run(cache, upstream, entry, unrounded=False):
     sys.path[:0] = [str(entry), str(upstream)]
     from runner.lens import load_entry, load_lens
     import lexical_lens
@@ -41,7 +47,7 @@ def run(cache, upstream, entry):
     scale = tensor(cache / 'norm.weight-0000000000.bin').float()
     head = torch.cat([tensor(p) for p in sorted(cache.glob('unembed.weight-*.bin'))])
     head = head.view(201024, 2304)[:200058]
-    tokens = rank(raw[:,visits], scale, head, lexical_lens)
+    tokens = rank(raw[:,visits], scale, head, lexical_lens, unrounded)
     counts, passes = {}, {}
     for key, ids in tokens.items():
         counts[key], passes[key] = judge(rows, tok, ids, visits, TASKS)
@@ -53,12 +59,15 @@ def run(cache, upstream, entry):
                   macro={m:macro(c) for m,c in counts.items()}, selected='lexical')
     result['uncertainty'] = summarize(result)
     tok, qs, practice, _, _ = load(cache)
-    extra = rank(practice[:,visits], scale, head, lexical_lens)
+    extra = rank(practice[:,visits], scale, head, lexical_lens, unrounded)
     result['practice'] = {m:score(cache, tok, qs, v, visits)[0] for m,v in extra.items()}
     assert result['practice']['plain'] == 0.6
     print(result['practice'], result['uncertainty'])
-    (HERE / 'lexical.json').write_text(json.dumps(result,indent=2)+'\n')
+    target = 'sensitivity.json' if unrounded else 'lexical.json'
+    (HERE / target).write_text(json.dumps(result,indent=2)+'\n')
 
 
 if __name__ == '__main__':
-    run(*(Path(arg).resolve() for arg in sys.argv[1:]))
+    if len(sys.argv) not in (4,5) or (len(sys.argv) == 5 and sys.argv[-1] != '--unrounded'):
+        raise SystemExit('usage: round3.py CACHE UPSTREAM ENTRY [--unrounded]')
+    run(*(Path(arg).resolve() for arg in sys.argv[1:4]), unrounded=len(sys.argv) == 5)

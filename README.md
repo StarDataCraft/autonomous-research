@@ -10,7 +10,9 @@ Extract the archive, then open either HTML file. The two example CSVs use differ
 
 [Looped Lens Challenge · Phase 2](competitions/looped-lens/) · [Hugging Face leaderboard](https://huggingface.co/spaces/NDIF/looped-lens-challenge)
 
-**Offline research · No official submission.** On 288 public auxiliary questions, Agreement passed 38 with its original visits and 52 with the starter visits. The plain starter passed 54. [Explore the paired results offline](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/report.html) · [Reproduce the experiment](competitions/looped-lens/REPLAY.md)
+**[Download Lexical Lens](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/lexical-lens.zip)** · [Quick start](competitions/looped-lens/KIT.md) · [Results](competitions/looped-lens/lexical.json) · [Reproduction](competitions/looped-lens/REPLAY.md)
+
+Lexical Lens uses ten token slots to show distinct words and numbers. On 323 public auxiliary questions, it passed 62 against 48 for the plain logit lens. Both passed 6/10 public practice questions. Offline replay only, with no official submission. Extract the kit and run `python -B demo.py` for a dependency-free example.
 
 ## SplitCheck · Audit your validation folds
 

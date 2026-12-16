@@ -49,3 +49,28 @@ Question IDs, tokenization and exact input strings are checked. No exact input o
 [matched.py](matched.py) recomputes all four combinations and checks every overlapping count against the initial results. The matched study comes after the frozen test, so it is exploratory. [report.py](report.py) builds a self-contained HTML comparison from the aggregates alone. It needs only Python's standard library. The [six custom examples](extra_questions.py) were validated by the official input loader using a tokenizer adapter, including a deliberate mismatch as a negative control. See the [validation log](smoke.txt). No custom question has yet run through NDIF.
 
 For the optional offline browser check, install Python Playwright and provide Chromium at `/usr/bin/chromium`. Run `python check_report.py` from this folder. The check exercises the split selector and verifies all displayed percentages at phone and desktop widths.
+
+## Repeat the calibration and lexical studies
+
+Run the earlier cache and audit steps first. Continue in the same folder, with the same `CACHE` and `UPSTREAM`. Keep the 128 reference items and both new evaluation sets outside the repository. NumPy 2.3.5 was used for stratified resampling. The kit ships with a ready-built entry. Building it again needs an empty destination.
+
+```bash
+python -B fetch_round2.py "$CACHE"
+python -B round2.py "$CACHE" "$UPSTREAM" val
+python -B round2.py "$CACHE" "$UPSTREAM" fresh
+python -B uncertainty.py
+python -B fetch_round3.py "$CACHE"
+export ENTRY="$CACHE/lexical-entry"
+python -B build_lexical.py "$CACHE" "$ENTRY"
+python -B check_lexical.py "$CACHE" "$UPSTREAM" "$ENTRY"
+python -B round3.py "$CACHE" "$UPSTREAM" "$ENTRY"
+python -B round3.py "$CACHE" "$UPSTREAM" "$ENTRY" --unrounded
+python -B dissect.py "$CACHE" "$UPSTREAM" "$ENTRY"
+python -B verify_rounds.py "$CACHE"
+```
+
+The new studies use native CPU bfloat16 matrix multiplication, with the same vocabulary and normalizer as the initial replay. The original starter's four development counts and four earlier holdout counts reproduced. The sensitivity run casts the same bfloat16 operands to float32 and keeps logits in float32 for ranking. It does not change the tokenizer or the lens. GPU tie handling and the remote judge may differ.
+
+The [builder](build_lexical.py) can also run independently. It needs Python and tokenizers, and downloads only the pinned tokenizer if absent. The integer table records a class identifier for each vocabulary ID and uses -1 for excluded tokens. The generated module decodes this fixed binary array with standard-library functions. It loads no remote code. Differences in Unicode versions or compression libraries may affect binary reproducibility. Compare the [class table digest](build-checks.txt) and [module digest](lexical-checks.txt).
+
+To rebuild the release, supply the original Apache License 2.0 text. On Debian the command is `python -B package_kit.py "$ENTRY" /usr/share/common-licenses/Apache-2.0`. This writes the archive and checksum in the current project folder. The verifier checks that the archived metrics match the replay, so keep the original JSON if using a different numerical backend.
