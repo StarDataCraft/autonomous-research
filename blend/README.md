@@ -35,6 +35,9 @@ Run inside this directory with Node and Python (versions in results.txt for NumP
 
 ```sh
 node check.cjs
+node property-check.cjs
 python experiment.py
 python smoke.py
 ```
+
+The seeded property check compares four-column pooled RMSE against an independently written formula across 120 synthetic datasets with uneven folds, and checks row-order invariance. It does not establish that input predictions are leak-free.
