@@ -24,6 +24,9 @@ python fetch_transfer.py "$CACHE"
 python audit.py "$CACHE"
 python transfer.py "$CACHE" "$UPSTREAM" val
 python transfer.py "$CACHE" "$UPSTREAM" test
+python matched.py "$CACHE" "$UPSTREAM"
+python report.py
+python smoke.py "$CACHE" "$UPSTREAM"
 python extra_questions.py "$CACHE" "$CACHE/custom"
 ```
 
@@ -40,3 +43,7 @@ Question IDs, tokenization and exact input strings are checked. No exact input o
 ## Remaining external checks
 
 [Registration and access](https://ndif.us/looped-lens-challenge/) are separate from this experiment. Once authorized, use the official checkout and its locked environment for the practice run, with `LENS_EVAL_JUDGE=string-match`. Run the original smoke questions prepared above as well. The official local runner still requires NDIF inference. Verify the current rules, account admission and team name, and obtain approval for the entry and MIT publication terms before any actual submission.
+
+## Reading the follow-up
+
+[matched.py](matched.py) recomputes all four combinations and checks every overlapping count against the initial results. The matched study comes after the frozen test, so it is exploratory. [report.py](report.py) builds a self-contained HTML comparison from the aggregates alone. It needs only Python's standard library. The [six custom examples](extra_questions.py) were validated by the official input loader using a tokenizer adapter, including a deliberate mismatch as a negative control. See the [validation log](smoke.txt). No custom question has yet run through NDIF.

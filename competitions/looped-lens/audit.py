@@ -47,9 +47,9 @@ def audit(root):
     # Include only bytes actually needed to replay these comparisons.
     for name,files in [
         ('model', sorted(root.glob('*.bin'))+[root/'tokenizer.json']),
-        ('practice', [root/k/'questions.jsonl' for k in ['inputs','private']]+
+        ('practice', [root/'items.json']+[root/k/'questions.jsonl' for k in ['inputs','private']]+
          [root/str(i)/k for i in range(10) for k in ('raw','top_ids','final')]),
-        ('transfer',sorted(root.glob('*/*.bin'))+sorted(root.glob('*/*.jsonl')))]:
+        ('transfer',sorted(root.glob('*/*.bin'))+sorted(root.glob('*/*.jsonl'))+sorted(root.glob('*/transfer.json')))]:
         h=hashlib.sha256()
         for f in files:
             h.update(str(f.relative_to(root)).encode()+b'\0')

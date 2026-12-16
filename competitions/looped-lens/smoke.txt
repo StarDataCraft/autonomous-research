@@ -1,0 +1,3 @@
+6 questions prepared. No model inference performed.
+Official loader accepted all six inputs with the local tokenizer adapter.
+Negative control passed. The mismatched read token was rejected.

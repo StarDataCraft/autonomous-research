@@ -3,5 +3,5 @@ val 152 unique public inputs checked
 test 288 unique public inputs checked
 No exact input or ID overlap between the three sets
 model combined SHA-256 cf9216948c88038dcf0f07ea605710e492d83828010aa4607edabb827c2958eb
-practice combined SHA-256 256ff43260350af4e466f15df829e5d664ccb96fafa932e003c84350d0ac10e6
-transfer combined SHA-256 a2cbfd636d4914b0341155f31243d12db7a53264b24dcdf095ad698a0787fe76
+practice combined SHA-256 40488343aa3f02d22c57e1711d4666bffe4dfbc79c1647cbc87a4589acafb2f3
+transfer combined SHA-256 273580ffe8df272a08c983187e2c0524cf35fe7c5a4034431af9a22f39a2df42
