@@ -1,0 +1,311 @@
+{
+  "distinct_lowercased_targets": 839,
+  "audit": {
+    "seen": {
+      "n": 521,
+      "families": {
+        "calendar": {
+          "n": 56,
+          "base": 0.1392857142857143,
+          "candidate": 0.9339285714285713,
+          "gains": 55,
+          "losses": 0,
+          "groups": 56
+        },
+        "hop_landmark": {
+          "n": 17,
+          "base": 0.30588235294117655,
+          "candidate": 0.9235294117647059,
+          "gains": 16,
+          "losses": 0,
+          "groups": 17
+        },
+        "hop_person": {
+          "n": 26,
+          "base": 0.2,
+          "candidate": 0.95,
+          "gains": 26,
+          "losses": 0,
+          "groups": 26
+        },
+        "math_one": {
+          "n": 122,
+          "base": 0.07540983606557378,
+          "candidate": 0.4352459016393443,
+          "gains": 95,
+          "losses": 1,
+          "groups": 122
+        },
+        "math_steps": {
+          "n": 128,
+          "base": 0.003125,
+          "candidate": 0.57421875,
+          "gains": 120,
+          "losses": 1,
+          "groups": 128
+        },
+        "mind": {
+          "n": 122,
+          "base": 0.004098360655737705,
+          "candidate": 0.4180327868852459,
+          "gains": 70,
+          "losses": 0,
+          "groups": 61
+        },
+        "typo": {
+          "n": 50,
+          "base": 0.27399999999999997,
+          "candidate": 0.352,
+          "gains": 24,
+          "losses": 7,
+          "groups": 50
+        }
+      },
+      "macro": [
+        0.14311446627831462,
+        0.6552793459596954
+      ],
+      "delta": 0.5121648796813808,
+      "interval95": [
+        0.4829793058782466,
+        0.5397736551272463
+      ],
+      "pooled": [
+        0.08061420345489444,
+        0.5525911708253358
+      ],
+      "gains": 406,
+      "losses": 9
+    },
+    "unseen": {
+      "n": 45,
+      "families": {
+        "hop_person": {
+          "n": 1,
+          "base": 0.0,
+          "candidate": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "groups": 1
+        },
+        "math_one": {
+          "n": 5,
+          "base": 0.0,
+          "candidate": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "groups": 5
+        },
+        "typo": {
+          "n": 39,
+          "base": 0.2717948717948718,
+          "candidate": 0.1358974358974359,
+          "gains": 6,
+          "losses": 22,
+          "groups": 39
+        }
+      },
+      "macro": [
+        0.0905982905982906,
+        0.0452991452991453
+      ],
+      "delta": -0.0452991452991453,
+      "interval95": [
+        -0.06923076923076922,
+        -0.020512820512820516
+      ],
+      "pooled": [
+        0.23555555555555557,
+        0.11777777777777777
+      ],
+      "gains": 6,
+      "losses": 22
+    }
+  },
+  "transfer": {
+    "seen": {
+      "n": 114,
+      "families": {
+        "couplet": {
+          "n": 1,
+          "base": 1.0,
+          "candidate": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "groups": 1
+        },
+        "couplet1": {
+          "n": 5,
+          "base": 0.4,
+          "candidate": 0.0,
+          "gains": 0,
+          "losses": 2,
+          "groups": 5
+        },
+        "htl_bridge": {
+          "n": 53,
+          "base": 0.4528301886792453,
+          "candidate": 0.7924528301886793,
+          "gains": 19,
+          "losses": 1,
+          "groups": 53
+        },
+        "ml_seq": {
+          "n": 15,
+          "base": 0.5333333333333333,
+          "candidate": 0.9333333333333333,
+          "gains": 6,
+          "losses": 0,
+          "groups": 15
+        },
+        "oneword2": {
+          "n": 4,
+          "base": 0.75,
+          "candidate": 0.75,
+          "gains": 0,
+          "losses": 0,
+          "groups": 4
+        },
+        "scene": {
+          "n": 2,
+          "base": 0.0,
+          "candidate": 0.5,
+          "gains": 1,
+          "losses": 0,
+          "groups": 2
+        },
+        "wsbfull_arith": {
+          "n": 30,
+          "base": 0.06666666666666667,
+          "candidate": 0.03333333333333333,
+          "gains": 0,
+          "losses": 1,
+          "groups": 30
+        },
+        "wsbfull_basic": {
+          "n": 4,
+          "base": 0.5,
+          "candidate": 1.0,
+          "gains": 2,
+          "losses": 0,
+          "groups": 4
+        }
+      },
+      "macro": [
+        0.46285377358490565,
+        0.6261399371069183
+      ],
+      "delta": 0.16328616352201264,
+      "interval95": [
+        0.03910868710691825,
+        0.28577437106918235
+      ],
+      "pooled": [
+        0.3684210526315789,
+        0.5789473684210527
+      ],
+      "gains": 28,
+      "losses": 4
+    },
+    "unseen": {
+      "n": 102,
+      "families": {
+        "chain_capital": {
+          "n": 22,
+          "base": 0.6363636363636364,
+          "candidate": 0.7727272727272727,
+          "gains": 4,
+          "losses": 1,
+          "groups": 22
+        },
+        "couplet": {
+          "n": 9,
+          "base": 1.0,
+          "candidate": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "groups": 9
+        },
+        "couplet1": {
+          "n": 7,
+          "base": 0.0,
+          "candidate": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "groups": 7
+        },
+        "hop_city": {
+          "n": 6,
+          "base": 0.6666666666666666,
+          "candidate": 0.3333333333333333,
+          "gains": 0,
+          "losses": 2,
+          "groups": 6
+        },
+        "hop_person2": {
+          "n": 12,
+          "base": 0.25,
+          "candidate": 0.08333333333333333,
+          "gains": 0,
+          "losses": 2,
+          "groups": 12
+        },
+        "htl_bridge": {
+          "n": 20,
+          "base": 0.45,
+          "candidate": 0.4,
+          "gains": 0,
+          "losses": 1,
+          "groups": 20
+        },
+        "oneword2": {
+          "n": 9,
+          "base": 0.7777777777777778,
+          "candidate": 0.6666666666666666,
+          "gains": 0,
+          "losses": 1,
+          "groups": 9
+        },
+        "scene": {
+          "n": 6,
+          "base": 0.0,
+          "candidate": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "groups": 6
+        },
+        "wsbfull_arith": {
+          "n": 10,
+          "base": 0.0,
+          "candidate": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "groups": 10
+        },
+        "wsbfull_basic": {
+          "n": 1,
+          "base": 0.0,
+          "candidate": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "groups": 1
+        }
+      },
+      "macro": [
+        0.3780808080808081,
+        0.32560606060606057
+      ],
+      "delta": -0.05247474747474751,
+      "interval95": [
+        -0.10626262626262625,
+        -0.003484848484848484
+      ],
+      "pooled": [
+        0.45098039215686275,
+        0.4215686274509804
+      ],
+      "gains": 4,
+      "losses": 7
+    }
+  }
+}

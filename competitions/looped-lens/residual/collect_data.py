@@ -88,7 +88,10 @@ def plan(root):
 
 
 def collect(root):
-    jobs = plan(root)
+    download(root,plan(root))
+
+
+def download(root,jobs):
     path = root/'residual'
     work = []
     for shard,items in sorted(jobs.items()):
