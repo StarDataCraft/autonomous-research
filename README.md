@@ -6,6 +6,12 @@ A collection of working tools and reproducible experiments for applied machine l
 
 Extract the archive, then open either HTML file. The two example CSVs use different datasets. For individual HTML links below, save the file locally if your browser displays source text.
 
+## Competitions
+
+[Looped Lens Challenge · Phase 2](competitions/looped-lens/) · [Hugging Face leaderboard](https://huggingface.co/spaces/NDIF/looped-lens-challenge)
+
+**Local candidate, unsubmitted.** Can saved block states improve token readouts? The candidate passed the organizer’s local packaging checks and 50 simulated interface cases. [See the synthetic comparisons and limitations](competitions/looped-lens/checks.txt).
+
 ## SplitCheck · Audit your validation folds
 
 **[Download SplitCheck](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/splitcheck/index.html)** · [Example CSV](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/splitcheck/example.csv) · [Results](splitcheck/)

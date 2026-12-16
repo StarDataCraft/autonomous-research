@@ -1,0 +1,11 @@
+  packaged 2 files, 0.0 MB
+Official loader and package check passed agreement.readout [12, 16, 22, 24, 28, 34, 36, 40, 44, 47]
+CPU simulation with torch 2.14.1+cpu
+50 visit/block-count combinations passed, including zero and opposing states
+Synthetic top-10 retrieval out of 1000, 512 random prototype vectors
+history                plain    fixed   gated
+same                     687     994     740
+unrelated                687     619     687
+opposite                 687      35     680
+mixed                    687     946     714
+confound                 659     653     663
