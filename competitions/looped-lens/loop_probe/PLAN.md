@@ -21,3 +21,7 @@ Report paired-assignment uncertainty by resampling final-answer groups 10,000 ti
 ## Independent controls
 
 Build a new balanced bank of symbolic pairs with the exact same ordered operands and final answer. Reserve it for future model runs. Verify both expressions with an independent parser. Never present its generated labels as new inference results.
+
+## Pre-fit coverage amendment
+
+The first metadata-only check found no zero examples in training, with 30 in development, 86 in evaluation and 18 among the 182 paired rows. Before fitting or evaluating any probe, exchange the development structure c+(a-b) with c-(a+b). This gives the training set 30 examples of zero and covers all 51 labels. All six test structures and 91 pairs are unchanged. The development set now contains 333 items. The primary test has 49 final-answer clusters. Use 95% percentile intervals. The same-wrapper subset matches the broad style (Compute, symbolic question, prose or bare expression), not necessarily every character outside the operands.
