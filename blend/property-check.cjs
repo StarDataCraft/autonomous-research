@@ -21,3 +21,16 @@ for(let trial=0;trial<120;trial++){
  Object.keys(got.scores).forEach(k=>near(got.scores[k],reordered.scores[k]))
 }
 console.log('120 seeded cases: independent pooled RMSE and row-permutation checks passed')
+// Supplied weights: evaluate each row directly, preserving fold-level weights.
+for(let trial=0;trial<120;trial++){
+ const n=8+Math.floor(rand()*28), weights=[rand(),rand(),rand()], rows=[]
+ for(let i=0;i<n;i++){
+  const f=i<3?i:Math.floor(rand()*3)
+  rows.push([f,...Array.from({length:3},()=>Math.round((rand()*20-10)*100)/100),weights[f]])
+ }
+ const got=analyze('fold,y,a,b,w\n'+rows.map(r=>r.join(',')).join('\n'))
+ const mse=rows.reduce((s,[f,y,a,b,w])=>s+(y-(w*a+(1-w)*b))**2,0)/n
+ near(got.scores.blend,Math.sqrt(mse))
+ assert.equal(got.fullWeightA,null)
+}
+console.log('120 seeded supplied-weight cases: independent RMSE and no global refit passed')
