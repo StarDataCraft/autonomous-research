@@ -1,0 +1,4 @@
+Epoch selection, both weight imports, orthonormal bases, batch equivalence and bad inputs passed.
+Correct, swapped and tied assignments passed. Five dual ridge fits matched primal solutions.
+Verified state digests, all 26,100 top-ten lists, aggregate hits and a single-example full-head replay.
+Five prefix policies preserve prefix length, token count and lexical uniqueness.

@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中间推理去了哪里？ · Inkling 2 Mini</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ee;color:#193743;font:16px/1.65 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:920px;margin:auto;padding:28px 20px}header,.line,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{font:600 13px monospace;color:#236657;padding-bottom:14px;border-bottom:1px solid #afc0b9}
+h1{font-size:clamp(26px,5vw,48px);margin:24px 0 3px;letter-spacing:-.045em}h2{font-size:21px;margin:0}p{margin:8px 0;color:#45616a}section{padding:24px;background:#fffefa;border:1px solid #d6dcd9;border-radius:15px;margin:22px 0}select{font:inherit;color:inherit;background:white;border:1px solid #b1c1c2;border-radius:8px;padding:7px;max-width:100%}small,footer{color:#486571;font-size:14px}b{color:#13675c}.line{padding:12px 0;border-bottom:1px solid #e2e6e4}.line:last-child{border:none}.line div:first-child{min-width:126px}.lane{height:9px;border-radius:5px;flex:1;background:#edf0ef}.lane i{display:block;background:#148473;height:100%;border-radius:5px}.line strong{min-width:65px;text-align:right}.key{margin:12px 0 0;display:flex;gap:15px;flex-wrap:wrap}em{font-style:normal;font-size:14px}.chip{border-left:4px solid;padding-left:7px}#plot{width:100%;display:block}#notes{padding:14px;background:#eef5f2;border-radius:10px;margin-top:10px}#slope div{padding:4px 0}#slope{font-size:14px}.short{max-width:66ch}summary{cursor:pointer;font-weight:650;margin-top:14px}details p{font-size:14px}
+@media(max-width:600px){main{padding:18px 11px}section{padding:15px}body{font-size:14px}.line div:first-child{min-width:101px}.line{gap:7px}.line strong{min-width:51px}h2{font-size:18px}header{font-size:11px}.row{gap:8px}}
+</style>
+<main><header><span>STARDATACRAFT / INKLING 2 MINI</span><span>研究记录 · 离线实验</span></header>
+<h1>中间推理去了哪里？</h1>
+<p class="short">同一层经过三轮计算，读出目标词的难度因任务而异。这里可以切换题型、解码方法和评测集，查看哪些结果能跨任务复现。</p>
+<section><div class="row"><h2>01　同一层，三轮计算</h2><select id="mode" aria-label="读取方式"><option value="raw">原始隐藏状态</option><option value="native">块注意力混合</option><option value="ridge">五折线性探针</option><option value="head">五折子集原始输出层</option></select></div>
+<p>比较正确目标与同题型其他候选词的分数。纵轴为成对比较胜率，随机排序期望为 50%。每轮取物理层 9、13、17 的均值。</p>
+<div class="key" id="key"></div><svg id="plot" role="img" aria-label="第一轮到第三轮的排序变化" viewBox="0 0 580 275"></svg><div id="slope"></div>
+<div id="notes">线性探针只评估至少有五组样本的目标词。请切换到“五折子集原始输出层”做同样本比较。多语言探针仅覆盖 16 条，结论有限。</div>
+<details><summary>控制最终答案后，结果还成立吗？</summary><p>固定题型、子类型和最终答案，比较两个不同中间词的正确分配与交换分配。原始输出层在事实题的 35 组中提高 9.22 个百分点，95% 区间为 +1.84 到 +17.08。算术题的 70 组提高 1.50 个百分点，区间为 −5.95 到 +8.83。不同题目仍可能有不同表述。没有符合条件的多语言配对。</p></details></section>
+<section><div class="row"><h2>02　预测结尾能帮你读出中间值吗？</h2><select id="slice" aria-label="评测子集"></select></div>
+<p>每个位置独立输出十个候选词，按题型等权计算前十命中率。三次读取均为物理层 12。</p><div id="bars"></div><p id="effect"></p>
+<details><summary>为何最终词元一致率很高？</summary><p>另一个 192 题审计集上，KL 解码器与模型最终首选一致 467/576 次。仅用输入末词统计众数就能达到 441/576。111 道题的最终首选是同一个控制词元。预测输出格式可以提高一致率，这与读出中间推理所需的能力不同。</p></details></section>
+<section><div class="row"><h2>03　给原始候选词留几个位置？</h2><select id="stage" aria-label="BRAVO 评测集"><option value="test">独立测试</option><option value="val">参数选择</option></select></div>
+<p>在 BRAVO 四类事实题上，每题最多十票，正确选项必须单独领先。下图为四类通过率的平均值。括号内是实际通过题数。</p>
+<div id="allocation"></div><p id="decision"></p></section>
+<footer>公开数据来自 garipovroma 的 CHARLIE、restart families 与 BRAVO。隐藏状态来自 Inkling 2 Mini。误差区间按组重采样 10,000 次，仅针对给定题型。结果未经官方排行榜评测。此文件不联网。</footer></main>
+<script>
+const D=/*RESULTS*/,el=k=>document.getElementById(k),pct=v=>(v*100).toFixed(2)+'%',pp=x=>(x>0?'+':'')+(100*x).toFixed(2), names={arithmetic:'算术',facts:'事实',multilingual:'多语言',reference:'参考组'}, colors=['#b7552b','#087663','#6654a6','#406ca4'];
+function plot(){
+ const a=el('mode').value, cv=['head','ridge'].includes(a), y=v=>238-(v-.4)*356;
+ let svg='',legend='',s='';
+ for(let n=4;n<=10;n++){let h=y(n/10);svg+='<path d="M52 '+h+'H555" stroke="'+(n===5?'#728a94':'#e1e6e4')+'" stroke-dasharray="5 4"/><text x="4" y="'+(h+6)+'" font-size="15" fill="#476571">'+n*10+'%</text>'}
+ for(let j=0;j<3;j++)svg+='<text x="'+(90+201*j)+'" y="266" font-size="17" text-anchor="middle" fill="#193743">第 '+(j+1)+' 轮</text>';
+ Object.keys(names).forEach((k,i)=>{
+ const r=cv?D.crossfit[k][a]:D.trajectory[a][k].rank, c=colors[i], coords=r.means.map((v,j)=>(90+201*j)+','+y(v));
+ legend+='<em class="chip" style="border-color:'+c+'">'+names[k]+' · '+r.n+'</em>';
+ svg+='<polyline points="'+coords.join(' ')+'" stroke="'+c+'" stroke-width="3" fill="none"/>';
+ r.means.forEach((v,j)=>svg+='<circle cx="'+(90+201*j)+'" cy="'+y(v)+'" r="5" fill="'+c+'"><title>'+names[k]+' '+pct(v)+'</title></circle>');
+ s+='<div class="chip" style="border-color:'+c+'">'+names[k]+'　'+r.means.map(pct).join(' → ')+'<br>变化 '+pp(r.last_minus_first.estimate)+' 个百分点　95% 区间 ['+r.last_minus_first.interval95.map(pp).join(', ')+']</div>';
+ });
+ el('key').innerHTML=legend;el('plot').innerHTML=svg;el('slope').innerHTML=s
+}
+function bar(label,v,c){return '<div class="line"><div>'+label+'</div><div class="lane"><i style="width:'+100*v+'%;background:'+c+'"></i></div><strong>'+pct(v)+'</strong></div>'}
+const sets={all:'全部题目',reachable:'可单词元表示',direct:'目标等于答案',distinct:'目标不同于答案',seen:'监督训练见过',unseen:'监督训练未见',reachable_unseen:'可表示的未见目标',distinct_unseen:'与答案不同的未见目标'};
+for(let [k,n] of Object.entries(sets))el('slice').add(new Option(n+' · '+D.transfer.slices[k].n,k));
+function scores(){
+ const r=D.transfer.slices[el('slice').value].methods;
+ el('bars').innerHTML=['plain','supervised','tuned','merge'].map((k,i)=>bar(['原始词汇筛选','监督低秩修正','KL 解码器','交替合并'][i],r[k].macro,colors[i])).join('');
+ el('effect').innerText='KL 解码器相对原版变化 '+pp(r.tuned.change.estimate)+' 个百分点，95% 区间为 '+r.tuned.change.interval95.map(pp).join(' 至 ')+'。';
+}
+function bravo(){
+ const d=D['bravo_'+el('stage').value], k=d.selected;
+ el('allocation').innerHTML=Object.entries(d.methods).map(([i,r])=>bar('保留 '+i+' 位 ('+r.total+'/'+d.n+')',r.macro,+i===k?colors[1]:colors[3])).join('');
+ el('decision').textContent='验证集选定保留 '+k+' 位。在当前 '+d.unseen+' 道监督训练未见目标题上，所选方案通过 '+d.methods[k].unseen+' 题，原版通过 '+d.methods[10].unseen+' 题。';
+}
+el('mode').onchange=plot;el('slice').onchange=scores;el('stage').onchange=bravo;plot();scores();bravo()
+</script></html>

@@ -70,13 +70,13 @@ def collect(folder,rows,run,width=2304,label=MODEL):
     return paths
 
 
-def export(folder,paths,rows):
+def export(folder,paths,rows,label=MODEL):
     for j,v in enumerate(VISITS):
         states=torch.cat([load_file(str(p))['h'][:,j] for p in paths])
         target=folder/f'v{v}.safetensors'
         tmp=target.with_suffix('.partial')
         save_file({k:h.clone() for (k,_),h in zip(rows,states,strict=True)},str(tmp),
-                  metadata=dict(model=MODEL,source=DIGEST,visit=str(v)))
+                  metadata=dict(model=label,source=DIGEST,visit=str(v)))
         tmp.replace(target)
 
 

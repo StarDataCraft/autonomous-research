@@ -1,0 +1,2 @@
+Passed offline Chromium 360 px, 4 methods, 8 retrieval slices and 2 BRAVO partitions.
+Passed offline Chromium 1280 px, 4 methods, 8 retrieval slices and 2 BRAVO partitions.

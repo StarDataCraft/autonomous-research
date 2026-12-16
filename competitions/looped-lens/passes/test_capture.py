@@ -58,7 +58,7 @@ def main(cache):
         collect(folder,subset[:16],synth,32,'fixture')
         parts=collect(folder,subset,synth,32,'fixture')
         assert calls==[16,3]
-        export(folder,parts,subset)
+        export(folder,parts,subset,"fixture")
         for v in VISITS:
             result=load_file(str(folder/f'v{v}.safetensors'))
             assert set(result)=={r[0] for r in subset}
