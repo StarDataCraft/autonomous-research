@@ -1,0 +1,151 @@
+{
+  "split": "val",
+  "selected": "starter",
+  "counts": {
+    "starter": {
+      "calendar": [
+        25,
+        48
+      ],
+      "math_one": [
+        8,
+        75
+      ],
+      "hop_landmark": [
+        7,
+        12
+      ],
+      "hop_person": [
+        11,
+        17
+      ]
+    },
+    "agreement": {
+      "calendar": [
+        21,
+        48
+      ],
+      "math_one": [
+        4,
+        75
+      ],
+      "hop_landmark": [
+        8,
+        12
+      ],
+      "hop_person": [
+        10,
+        17
+      ]
+    },
+    "plain": {
+      "calendar": [
+        20,
+        48
+      ],
+      "math_one": [
+        4,
+        75
+      ],
+      "hop_landmark": [
+        8,
+        12
+      ],
+      "hop_person": [
+        10,
+        17
+      ]
+    },
+    "clean": {
+      "calendar": [
+        20,
+        48
+      ],
+      "math_one": [
+        4,
+        75
+      ],
+      "hop_landmark": [
+        8,
+        12
+      ],
+      "hop_person": [
+        10,
+        17
+      ]
+    },
+    "clip": {
+      "calendar": [
+        19,
+        48
+      ],
+      "math_one": [
+        5,
+        75
+      ],
+      "hop_landmark": [
+        7,
+        12
+      ],
+      "hop_person": [
+        10,
+        17
+      ]
+    },
+    "native": {
+      "calendar": [
+        20,
+        48
+      ],
+      "math_one": [
+        5,
+        75
+      ],
+      "hop_landmark": [
+        6,
+        12
+      ],
+      "hop_person": [
+        11,
+        17
+      ]
+    },
+    "late": {
+      "calendar": [
+        25,
+        48
+      ],
+      "math_one": [
+        8,
+        75
+      ],
+      "hop_landmark": [
+        7,
+        12
+      ],
+      "hop_person": [
+        11,
+        17
+      ]
+    }
+  },
+  "paired": {
+    "starter": {
+      "gains": 0,
+      "losses": 0
+    },
+    "agreement": {
+      "gains": 9,
+      "losses": 1
+    }
+  },
+  "macro": {
+    "starter": 0.4644730392156863,
+    "agreement": 0.43643382352941174,
+    "plain": 0.4312254901960784,
+    "clean": 0.4312254901960784,
+    "clip": 0.4085171568627451,
+    "native": 0.40759803921568627,
+    "late": 0.4644730392156863
+  }
+}
