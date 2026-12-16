@@ -42,6 +42,8 @@ Do the same devices, users or experimental settings appear on both sides of a va
 
 Open the downloaded HTML file in a browser. Try the built-in example or import two sets of out-of-fold predictions. Compare their errors, inspect how the blend weights change across folds and export a JSON report or predictions CSV. Your data stays on your device.
 
+The scorer is cross-checked against an independent formula on [120 seeded synthetic datasets](blend/property-check.cjs), including uneven fold sizes and reversed row order. This checks arithmetic, not whether predictions are leakage-free.
+
 ### What changes when test groups are new?
 
 Import the [five-column example](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blend/study/yacht.csv) to score weights learned inside each outer training split. The app should show 308 predictions and RMSE 1.0651.
