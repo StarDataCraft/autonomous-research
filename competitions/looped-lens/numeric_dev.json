@@ -1,0 +1,146 @@
+{
+  "lexical": {
+    "baseline": {
+      "math_two": [
+        13,
+        80
+      ],
+      "math_steps": [
+        1,
+        62
+      ],
+      "mind": [
+        1,
+        62
+      ],
+      "typo": [
+        29,
+        39
+      ],
+      "math_two_sd": [
+        18,
+        80
+      ]
+    },
+    "candidate": {
+      "math_two": [
+        18,
+        80
+      ],
+      "math_steps": [
+        4,
+        62
+      ],
+      "mind": [
+        1,
+        62
+      ],
+      "typo": [
+        29,
+        39
+      ],
+      "math_two_sd": [
+        19,
+        80
+      ]
+    },
+    "delta": 0.024677419354838748,
+    "paired": {
+      "math_two": {
+        "gains": 7,
+        "losses": 2,
+        "both": 11,
+        "neither": 60
+      },
+      "math_steps": {
+        "gains": 3,
+        "losses": 0,
+        "both": 1,
+        "neither": 58
+      },
+      "mind": {
+        "gains": 0,
+        "losses": 0,
+        "both": 1,
+        "neither": 61
+      },
+      "typo": {
+        "gains": 0,
+        "losses": 0,
+        "both": 29,
+        "neither": 10
+      },
+      "math_two_sd": {
+        "gains": 3,
+        "losses": 2,
+        "both": 16,
+        "neither": 59
+      }
+    }
+  },
+  "test": {
+    "baseline": {
+      "calendar": [
+        13,
+        76
+      ],
+      "math_one": [
+        26,
+        150
+      ],
+      "hop_landmark": [
+        11,
+        32
+      ],
+      "hop_person": [
+        10,
+        30
+      ]
+    },
+    "candidate": {
+      "calendar": [
+        13,
+        76
+      ],
+      "math_one": [
+        26,
+        150
+      ],
+      "hop_landmark": [
+        11,
+        32
+      ],
+      "hop_person": [
+        10,
+        30
+      ]
+    },
+    "delta": 0.0,
+    "paired": {
+      "calendar": {
+        "gains": 0,
+        "losses": 0,
+        "both": 13,
+        "neither": 63
+      },
+      "math_one": {
+        "gains": 1,
+        "losses": 1,
+        "both": 25,
+        "neither": 123
+      },
+      "hop_landmark": {
+        "gains": 0,
+        "losses": 0,
+        "both": 11,
+        "neither": 21
+      },
+      "hop_person": {
+        "gains": 0,
+        "losses": 0,
+        "both": 10,
+        "neither": 20
+      }
+    }
+  }
+}
