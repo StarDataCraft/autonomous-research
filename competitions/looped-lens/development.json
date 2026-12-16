@@ -1,0 +1,223 @@
+{
+  "split": "val",
+  "visits": [
+    12,
+    24,
+    34,
+    35,
+    36,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "reference_sha256": "659a7c385f1ca5ad40014346a2837e3cd136471af7fa2ffb696716a7282897b6",
+  "rows_sha256": "c80527a69f36cd4a4a9b007c1797f059a56671cd07b3c6dc329fd0319608cc89",
+  "counts": {
+    "plain": {
+      "calendar": [
+        25,
+        48
+      ],
+      "math_one": [
+        8,
+        75
+      ],
+      "hop_landmark": [
+        7,
+        12
+      ],
+      "hop_person": [
+        11,
+        17
+      ]
+    },
+    "direct": {
+      "calendar": [
+        23,
+        48
+      ],
+      "math_one": [
+        5,
+        75
+      ],
+      "hop_landmark": [
+        0,
+        12
+      ],
+      "hop_person": [
+        0,
+        17
+      ]
+    },
+    "centered": {
+      "calendar": [
+        26,
+        48
+      ],
+      "math_one": [
+        8,
+        75
+      ],
+      "hop_landmark": [
+        7,
+        12
+      ],
+      "hop_person": [
+        11,
+        17
+      ]
+    },
+    "centered_direct": {
+      "calendar": [
+        21,
+        48
+      ],
+      "math_one": [
+        5,
+        75
+      ],
+      "hop_landmark": [
+        7,
+        12
+      ],
+      "hop_person": [
+        11,
+        17
+      ]
+    },
+    "deflated": {
+      "calendar": [
+        29,
+        48
+      ],
+      "math_one": [
+        7,
+        75
+      ],
+      "hop_landmark": [
+        7,
+        12
+      ],
+      "hop_person": [
+        11,
+        17
+      ]
+    }
+  },
+  "paired": {
+    "direct": {
+      "calendar": {
+        "gains": 2,
+        "losses": 4,
+        "both": 21,
+        "neither": 21
+      },
+      "math_one": {
+        "gains": 4,
+        "losses": 7,
+        "both": 1,
+        "neither": 63
+      },
+      "hop_landmark": {
+        "gains": 0,
+        "losses": 7,
+        "both": 0,
+        "neither": 5
+      },
+      "hop_person": {
+        "gains": 0,
+        "losses": 11,
+        "both": 0,
+        "neither": 6
+      }
+    },
+    "centered": {
+      "calendar": {
+        "gains": 1,
+        "losses": 0,
+        "both": 25,
+        "neither": 22
+      },
+      "math_one": {
+        "gains": 1,
+        "losses": 1,
+        "both": 7,
+        "neither": 66
+      },
+      "hop_landmark": {
+        "gains": 0,
+        "losses": 0,
+        "both": 7,
+        "neither": 5
+      },
+      "hop_person": {
+        "gains": 0,
+        "losses": 0,
+        "both": 11,
+        "neither": 6
+      }
+    },
+    "centered_direct": {
+      "calendar": {
+        "gains": 2,
+        "losses": 6,
+        "both": 19,
+        "neither": 21
+      },
+      "math_one": {
+        "gains": 1,
+        "losses": 4,
+        "both": 4,
+        "neither": 66
+      },
+      "hop_landmark": {
+        "gains": 0,
+        "losses": 0,
+        "both": 7,
+        "neither": 5
+      },
+      "hop_person": {
+        "gains": 0,
+        "losses": 0,
+        "both": 11,
+        "neither": 6
+      }
+    },
+    "deflated": {
+      "calendar": {
+        "gains": 4,
+        "losses": 0,
+        "both": 25,
+        "neither": 19
+      },
+      "math_one": {
+        "gains": 1,
+        "losses": 2,
+        "both": 6,
+        "neither": 66
+      },
+      "hop_landmark": {
+        "gains": 0,
+        "losses": 0,
+        "both": 7,
+        "neither": 5
+      },
+      "hop_person": {
+        "gains": 0,
+        "losses": 0,
+        "both": 11,
+        "neither": 6
+      }
+    }
+  },
+  "macro": {
+    "plain": 0.4644730392156863,
+    "direct": 0.13645833333333335,
+    "centered": 0.4696813725490196,
+    "centered_direct": 0.43363970588235295,
+    "deflated": 0.4819730392156863
+  },
+  "selected": "deflated"
+}
