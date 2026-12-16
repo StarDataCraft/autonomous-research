@@ -1,0 +1,25 @@
+{
+  "val": {
+    "n": 158,
+    "families": {
+      "rel_onehop": 59,
+      "rel_twohop": 20,
+      "cf_onehop": 53,
+      "cf_twohop": 26
+    },
+    "sha256": "adec23a5e6c3ca97c16ad2d53ffbf14a09827519a73b802a51727f2c34e81c62"
+  },
+  "test": {
+    "n": 321,
+    "families": {
+      "rel_onehop": 133,
+      "rel_twohop": 46,
+      "cf_onehop": 101,
+      "cf_twohop": 41
+    },
+    "sha256": "f2d5e68d3162a5d63e05a02b2ff224ce55bc0fa233fd2ae1fc7b08b7ca664a88"
+  },
+  "excluded": {
+    "duplicate_or_earlier": 3
+  }
+}
