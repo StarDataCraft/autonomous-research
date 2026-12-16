@@ -1,0 +1,98 @@
+{
+  "states": "7408538acfcee2b6e2bf8cd9eeb5afbbcb1f3ecfca213ef52666e3d211d8b997",
+  "n": 321,
+  "unseen": 273,
+  "twohop": 87,
+  "methods": {
+    "0": {
+      "counts": {
+        "rel_onehop": [
+          90,
+          133
+        ],
+        "rel_twohop": [
+          23,
+          46
+        ],
+        "cf_onehop": [
+          49,
+          101
+        ],
+        "cf_twohop": [
+          16,
+          41
+        ]
+      },
+      "macro": 0.5130210366534544,
+      "total": 178,
+      "unseen": 137,
+      "twohop": 39,
+      "sha256": "ae0ddea90199e5b10572eb33eb33806e19e496912c0cba999fd37428718c5f28"
+    },
+    "10": {
+      "counts": {
+        "rel_onehop": [
+          111,
+          133
+        ],
+        "rel_twohop": [
+          25,
+          46
+        ],
+        "cf_onehop": [
+          76,
+          101
+        ],
+        "cf_twohop": [
+          26,
+          41
+        ]
+      },
+      "macro": 0.6911715790057864,
+      "total": 238,
+      "unseen": 198,
+      "twohop": 51,
+      "sha256": "02472ddb122b261e2f46f3b36954171385746b9ac8308965fbab0f0051c57885"
+    }
+  },
+  "selected": 10,
+  "differences": {
+    "0": {
+      "by_item": {
+        "estimate": 0.17815054235233202,
+        "interval95": [
+          0.11844879158131252,
+          0.23698493861447714
+        ]
+      },
+      "by_subject": {
+        "estimate": 0.17815054235233202,
+        "interval95": [
+          0.11644862205525935,
+          0.2387497320334819
+        ]
+      },
+      "gains": 68,
+      "losses": 8
+    },
+    "10": {
+      "by_item": {
+        "estimate": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ]
+      },
+      "by_subject": {
+        "estimate": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ]
+      },
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "passes_gate": false
+}
