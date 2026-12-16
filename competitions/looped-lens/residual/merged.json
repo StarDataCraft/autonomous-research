@@ -1,0 +1,1611 @@
+{
+  "states": "8ce6a59584d491c5a036095dab6ec894df22ee6d874f93941a6aa922e1549961",
+  "n": 190,
+  "gain": 180,
+  "outputs": {
+    "original": "b7515f01c083438968efaf28ec9ba895ddbb75f82f04fd3aa5287198998a2452",
+    "translated": "88977481a9ba905891d27d2659ad97bd9c29487aa5bd3898a5e94efb56aab1bd",
+    "merge": "0eb754fee9d807d3d9654b7bd6c2f0be938cdcbddeab1e2e3a0e6d692ee23f1e"
+  },
+  "counts": {
+    "original": {
+      "htl_bridge": [
+        25,
+        34
+      ],
+      "hop_person2": [
+        2,
+        6
+      ],
+      "chain_capital": [
+        3,
+        9
+      ],
+      "couplet1": [
+        0,
+        6
+      ],
+      "ml_seq": [
+        4,
+        8
+      ],
+      "scene": [
+        0,
+        4
+      ],
+      "hop_city": [
+        1,
+        4
+      ],
+      "couplet": [
+        5,
+        5
+      ],
+      "oneword2": [
+        5,
+        6
+      ],
+      "wsbfull_arith": [
+        2,
+        20
+      ],
+      "wsbfull_basic": [
+        0,
+        2
+      ],
+      "onehop_slice": [
+        9,
+        22
+      ],
+      "wsbfull_chain": [
+        0,
+        12
+      ],
+      "wsbfull_model_mh": [
+        1,
+        10
+      ],
+      "wsbfull_ml": [
+        2,
+        9
+      ],
+      "wsbfull_ml_st": [
+        5,
+        9
+      ],
+      "wsbfull_multihop_st": [
+        3,
+        9
+      ],
+      "wsbfull_dm": [
+        0,
+        6
+      ],
+      "wsbfull_typo": [
+        0,
+        6
+      ],
+      "wsbfull_poetry": [
+        3,
+        3
+      ]
+    },
+    "translated": {
+      "htl_bridge": [
+        29,
+        34
+      ],
+      "hop_person2": [
+        1,
+        6
+      ],
+      "chain_capital": [
+        3,
+        9
+      ],
+      "couplet1": [
+        0,
+        6
+      ],
+      "ml_seq": [
+        7,
+        8
+      ],
+      "scene": [
+        1,
+        4
+      ],
+      "hop_city": [
+        1,
+        4
+      ],
+      "couplet": [
+        5,
+        5
+      ],
+      "oneword2": [
+        5,
+        6
+      ],
+      "wsbfull_arith": [
+        2,
+        20
+      ],
+      "wsbfull_basic": [
+        1,
+        2
+      ],
+      "onehop_slice": [
+        8,
+        22
+      ],
+      "wsbfull_chain": [
+        2,
+        12
+      ],
+      "wsbfull_model_mh": [
+        4,
+        10
+      ],
+      "wsbfull_ml": [
+        2,
+        9
+      ],
+      "wsbfull_ml_st": [
+        4,
+        9
+      ],
+      "wsbfull_multihop_st": [
+        4,
+        9
+      ],
+      "wsbfull_dm": [
+        0,
+        6
+      ],
+      "wsbfull_typo": [
+        0,
+        6
+      ],
+      "wsbfull_poetry": [
+        3,
+        3
+      ]
+    },
+    "merge": {
+      "htl_bridge": [
+        26,
+        34
+      ],
+      "hop_person2": [
+        1,
+        6
+      ],
+      "chain_capital": [
+        3,
+        9
+      ],
+      "couplet1": [
+        0,
+        6
+      ],
+      "ml_seq": [
+        5,
+        8
+      ],
+      "scene": [
+        1,
+        4
+      ],
+      "hop_city": [
+        1,
+        4
+      ],
+      "couplet": [
+        5,
+        5
+      ],
+      "oneword2": [
+        6,
+        6
+      ],
+      "wsbfull_arith": [
+        3,
+        20
+      ],
+      "wsbfull_basic": [
+        1,
+        2
+      ],
+      "onehop_slice": [
+        10,
+        22
+      ],
+      "wsbfull_chain": [
+        3,
+        12
+      ],
+      "wsbfull_model_mh": [
+        4,
+        10
+      ],
+      "wsbfull_ml": [
+        2,
+        9
+      ],
+      "wsbfull_ml_st": [
+        5,
+        9
+      ],
+      "wsbfull_multihop_st": [
+        3,
+        9
+      ],
+      "wsbfull_dm": [
+        0,
+        6
+      ],
+      "wsbfull_typo": [
+        0,
+        6
+      ],
+      "wsbfull_poetry": [
+        3,
+        3
+      ]
+    }
+  },
+  "comparisons": {
+    "all": {
+      "n": 190,
+      "passes": {
+        "original": 70,
+        "translated": 82,
+        "merge": 82
+      },
+      "original": {
+        "families": {
+          "chain_capital": {
+            "n": 9,
+            "base": 0.3333333333333333,
+            "candidate": 0.3333333333333333,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "couplet": {
+            "n": 5,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 5
+          },
+          "couplet1": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "hop_city": {
+            "n": 4,
+            "base": 0.25,
+            "candidate": 0.25,
+            "gains": 0,
+            "losses": 0,
+            "groups": 4
+          },
+          "hop_person2": {
+            "n": 6,
+            "base": 0.3333333333333333,
+            "candidate": 0.16666666666666666,
+            "gains": 0,
+            "losses": 1,
+            "groups": 6
+          },
+          "htl_bridge": {
+            "n": 34,
+            "base": 0.7352941176470589,
+            "candidate": 0.7647058823529411,
+            "gains": 2,
+            "losses": 1,
+            "groups": 34
+          },
+          "ml_seq": {
+            "n": 8,
+            "base": 0.5,
+            "candidate": 0.625,
+            "gains": 1,
+            "losses": 0,
+            "groups": 8
+          },
+          "onehop_slice": {
+            "n": 22,
+            "base": 0.4090909090909091,
+            "candidate": 0.45454545454545453,
+            "gains": 1,
+            "losses": 0,
+            "groups": 22
+          },
+          "oneword2": {
+            "n": 6,
+            "base": 0.8333333333333334,
+            "candidate": 1.0,
+            "gains": 1,
+            "losses": 0,
+            "groups": 6
+          },
+          "scene": {
+            "n": 4,
+            "base": 0.0,
+            "candidate": 0.25,
+            "gains": 1,
+            "losses": 0,
+            "groups": 4
+          },
+          "wsbfull_arith": {
+            "n": 20,
+            "base": 0.1,
+            "candidate": 0.15,
+            "gains": 2,
+            "losses": 1,
+            "groups": 20
+          },
+          "wsbfull_basic": {
+            "n": 2,
+            "base": 0.0,
+            "candidate": 0.5,
+            "gains": 1,
+            "losses": 0,
+            "groups": 2
+          },
+          "wsbfull_chain": {
+            "n": 12,
+            "base": 0.0,
+            "candidate": 0.25,
+            "gains": 3,
+            "losses": 0,
+            "groups": 12
+          },
+          "wsbfull_dm": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "wsbfull_ml": {
+            "n": 9,
+            "base": 0.2222222222222222,
+            "candidate": 0.2222222222222222,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "wsbfull_ml_st": {
+            "n": 9,
+            "base": 0.5555555555555556,
+            "candidate": 0.5555555555555556,
+            "gains": 1,
+            "losses": 1,
+            "groups": 9
+          },
+          "wsbfull_model_mh": {
+            "n": 10,
+            "base": 0.1,
+            "candidate": 0.4,
+            "gains": 3,
+            "losses": 0,
+            "groups": 10
+          },
+          "wsbfull_multihop_st": {
+            "n": 9,
+            "base": 0.3333333333333333,
+            "candidate": 0.3333333333333333,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "wsbfull_poetry": {
+            "n": 3,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 3
+          },
+          "wsbfull_typo": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          }
+        },
+        "macro": [
+          0.3352748068924539,
+          0.41276812240047533
+        ],
+        "delta": 0.07749331550802141,
+        "interval95": [
+          0.024821152703505645,
+          0.1304988116458705
+        ],
+        "pooled": [
+          0.3684210526315789,
+          0.43157894736842106
+        ],
+        "gains": 16,
+        "losses": 4
+      },
+      "translated": {
+        "families": {
+          "chain_capital": {
+            "n": 9,
+            "base": 0.3333333333333333,
+            "candidate": 0.3333333333333333,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "couplet": {
+            "n": 5,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 5
+          },
+          "couplet1": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "hop_city": {
+            "n": 4,
+            "base": 0.25,
+            "candidate": 0.25,
+            "gains": 0,
+            "losses": 0,
+            "groups": 4
+          },
+          "hop_person2": {
+            "n": 6,
+            "base": 0.16666666666666666,
+            "candidate": 0.16666666666666666,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "htl_bridge": {
+            "n": 34,
+            "base": 0.8529411764705882,
+            "candidate": 0.7647058823529411,
+            "gains": 0,
+            "losses": 3,
+            "groups": 34
+          },
+          "ml_seq": {
+            "n": 8,
+            "base": 0.875,
+            "candidate": 0.625,
+            "gains": 0,
+            "losses": 2,
+            "groups": 8
+          },
+          "onehop_slice": {
+            "n": 22,
+            "base": 0.36363636363636365,
+            "candidate": 0.45454545454545453,
+            "gains": 2,
+            "losses": 0,
+            "groups": 22
+          },
+          "oneword2": {
+            "n": 6,
+            "base": 0.8333333333333334,
+            "candidate": 1.0,
+            "gains": 1,
+            "losses": 0,
+            "groups": 6
+          },
+          "scene": {
+            "n": 4,
+            "base": 0.25,
+            "candidate": 0.25,
+            "gains": 0,
+            "losses": 0,
+            "groups": 4
+          },
+          "wsbfull_arith": {
+            "n": 20,
+            "base": 0.1,
+            "candidate": 0.15,
+            "gains": 1,
+            "losses": 0,
+            "groups": 20
+          },
+          "wsbfull_basic": {
+            "n": 2,
+            "base": 0.5,
+            "candidate": 0.5,
+            "gains": 0,
+            "losses": 0,
+            "groups": 2
+          },
+          "wsbfull_chain": {
+            "n": 12,
+            "base": 0.16666666666666666,
+            "candidate": 0.25,
+            "gains": 1,
+            "losses": 0,
+            "groups": 12
+          },
+          "wsbfull_dm": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "wsbfull_ml": {
+            "n": 9,
+            "base": 0.2222222222222222,
+            "candidate": 0.2222222222222222,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "wsbfull_ml_st": {
+            "n": 9,
+            "base": 0.4444444444444444,
+            "candidate": 0.5555555555555556,
+            "gains": 2,
+            "losses": 1,
+            "groups": 9
+          },
+          "wsbfull_model_mh": {
+            "n": 10,
+            "base": 0.4,
+            "candidate": 0.4,
+            "gains": 0,
+            "losses": 0,
+            "groups": 10
+          },
+          "wsbfull_multihop_st": {
+            "n": 9,
+            "base": 0.4444444444444444,
+            "candidate": 0.3333333333333333,
+            "gains": 1,
+            "losses": 2,
+            "groups": 9
+          },
+          "wsbfull_poetry": {
+            "n": 3,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 3
+          },
+          "wsbfull_typo": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          }
+        },
+        "macro": [
+          0.4101344325609032,
+          0.41276812240047533
+        ],
+        "delta": 0.0026336898395721287,
+        "interval95": [
+          -0.03216354723707665,
+          0.03783067810457513
+        ],
+        "pooled": [
+          0.43157894736842106,
+          0.43157894736842106
+        ],
+        "gains": 8,
+        "losses": 8
+      }
+    },
+    "seen": {
+      "n": 71,
+      "passes": {
+        "original": 27,
+        "translated": 43,
+        "merge": 41
+      },
+      "original": {
+        "families": {
+          "couplet1": {
+            "n": 1,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 1
+          },
+          "htl_bridge": {
+            "n": 19,
+            "base": 0.7368421052631579,
+            "candidate": 0.8421052631578947,
+            "gains": 2,
+            "losses": 0,
+            "groups": 19
+          },
+          "ml_seq": {
+            "n": 8,
+            "base": 0.5,
+            "candidate": 0.625,
+            "gains": 1,
+            "losses": 0,
+            "groups": 8
+          },
+          "onehop_slice": {
+            "n": 4,
+            "base": 0.5,
+            "candidate": 0.75,
+            "gains": 1,
+            "losses": 0,
+            "groups": 4
+          },
+          "oneword2": {
+            "n": 1,
+            "base": 0.0,
+            "candidate": 1.0,
+            "gains": 1,
+            "losses": 0,
+            "groups": 1
+          },
+          "scene": {
+            "n": 1,
+            "base": 0.0,
+            "candidate": 1.0,
+            "gains": 1,
+            "losses": 0,
+            "groups": 1
+          },
+          "wsbfull_arith": {
+            "n": 15,
+            "base": 0.13333333333333333,
+            "candidate": 0.2,
+            "gains": 2,
+            "losses": 1,
+            "groups": 15
+          },
+          "wsbfull_basic": {
+            "n": 1,
+            "base": 0.0,
+            "candidate": 1.0,
+            "gains": 1,
+            "losses": 0,
+            "groups": 1
+          },
+          "wsbfull_chain": {
+            "n": 12,
+            "base": 0.0,
+            "candidate": 0.25,
+            "gains": 3,
+            "losses": 0,
+            "groups": 12
+          },
+          "wsbfull_ml_st": {
+            "n": 3,
+            "base": 0.6666666666666666,
+            "candidate": 1.0,
+            "gains": 1,
+            "losses": 0,
+            "groups": 3
+          },
+          "wsbfull_model_mh": {
+            "n": 3,
+            "base": 0.3333333333333333,
+            "candidate": 1.0,
+            "gains": 2,
+            "losses": 0,
+            "groups": 3
+          },
+          "wsbfull_multihop_st": {
+            "n": 3,
+            "base": 0.6666666666666666,
+            "candidate": 0.6666666666666666,
+            "gains": 0,
+            "losses": 0,
+            "groups": 3
+          }
+        },
+        "macro": [
+          0.29473684210526313,
+          0.6944809941520468
+        ],
+        "delta": 0.39974415204678365,
+        "interval95": [
+          0.3210517178362573,
+          0.4800804093567252
+        ],
+        "pooled": [
+          0.38028169014084506,
+          0.5774647887323944
+        ],
+        "gains": 15,
+        "losses": 1
+      },
+      "translated": {
+        "families": {
+          "couplet1": {
+            "n": 1,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 1
+          },
+          "htl_bridge": {
+            "n": 19,
+            "base": 0.9473684210526315,
+            "candidate": 0.8421052631578947,
+            "gains": 0,
+            "losses": 2,
+            "groups": 19
+          },
+          "ml_seq": {
+            "n": 8,
+            "base": 0.875,
+            "candidate": 0.625,
+            "gains": 0,
+            "losses": 2,
+            "groups": 8
+          },
+          "onehop_slice": {
+            "n": 4,
+            "base": 0.75,
+            "candidate": 0.75,
+            "gains": 0,
+            "losses": 0,
+            "groups": 4
+          },
+          "oneword2": {
+            "n": 1,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 1
+          },
+          "scene": {
+            "n": 1,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 1
+          },
+          "wsbfull_arith": {
+            "n": 15,
+            "base": 0.13333333333333333,
+            "candidate": 0.2,
+            "gains": 1,
+            "losses": 0,
+            "groups": 15
+          },
+          "wsbfull_basic": {
+            "n": 1,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 1
+          },
+          "wsbfull_chain": {
+            "n": 12,
+            "base": 0.16666666666666666,
+            "candidate": 0.25,
+            "gains": 1,
+            "losses": 0,
+            "groups": 12
+          },
+          "wsbfull_ml_st": {
+            "n": 3,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 3
+          },
+          "wsbfull_model_mh": {
+            "n": 3,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 3
+          },
+          "wsbfull_multihop_st": {
+            "n": 3,
+            "base": 0.6666666666666666,
+            "candidate": 0.6666666666666666,
+            "gains": 0,
+            "losses": 0,
+            "groups": 3
+          }
+        },
+        "macro": [
+          0.7115862573099415,
+          0.6944809941520468
+        ],
+        "delta": -0.017105263157894735,
+        "interval95": [
+          -0.04927540204678362,
+          0.013669590643274854
+        ],
+        "pooled": [
+          0.6056338028169014,
+          0.5774647887323944
+        ],
+        "gains": 2,
+        "losses": 4
+      }
+    },
+    "unseen": {
+      "n": 119,
+      "passes": {
+        "original": 43,
+        "translated": 39,
+        "merge": 41
+      },
+      "original": {
+        "families": {
+          "chain_capital": {
+            "n": 9,
+            "base": 0.3333333333333333,
+            "candidate": 0.3333333333333333,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "couplet": {
+            "n": 5,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 5
+          },
+          "couplet1": {
+            "n": 5,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 5
+          },
+          "hop_city": {
+            "n": 4,
+            "base": 0.25,
+            "candidate": 0.25,
+            "gains": 0,
+            "losses": 0,
+            "groups": 4
+          },
+          "hop_person2": {
+            "n": 6,
+            "base": 0.3333333333333333,
+            "candidate": 0.16666666666666666,
+            "gains": 0,
+            "losses": 1,
+            "groups": 6
+          },
+          "htl_bridge": {
+            "n": 15,
+            "base": 0.7333333333333333,
+            "candidate": 0.6666666666666666,
+            "gains": 0,
+            "losses": 1,
+            "groups": 15
+          },
+          "onehop_slice": {
+            "n": 18,
+            "base": 0.3888888888888889,
+            "candidate": 0.3888888888888889,
+            "gains": 0,
+            "losses": 0,
+            "groups": 18
+          },
+          "oneword2": {
+            "n": 5,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 5
+          },
+          "scene": {
+            "n": 3,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 3
+          },
+          "wsbfull_arith": {
+            "n": 5,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 5
+          },
+          "wsbfull_basic": {
+            "n": 1,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 1
+          },
+          "wsbfull_dm": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "wsbfull_ml": {
+            "n": 9,
+            "base": 0.2222222222222222,
+            "candidate": 0.2222222222222222,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "wsbfull_ml_st": {
+            "n": 6,
+            "base": 0.5,
+            "candidate": 0.3333333333333333,
+            "gains": 0,
+            "losses": 1,
+            "groups": 6
+          },
+          "wsbfull_model_mh": {
+            "n": 7,
+            "base": 0.0,
+            "candidate": 0.14285714285714285,
+            "gains": 1,
+            "losses": 0,
+            "groups": 7
+          },
+          "wsbfull_multihop_st": {
+            "n": 6,
+            "base": 0.16666666666666666,
+            "candidate": 0.16666666666666666,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "wsbfull_poetry": {
+            "n": 3,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 3
+          },
+          "wsbfull_typo": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          }
+        },
+        "macro": [
+          0.329320987654321,
+          0.3150352733686067
+        ],
+        "delta": -0.01428571428571429,
+        "interval95": [
+          -0.044444444444444446,
+          0.01216931216931217
+        ],
+        "pooled": [
+          0.36134453781512604,
+          0.3445378151260504
+        ],
+        "gains": 1,
+        "losses": 3
+      },
+      "translated": {
+        "families": {
+          "chain_capital": {
+            "n": 9,
+            "base": 0.3333333333333333,
+            "candidate": 0.3333333333333333,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "couplet": {
+            "n": 5,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 5
+          },
+          "couplet1": {
+            "n": 5,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 5
+          },
+          "hop_city": {
+            "n": 4,
+            "base": 0.25,
+            "candidate": 0.25,
+            "gains": 0,
+            "losses": 0,
+            "groups": 4
+          },
+          "hop_person2": {
+            "n": 6,
+            "base": 0.16666666666666666,
+            "candidate": 0.16666666666666666,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "htl_bridge": {
+            "n": 15,
+            "base": 0.7333333333333333,
+            "candidate": 0.6666666666666666,
+            "gains": 0,
+            "losses": 1,
+            "groups": 15
+          },
+          "onehop_slice": {
+            "n": 18,
+            "base": 0.2777777777777778,
+            "candidate": 0.3888888888888889,
+            "gains": 2,
+            "losses": 0,
+            "groups": 18
+          },
+          "oneword2": {
+            "n": 5,
+            "base": 0.8,
+            "candidate": 1.0,
+            "gains": 1,
+            "losses": 0,
+            "groups": 5
+          },
+          "scene": {
+            "n": 3,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 3
+          },
+          "wsbfull_arith": {
+            "n": 5,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 5
+          },
+          "wsbfull_basic": {
+            "n": 1,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 1
+          },
+          "wsbfull_dm": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "wsbfull_ml": {
+            "n": 9,
+            "base": 0.2222222222222222,
+            "candidate": 0.2222222222222222,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "wsbfull_ml_st": {
+            "n": 6,
+            "base": 0.16666666666666666,
+            "candidate": 0.3333333333333333,
+            "gains": 2,
+            "losses": 1,
+            "groups": 6
+          },
+          "wsbfull_model_mh": {
+            "n": 7,
+            "base": 0.14285714285714285,
+            "candidate": 0.14285714285714285,
+            "gains": 0,
+            "losses": 0,
+            "groups": 7
+          },
+          "wsbfull_multihop_st": {
+            "n": 6,
+            "base": 0.3333333333333333,
+            "candidate": 0.16666666666666666,
+            "gains": 1,
+            "losses": 2,
+            "groups": 6
+          },
+          "wsbfull_poetry": {
+            "n": 3,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 3
+          },
+          "wsbfull_typo": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          }
+        },
+        "macro": [
+          0.3014550264550264,
+          0.3150352733686067
+        ],
+        "delta": 0.013580246913580285,
+        "interval95": [
+          -0.03518518518518518,
+          0.06296296296296296
+        ],
+        "pooled": [
+          0.3277310924369748,
+          0.3445378151260504
+        ],
+        "gains": 6,
+        "losses": 4
+      }
+    },
+    "additional": {
+      "n": 86,
+      "passes": {
+        "original": 23,
+        "translated": 27,
+        "merge": 30
+      },
+      "original": {
+        "families": {
+          "onehop_slice": {
+            "n": 22,
+            "base": 0.4090909090909091,
+            "candidate": 0.45454545454545453,
+            "gains": 1,
+            "losses": 0,
+            "groups": 22
+          },
+          "wsbfull_chain": {
+            "n": 12,
+            "base": 0.0,
+            "candidate": 0.25,
+            "gains": 3,
+            "losses": 0,
+            "groups": 12
+          },
+          "wsbfull_dm": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "wsbfull_ml": {
+            "n": 9,
+            "base": 0.2222222222222222,
+            "candidate": 0.2222222222222222,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "wsbfull_ml_st": {
+            "n": 9,
+            "base": 0.5555555555555556,
+            "candidate": 0.5555555555555556,
+            "gains": 1,
+            "losses": 1,
+            "groups": 9
+          },
+          "wsbfull_model_mh": {
+            "n": 10,
+            "base": 0.1,
+            "candidate": 0.4,
+            "gains": 3,
+            "losses": 0,
+            "groups": 10
+          },
+          "wsbfull_multihop_st": {
+            "n": 9,
+            "base": 0.3333333333333333,
+            "candidate": 0.3333333333333333,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "wsbfull_poetry": {
+            "n": 3,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 3
+          },
+          "wsbfull_typo": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          }
+        },
+        "macro": [
+          0.2911335578002245,
+          0.35729517396184063
+        ],
+        "delta": 0.06616161616161614,
+        "interval95": [
+          0.011840628507295177,
+          0.12284231200897863
+        ],
+        "pooled": [
+          0.26744186046511625,
+          0.3488372093023256
+        ],
+        "gains": 8,
+        "losses": 1
+      },
+      "translated": {
+        "families": {
+          "onehop_slice": {
+            "n": 22,
+            "base": 0.36363636363636365,
+            "candidate": 0.45454545454545453,
+            "gains": 2,
+            "losses": 0,
+            "groups": 22
+          },
+          "wsbfull_chain": {
+            "n": 12,
+            "base": 0.16666666666666666,
+            "candidate": 0.25,
+            "gains": 1,
+            "losses": 0,
+            "groups": 12
+          },
+          "wsbfull_dm": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "wsbfull_ml": {
+            "n": 9,
+            "base": 0.2222222222222222,
+            "candidate": 0.2222222222222222,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "wsbfull_ml_st": {
+            "n": 9,
+            "base": 0.4444444444444444,
+            "candidate": 0.5555555555555556,
+            "gains": 2,
+            "losses": 1,
+            "groups": 9
+          },
+          "wsbfull_model_mh": {
+            "n": 10,
+            "base": 0.4,
+            "candidate": 0.4,
+            "gains": 0,
+            "losses": 0,
+            "groups": 10
+          },
+          "wsbfull_multihop_st": {
+            "n": 9,
+            "base": 0.4444444444444444,
+            "candidate": 0.3333333333333333,
+            "gains": 1,
+            "losses": 2,
+            "groups": 9
+          },
+          "wsbfull_poetry": {
+            "n": 3,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 3
+          },
+          "wsbfull_typo": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          }
+        },
+        "macro": [
+          0.3379349046015713,
+          0.35729517396184063
+        ],
+        "delta": 0.019360269360269355,
+        "interval95": [
+          -0.04152637485970819,
+          0.08108866442199776
+        ],
+        "pooled": [
+          0.313953488372093,
+          0.3488372093023256
+        ],
+        "gains": 6,
+        "losses": 3
+      }
+    },
+    "earlier_families": {
+      "n": 104,
+      "passes": {
+        "original": 47,
+        "translated": 55,
+        "merge": 52
+      },
+      "original": {
+        "families": {
+          "chain_capital": {
+            "n": 9,
+            "base": 0.3333333333333333,
+            "candidate": 0.3333333333333333,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "couplet": {
+            "n": 5,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 5
+          },
+          "couplet1": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "hop_city": {
+            "n": 4,
+            "base": 0.25,
+            "candidate": 0.25,
+            "gains": 0,
+            "losses": 0,
+            "groups": 4
+          },
+          "hop_person2": {
+            "n": 6,
+            "base": 0.3333333333333333,
+            "candidate": 0.16666666666666666,
+            "gains": 0,
+            "losses": 1,
+            "groups": 6
+          },
+          "htl_bridge": {
+            "n": 34,
+            "base": 0.7352941176470589,
+            "candidate": 0.7647058823529411,
+            "gains": 2,
+            "losses": 1,
+            "groups": 34
+          },
+          "ml_seq": {
+            "n": 8,
+            "base": 0.5,
+            "candidate": 0.625,
+            "gains": 1,
+            "losses": 0,
+            "groups": 8
+          },
+          "oneword2": {
+            "n": 6,
+            "base": 0.8333333333333334,
+            "candidate": 1.0,
+            "gains": 1,
+            "losses": 0,
+            "groups": 6
+          },
+          "scene": {
+            "n": 4,
+            "base": 0.0,
+            "candidate": 0.25,
+            "gains": 1,
+            "losses": 0,
+            "groups": 4
+          },
+          "wsbfull_arith": {
+            "n": 20,
+            "base": 0.1,
+            "candidate": 0.15,
+            "gains": 2,
+            "losses": 1,
+            "groups": 20
+          },
+          "wsbfull_basic": {
+            "n": 2,
+            "base": 0.0,
+            "candidate": 0.5,
+            "gains": 1,
+            "losses": 0,
+            "groups": 2
+          }
+        },
+        "macro": [
+          0.37139037433155075,
+          0.4581550802139038
+        ],
+        "delta": 0.08676470588235302,
+        "interval95": [
+          0.0015597147950089146,
+          0.17428698752228164
+        ],
+        "pooled": [
+          0.4519230769230769,
+          0.5
+        ],
+        "gains": 8,
+        "losses": 3
+      },
+      "translated": {
+        "families": {
+          "chain_capital": {
+            "n": 9,
+            "base": 0.3333333333333333,
+            "candidate": 0.3333333333333333,
+            "gains": 0,
+            "losses": 0,
+            "groups": 9
+          },
+          "couplet": {
+            "n": 5,
+            "base": 1.0,
+            "candidate": 1.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 5
+          },
+          "couplet1": {
+            "n": 6,
+            "base": 0.0,
+            "candidate": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "hop_city": {
+            "n": 4,
+            "base": 0.25,
+            "candidate": 0.25,
+            "gains": 0,
+            "losses": 0,
+            "groups": 4
+          },
+          "hop_person2": {
+            "n": 6,
+            "base": 0.16666666666666666,
+            "candidate": 0.16666666666666666,
+            "gains": 0,
+            "losses": 0,
+            "groups": 6
+          },
+          "htl_bridge": {
+            "n": 34,
+            "base": 0.8529411764705882,
+            "candidate": 0.7647058823529411,
+            "gains": 0,
+            "losses": 3,
+            "groups": 34
+          },
+          "ml_seq": {
+            "n": 8,
+            "base": 0.875,
+            "candidate": 0.625,
+            "gains": 0,
+            "losses": 2,
+            "groups": 8
+          },
+          "oneword2": {
+            "n": 6,
+            "base": 0.8333333333333334,
+            "candidate": 1.0,
+            "gains": 1,
+            "losses": 0,
+            "groups": 6
+          },
+          "scene": {
+            "n": 4,
+            "base": 0.25,
+            "candidate": 0.25,
+            "gains": 0,
+            "losses": 0,
+            "groups": 4
+          },
+          "wsbfull_arith": {
+            "n": 20,
+            "base": 0.1,
+            "candidate": 0.15,
+            "gains": 1,
+            "losses": 0,
+            "groups": 20
+          },
+          "wsbfull_basic": {
+            "n": 2,
+            "base": 0.5,
+            "candidate": 0.5,
+            "gains": 0,
+            "losses": 0,
+            "groups": 2
+          }
+        },
+        "macro": [
+          0.4692067736185383,
+          0.4581550802139038
+        ],
+        "delta": -0.011051693404634522,
+        "interval95": [
+          -0.05080213903743316,
+          0.02985739750445632
+        ],
+        "pooled": [
+          0.5288461538461539,
+          0.5
+        ],
+        "gains": 2,
+        "losses": 5
+      }
+    }
+  },
+  "passes_gate": false
+}
