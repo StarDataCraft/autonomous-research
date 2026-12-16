@@ -1,0 +1,49 @@
+{
+  "rows": 2175,
+  "families": {
+    "wsbfull_arith": 342,
+    "wsbfull_chain": 101,
+    "htl_bridge": 492,
+    "hop_product": 122,
+    "hop_city": 50,
+    "hop_person2": 94,
+    "wsbfull_multihop_st": 77,
+    "wsbfull_model_mh": 85,
+    "ml_seq": 131,
+    "wsbfull_ml_st": 74,
+    "wsbfull_ml": 73,
+    "chain_capital": 119,
+    "oneword2": 111,
+    "couplet": 83,
+    "couplet1": 103,
+    "scene": 68,
+    "wsbfull_dm": 50
+  },
+  "excluded": {
+    "license_or_cache": 41
+  },
+  "visits": [
+    0,
+    6,
+    9,
+    12,
+    13,
+    17,
+    18,
+    21,
+    24,
+    25,
+    29,
+    30,
+    33,
+    36,
+    37,
+    41
+  ],
+  "manifests": {
+    "fresh": "8922ec2695b45d6b32fa7d822e2fd03485f999a2891b806c567977d9c88c128b",
+    "fit": "ea742f8d3f051fab242e29e917d0168cb2742f12c4dd0695efcf2423192e5a14",
+    "dev": "89cde5d0a371f93bf60501e6b01a45791d6929d9a25acfbf6123cc9981e5e5b2",
+    "audit": "94dbb6db043cc84ac2353aa4cb2dba56d23e83a578a920349c4b734b41cb8e45"
+  }
+}
