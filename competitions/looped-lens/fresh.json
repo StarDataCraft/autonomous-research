@@ -1,0 +1,102 @@
+{
+  "split": "fresh",
+  "visits": [
+    12,
+    24,
+    34,
+    35,
+    36,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "reference_sha256": "659a7c385f1ca5ad40014346a2837e3cd136471af7fa2ffb696716a7282897b6",
+  "rows_sha256": "ad7ffe078a9a0de8c58fc769eb0234e22b1b4d8581aac4d8392b82eb4c2d0fb9",
+  "counts": {
+    "plain": {
+      "math_two": [
+        11,
+        80
+      ],
+      "math_steps": [
+        0,
+        80
+      ],
+      "mind": [
+        1,
+        80
+      ],
+      "typo": [
+        51,
+        80
+      ],
+      "hop_product": [
+        10,
+        20
+      ]
+    },
+    "deflated": {
+      "math_two": [
+        8,
+        80
+      ],
+      "math_steps": [
+        0,
+        80
+      ],
+      "mind": [
+        1,
+        80
+      ],
+      "typo": [
+        40,
+        80
+      ],
+      "hop_product": [
+        10,
+        20
+      ]
+    }
+  },
+  "paired": {
+    "deflated": {
+      "math_two": {
+        "gains": 1,
+        "losses": 4,
+        "both": 7,
+        "neither": 68
+      },
+      "math_steps": {
+        "gains": 0,
+        "losses": 0,
+        "both": 0,
+        "neither": 80
+      },
+      "mind": {
+        "gains": 0,
+        "losses": 0,
+        "both": 1,
+        "neither": 79
+      },
+      "typo": {
+        "gains": 3,
+        "losses": 14,
+        "both": 37,
+        "neither": 26
+      },
+      "hop_product": {
+        "gains": 1,
+        "losses": 1,
+        "both": 9,
+        "neither": 9
+      }
+    }
+  },
+  "macro": {
+    "plain": 0.25749999999999995,
+    "deflated": 0.2225
+  },
+  "selected": "deflated"
+}

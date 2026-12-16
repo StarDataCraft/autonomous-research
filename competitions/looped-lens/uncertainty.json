@@ -1,0 +1,25 @@
+{
+  "method": "deflated",
+  "macro_delta": -0.035,
+  "paired_bootstrap_95": [
+    -0.06999999999999999,
+    0.0
+  ],
+  "family_delta": {
+    "math_two": -0.0375,
+    "math_steps": 0.0,
+    "mind": 0.0,
+    "typo": -0.1375,
+    "hop_product": 0.0
+  },
+  "omit_one_family_delta": {
+    "math_two": -0.034375,
+    "math_steps": -0.043750000000000004,
+    "mind": -0.043750000000000004,
+    "typo": -0.009375,
+    "hop_product": -0.043750000000000004
+  },
+  "advance": false,
+  "seed": 20261216,
+  "replicates": 10000
+}
