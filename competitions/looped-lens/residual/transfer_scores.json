@@ -1,0 +1,266 @@
+{
+  "split": "transfer",
+  "gain": 180,
+  "metric": "string-match plurality",
+  "primary": {
+    "families": {
+      "chain_capital": {
+        "n": 22,
+        "base": 0.6363636363636364,
+        "candidate": 0.7727272727272727,
+        "gains": 4,
+        "losses": 1,
+        "groups": 22
+      },
+      "couplet": {
+        "n": 10,
+        "base": 1.0,
+        "candidate": 1.0,
+        "gains": 0,
+        "losses": 0,
+        "groups": 10
+      },
+      "couplet1": {
+        "n": 12,
+        "base": 0.16666666666666666,
+        "candidate": 0.0,
+        "gains": 0,
+        "losses": 2,
+        "groups": 12
+      },
+      "hop_city": {
+        "n": 6,
+        "base": 0.6666666666666666,
+        "candidate": 0.3333333333333333,
+        "gains": 0,
+        "losses": 2,
+        "groups": 6
+      },
+      "hop_person2": {
+        "n": 12,
+        "base": 0.25,
+        "candidate": 0.08333333333333333,
+        "gains": 0,
+        "losses": 2,
+        "groups": 12
+      },
+      "htl_bridge": {
+        "n": 73,
+        "base": 0.4520547945205479,
+        "candidate": 0.684931506849315,
+        "gains": 19,
+        "losses": 2,
+        "groups": 73
+      },
+      "ml_seq": {
+        "n": 15,
+        "base": 0.5333333333333333,
+        "candidate": 0.9333333333333333,
+        "gains": 6,
+        "losses": 0,
+        "groups": 15
+      },
+      "oneword2": {
+        "n": 13,
+        "base": 0.7692307692307693,
+        "candidate": 0.6923076923076923,
+        "gains": 0,
+        "losses": 1,
+        "groups": 13
+      },
+      "scene": {
+        "n": 8,
+        "base": 0.0,
+        "candidate": 0.125,
+        "gains": 1,
+        "losses": 0,
+        "groups": 8
+      },
+      "wsbfull_arith": {
+        "n": 40,
+        "base": 0.05,
+        "candidate": 0.025,
+        "gains": 0,
+        "losses": 1,
+        "groups": 40
+      },
+      "wsbfull_basic": {
+        "n": 5,
+        "base": 0.4,
+        "candidate": 0.8,
+        "gains": 2,
+        "losses": 0,
+        "groups": 5
+      }
+    },
+    "macro": [
+      0.4476650787983292,
+      0.49545149744402545
+    ],
+    "delta": 0.04778641864569627,
+    "interval95": [
+      -0.021376356364681392,
+      0.11701906204007696
+    ],
+    "pooled": [
+      0.4074074074074074,
+      0.5046296296296297
+    ],
+    "gains": 32,
+    "losses": 11
+  },
+  "coverage": {
+    "families": {
+      "chain_capital": {
+        "n": 22,
+        "base": 0.6363636363636364,
+        "candidate": 0.7727272727272727,
+        "gains": 4,
+        "losses": 1,
+        "groups": 22
+      },
+      "couplet": {
+        "n": 10,
+        "base": 1.0,
+        "candidate": 1.0,
+        "gains": 0,
+        "losses": 0,
+        "groups": 10
+      },
+      "couplet1": {
+        "n": 12,
+        "base": 0.16666666666666666,
+        "candidate": 0.0,
+        "gains": 0,
+        "losses": 2,
+        "groups": 12
+      },
+      "hop_city": {
+        "n": 6,
+        "base": 1.0,
+        "candidate": 0.5,
+        "gains": 0,
+        "losses": 3,
+        "groups": 6
+      },
+      "hop_person2": {
+        "n": 12,
+        "base": 0.25,
+        "candidate": 0.16666666666666666,
+        "gains": 0,
+        "losses": 1,
+        "groups": 12
+      },
+      "htl_bridge": {
+        "n": 73,
+        "base": 0.5342465753424658,
+        "candidate": 0.7808219178082192,
+        "gains": 19,
+        "losses": 1,
+        "groups": 73
+      },
+      "ml_seq": {
+        "n": 15,
+        "base": 1.0,
+        "candidate": 1.0,
+        "gains": 0,
+        "losses": 0,
+        "groups": 15
+      },
+      "oneword2": {
+        "n": 13,
+        "base": 0.7692307692307693,
+        "candidate": 0.7692307692307693,
+        "gains": 0,
+        "losses": 0,
+        "groups": 13
+      },
+      "scene": {
+        "n": 8,
+        "base": 0.0,
+        "candidate": 0.25,
+        "gains": 2,
+        "losses": 0,
+        "groups": 8
+      },
+      "wsbfull_arith": {
+        "n": 40,
+        "base": 0.05,
+        "candidate": 0.325,
+        "gains": 11,
+        "losses": 0,
+        "groups": 40
+      },
+      "wsbfull_basic": {
+        "n": 5,
+        "base": 0.4,
+        "candidate": 0.8,
+        "gains": 2,
+        "losses": 0,
+        "groups": 5
+      }
+    },
+    "macro": [
+      0.5278643316003216,
+      0.578586056948448
+    ],
+    "delta": 0.050721725348126356,
+    "interval95": [
+      -0.018488056153062375,
+      0.11910965979848288
+    ],
+    "pooled": [
+      0.47685185185185186,
+      0.6157407407407407
+    ],
+    "gains": 38,
+    "losses": 8
+  },
+  "counts": [
+    88,
+    109
+  ],
+  "control": [
+    {
+      "family": {
+        "items": 216,
+        "comparisons": 8104,
+        "families": 11,
+        "matched": 0.4476650787983292,
+        "mismatched": 0.08489811350957054
+      },
+      "kind": {
+        "items": 197,
+        "comparisons": 2090,
+        "families": 11,
+        "matched": 0.4285583103764922,
+        "mismatched": 0.09712274257728802
+      }
+    },
+    {
+      "family": {
+        "items": 216,
+        "comparisons": 8104,
+        "families": 11,
+        "matched": 0.49545149744402545,
+        "mismatched": 0.08860666799645628
+      },
+      "kind": {
+        "items": 197,
+        "comparisons": 2090,
+        "families": 11,
+        "matched": 0.4911830919162297,
+        "mismatched": 0.1488122602931987
+      }
+    }
+  ],
+  "family_lift": {
+    "matched": 0.04778641864569627,
+    "mismatched": 0.003708554486885743
+  },
+  "kind_lift": {
+    "matched": 0.0626247815397375,
+    "mismatched": 0.05168951771591067
+  },
+  "passes_gate": false
+}
