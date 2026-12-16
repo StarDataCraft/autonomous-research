@@ -1,0 +1,56 @@
+{
+  "split": "test",
+  "selected": "starter",
+  "counts": {
+    "starter": {
+      "calendar": [
+        11,
+        76
+      ],
+      "math_one": [
+        23,
+        150
+      ],
+      "hop_landmark": [
+        11,
+        32
+      ],
+      "hop_person": [
+        9,
+        30
+      ]
+    },
+    "agreement": {
+      "calendar": [
+        6,
+        76
+      ],
+      "math_one": [
+        14,
+        150
+      ],
+      "hop_landmark": [
+        9,
+        32
+      ],
+      "hop_person": [
+        9,
+        30
+      ]
+    }
+  },
+  "paired": {
+    "starter": {
+      "gains": 0,
+      "losses": 0
+    },
+    "agreement": {
+      "gains": 16,
+      "losses": 0
+    }
+  },
+  "macro": {
+    "starter": 0.2354550438596491,
+    "agreement": 0.1883826754385965
+  }
+}
