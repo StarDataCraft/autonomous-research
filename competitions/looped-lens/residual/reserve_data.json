@@ -1,0 +1,30 @@
+{
+  "n": 190,
+  "groups": 190,
+  "families": {
+    "htl_bridge": 34,
+    "hop_person2": 6,
+    "chain_capital": 9,
+    "couplet1": 6,
+    "ml_seq": 8,
+    "scene": 4,
+    "hop_city": 4,
+    "couplet": 5,
+    "oneword2": 6,
+    "wsbfull_arith": 20,
+    "wsbfull_basic": 2,
+    "onehop_slice": 22,
+    "wsbfull_chain": 12,
+    "wsbfull_model_mh": 10,
+    "wsbfull_ml": 9,
+    "wsbfull_ml_st": 9,
+    "wsbfull_multihop_st": 9,
+    "wsbfull_dm": 6,
+    "wsbfull_typo": 6,
+    "wsbfull_poetry": 3
+  },
+  "excluded": {
+    "license_or_cache": 40
+  },
+  "sha256": "9ec11df9a8a347dc1e4fd68015dcf990049545dd7bb3e6b3f566f110fd2350d3"
+}

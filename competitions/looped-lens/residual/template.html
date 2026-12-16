@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop Lens · 解码器实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#162f31;font:15px/1.6 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:960px;margin:auto;padding:30px 24px 56px}header,nav,.head,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #c8ceca;padding-bottom:16px;font:600 13px monospace;letter-spacing:1px}header b{color:#146d61}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;margin:28px 0 4px}p{color:#476061;margin:5px 0 16px}nav{justify-content:flex-start;margin:24px 0 14px;gap:6px}button,select{font:inherit;color:inherit;border:1px solid #c4ceca;background:transparent;border-radius:7px;padding:7px 13px;cursor:pointer}button[aria-pressed=true]{color:white;background:#163c3e;border-color:#163c3e}button:hover{border-color:#107b66}section{border:1px solid #dbded9;border-radius:14px;background:#fffefa;margin-top:16px;padding:24px}h2{margin:0;font-size:20px}small{color:#506162}#stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}#stat div{border-left:2px solid #d4dbd7;padding-left:14px}strong{display:block;font-size:clamp(20px,3.4vw,32px)}.pos{color:#097364}.neg{color:#ae4422}.legend{font-size:13px;justify-content:flex-start;gap:18px;margin:18px 0 8px}.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.line{display:grid;align-items:center;grid-template-columns:165px 1fr 82px;gap:16px;border-top:1px solid #e5e9e5;padding:10px 0}.line small{display:block;font-size:12px}.line b{text-align:right}.bar{height:7px;margin:5px 0;background:#ebefec;border-radius:2px}.bar i{height:100%;background:var(--c);display:block;border-radius:2px}#detail{border-top:1px solid #d9e1dc;padding-top:14px;color:#395657}#detail p{margin:6px 0}.hint{font-size:13px;color:#536866}#probe .line{grid-template-columns:86px 1fr 140px}footer{margin-top:18px;font-size:13px;color:#516563}select{max-width:100%}
+@media(max-width:600px){main{padding:18px 12px}section{padding:15px}.line{grid-template-columns:109px 1fr 58px;gap:6px;font-size:13px}.line small{font-size:11px}#stat{gap:4px}#stat div{padding-left:6px}small{font-size:12px}nav button{font-size:13px;padding:7px 10px}#probe .line{grid-template-columns:55px 1fr 96px}#probe .line b{font-size:11px}.head{gap:6px}h2{font-size:18px}header{font-size:11px}.legend{gap:10px}#probe .line b span{display:block}}
+</style>
+<main><header><b>STARDATACRAFT / LOOP LENS</b><span>INKLING 2 MINI · 离线回放</span></header>
+<h1>换一类题，解码器还有效吗？</h1>
+<p>同一批隐藏状态，同样的十次读取。比较原始词汇筛选与训练后的低秩修正。所有结果来自公开数据，未在官方榜单计分。</p>
+<nav id="sets"><button data-set="transfer">跨题型 · 216</button><button data-set="audit">同题型 · 566</button><button data-set="lexical">历史 · 323</button><button data-set="test">历史 · 288</button></nav>
+<section><div class="head"><h2 id="title"></h2><select id="metric" aria-label="选择评测指标"><option value="primary">主要指标</option><option value="coverage">至少命中一次</option></select></div>
+<div id="stat" aria-live="polite"></div><p id="text"></p><div class="legend"><span style="--c:#869aab">Lexical Lens</span><span style="--c:#087866">低秩修正</span></div><div id="chart"></div><div id="detail"></div></section>
+<section><div class="head"><h2>中间值能读回来吗？</h2><select id="mode" aria-label="选择探针指标"><option value="assignment">配对正确率</option><option value="both_top1">两题都独立答对</option><option value="rows_top1">全部单题首选正确率</option></select></div>
+<p class="hint" id="definition"></p>
+<div class="legend"><span style="--c:#869aab">岭回归</span><span style="--c:#087866">线性对照</span><span style="--c:#cc7236">GELU</span></div>
+<div id="probe"></div>
+<p class="hint">第三轮配对正确率，GELU 相对同结构线性对照低 1.1 个百分点，95% 区间为 −4.8 到 +2.8。不能据此认定非线性更好。第 47 次读取在循环之外。</p></section>
+<footer>公开数据来自 garipovroma 的 CHARLIE 和 restart families。题型等权，区间按组重采样 10,000 次。历史题已经用于早期研究。每个解码器只读取当前位置的一次状态。页面不联网。</footer></main>
+<script>
+const D=/*DATA*/, el=id=>document.getElementById(id), pct=x=>(100*x).toFixed(1)+'%', pp=x=>(x>0?'+':'')+(x*100).toFixed(1), colors=['#869aab','#087866','#cc7236'];
+let name='transfer';
+const titles={htl_bridge:'国籍与首都',hop_person2:'人物关系 II',chain_capital:'地标与首都',couplet1:'对句续写',ml_seq:'多语言序列',scene:'场景概括',hop_city:'城市与大洲',couplet:'押韵补全',oneword2:'单词问答',wsbfull_arith:'复合算术',wsbfull_basic:'基础问答',calendar:'日历',math_one:'一步算术',math_steps:'多步算术',mind:'记忆与抄写',hop_person:'人物关系',hop_landmark:'地标',typo:'拼写纠错',math_two:'两步算术',math_two_sd:'个位数两步算术'};
+function bars(list){return '<div>'+list.map((x,i)=>'<div class="bar"><i style="--c:'+colors[i]+';width:'+100*x+'%"></i></div>').join('')+'</div>'}
+function show(){
+ document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===name));
+ const m=el('metric').value, d=D[name], r=d[m], cov=m==='coverage', audit=name==='audit';
+ el('title').textContent=cov?'十次读取的目标词覆盖率':audit?'每次读取的前十命中率':'五选一严格投票通过率';
+ el('stat').innerHTML=['Lexical Lens','低秩修正','变化（百分点）'].map((l,i)=>'<div><small>'+l+'</small><strong class="'+(i===2?(r.delta<0?'neg':'pos'):'')+'">'+(i===2?pp(r.delta):pct(r.macro[i]))+'</strong></div>').join('');
+ el('text').textContent=(cov?'只要一次出现目标词就算命中。':audit?'无干扰选项，统计每题十次读取中命中的比例。':'每次读取最多一票，目标词必须独自领先。')+'题型等权。变化的 95% 区间为 '+r.interval95.map(pp).join(' 至 ')+' 个百分点。';
+ el('chart').innerHTML=Object.entries(r.families).sort((a,b)=>b[1].candidate-b[1].base-a[1].candidate+a[1].base).map(([k,x])=>'<div class="line"><div>'+titles[k]+' · '+x.n+'<small>'+pct(x.base)+' → '+pct(x.candidate)+'</small></div>'+bars([x.base,x.candidate])+'<b class="'+(x.candidate<x.base?'neg':'pos')+'">'+pp(x.candidate-x.base)+'</b></div>').join('');
+ el('detail').innerHTML='<p>按题目汇总，'+r.gains+' 题改善，'+r.losses+' 题退步。'+(!cov&&!audit?'通过数从 '+d.counts.join(' 到 ')+'。':'')+'</p>';
+ if(!cov&&d.family_lift){
+  el('detail').innerHTML+='<p>把结果错配给同题型其他组，变化为 '+pp(d.family_lift.mismatched)+' 个百分点。</p>';
+  for(let k of ['seen','unseen']){const s=D.strata[name][k];if(s)el('detail').innerHTML+='<p class="hint">训练中'+(k==='seen'?'见过':'未见过')+'的目标词 · '+s.n+' 题，按题平均 '+s.pooled.map(pct).join(' → ')+'</p>'}
+ }
+}
+function probe(){
+ const k=el('mode').value, n=D.probe, f=k==='assignment'?1:k==='both_top1'?91:915;
+ el('definition').textContent=k==='assignment'?'91 对题的最终答案相同。评测时给出两个中间值，比较正确配对与互换配对的总分。':k==='both_top1'?'91 对题。两题都要在 51 个候选值中独立选对第一名。':'915 道题，每道在 51 个数值中选一个。';
+ el('probe').innerHTML=n.visits.map((v,j)=>{let a=['ridge','linear','nonlinear'].map(m=>n.models[m].per_visit[v][k]/f);return '<div class="line"><div>V'+v+'<small>'+(j===9?'末段':'第 '+(1+Math.floor(j/3))+' 轮')+'</small></div>'+bars(a)+'<b>'+a.map((x,i)=>'<span style="color:'+['#546b7d','#087866','#a9521c'][i]+'">'+pct(x)+'</span>').join(' ')+'</b></div>'}).join('');
+}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{name=b.dataset.set;show()});el('metric').onchange=show;el('mode').onchange=probe;show();probe()
+</script></html>
