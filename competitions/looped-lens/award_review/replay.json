@@ -1,0 +1,253 @@
+{
+  "schedules": {
+    "released": [
+      12,
+      24,
+      34,
+      35,
+      36,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "first": [
+      12,
+      24,
+      27,
+      29,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "second": [
+      24,
+      27,
+      29,
+      36,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "third": [
+      24,
+      29,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "lexical": {
+    "released": {
+      "counts": {
+        "math_two": [
+          13,
+          80
+        ],
+        "math_steps": [
+          1,
+          62
+        ],
+        "mind": [
+          1,
+          62
+        ],
+        "typo": [
+          29,
+          39
+        ],
+        "math_two_sd": [
+          18,
+          80
+        ]
+      },
+      "macro": 0.23266956162117453,
+      "gains": 0,
+      "losses": 0
+    },
+    "first": {
+      "counts": {
+        "math_two": [
+          9,
+          80
+        ],
+        "math_steps": [
+          2,
+          62
+        ],
+        "mind": [
+          1,
+          62
+        ],
+        "typo": [
+          28,
+          39
+        ],
+        "math_two_sd": [
+          17,
+          80
+        ]
+      },
+      "macro": 0.21826716294458232,
+      "gains": 4,
+      "losses": 9
+    },
+    "second": {
+      "counts": {
+        "math_two": [
+          7,
+          80
+        ],
+        "math_steps": [
+          1,
+          62
+        ],
+        "mind": [
+          1,
+          62
+        ],
+        "typo": [
+          29,
+          39
+        ],
+        "math_two_sd": [
+          14,
+          80
+        ]
+      },
+      "macro": 0.2076695616211745,
+      "gains": 2,
+      "losses": 12
+    },
+    "third": {
+      "counts": {
+        "math_two": [
+          7,
+          80
+        ],
+        "math_steps": [
+          0,
+          62
+        ],
+        "mind": [
+          1,
+          62
+        ],
+        "typo": [
+          23,
+          39
+        ],
+        "math_two_sd": [
+          14,
+          80
+        ]
+      },
+      "macro": 0.17367452440033085,
+      "gains": 0,
+      "losses": 17
+    }
+  },
+  "test": {
+    "released": {
+      "counts": {
+        "calendar": [
+          13,
+          76
+        ],
+        "math_one": [
+          26,
+          150
+        ],
+        "hop_landmark": [
+          11,
+          32
+        ],
+        "hop_person": [
+          10,
+          30
+        ]
+      },
+      "macro": 0.2553673245614035,
+      "gains": 0,
+      "losses": 0
+    },
+    "first": {
+      "counts": {
+        "calendar": [
+          14,
+          76
+        ],
+        "math_one": [
+          26,
+          150
+        ],
+        "hop_landmark": [
+          11,
+          32
+        ],
+        "hop_person": [
+          10,
+          30
+        ]
+      },
+      "macro": 0.25865679824561405,
+      "gains": 1,
+      "losses": 0
+    },
+    "second": {
+      "counts": {
+        "calendar": [
+          14,
+          76
+        ],
+        "math_one": [
+          26,
+          150
+        ],
+        "hop_landmark": [
+          11,
+          32
+        ],
+        "hop_person": [
+          10,
+          30
+        ]
+      },
+      "macro": 0.25865679824561405,
+      "gains": 1,
+      "losses": 0
+    },
+    "third": {
+      "counts": {
+        "calendar": [
+          14,
+          76
+        ],
+        "math_one": [
+          26,
+          150
+        ],
+        "hop_landmark": [
+          11,
+          32
+        ],
+        "hop_person": [
+          10,
+          30
+        ]
+      },
+      "macro": 0.25865679824561405,
+      "gains": 1,
+      "losses": 0
+    }
+  }
+}
