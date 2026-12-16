@@ -1,0 +1,33 @@
+{
+  "rows": 7942,
+  "families": {
+    "calendar": 462,
+    "math_one": 991,
+    "mind": 904,
+    "math_steps": 957,
+    "typo": 826,
+    "hop_person": 137,
+    "hop_landmark": 125,
+    "math_two_sd": 1093,
+    "math_two": 2447
+  },
+  "targets": 839,
+  "states_sha256": "a5e551f072eadeaa26faa30436e639b4548d10a2778c08e74a506735c67dbab8",
+  "rank": 128,
+  "ridge": 0.03,
+  "energy": 0.807371973991394,
+  "visits": [
+    12,
+    24,
+    34,
+    35,
+    36,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "bytes": 13069952,
+  "sha256": "126364b89d802663a2987c83588cbe8ed716a3c69859946522fde37333539260"
+}
