@@ -1,0 +1,360 @@
+{
+  "lexical": {
+    "counts": {
+      "plain": {
+        "math_two": [
+          6,
+          80
+        ],
+        "math_steps": [
+          0,
+          62
+        ],
+        "mind": [
+          1,
+          62
+        ],
+        "typo": [
+          28,
+          39
+        ],
+        "math_two_sd": [
+          13,
+          80
+        ]
+      },
+      "filter_only": {
+        "math_two": [
+          13,
+          80
+        ],
+        "math_steps": [
+          1,
+          62
+        ],
+        "mind": [
+          1,
+          62
+        ],
+        "typo": [
+          29,
+          39
+        ],
+        "math_two_sd": [
+          18,
+          80
+        ]
+      },
+      "merge_only": {
+        "math_two": [
+          6,
+          80
+        ],
+        "math_steps": [
+          0,
+          62
+        ],
+        "mind": [
+          1,
+          62
+        ],
+        "typo": [
+          28,
+          39
+        ],
+        "math_two_sd": [
+          14,
+          80
+        ]
+      },
+      "lexical": {
+        "math_two": [
+          13,
+          80
+        ],
+        "math_steps": [
+          1,
+          62
+        ],
+        "mind": [
+          1,
+          62
+        ],
+        "typo": [
+          29,
+          39
+        ],
+        "math_two_sd": [
+          18,
+          80
+        ]
+      }
+    },
+    "paired": {
+      "filter_only": {
+        "math_two": {
+          "gains": 7,
+          "losses": 0,
+          "both": 6,
+          "neither": 67
+        },
+        "math_steps": {
+          "gains": 1,
+          "losses": 0,
+          "both": 0,
+          "neither": 61
+        },
+        "mind": {
+          "gains": 0,
+          "losses": 0,
+          "both": 1,
+          "neither": 61
+        },
+        "typo": {
+          "gains": 1,
+          "losses": 0,
+          "both": 28,
+          "neither": 10
+        },
+        "math_two_sd": {
+          "gains": 5,
+          "losses": 0,
+          "both": 13,
+          "neither": 62
+        }
+      },
+      "merge_only": {
+        "math_two": {
+          "gains": 0,
+          "losses": 0,
+          "both": 6,
+          "neither": 74
+        },
+        "math_steps": {
+          "gains": 0,
+          "losses": 0,
+          "both": 0,
+          "neither": 62
+        },
+        "mind": {
+          "gains": 0,
+          "losses": 0,
+          "both": 1,
+          "neither": 61
+        },
+        "typo": {
+          "gains": 0,
+          "losses": 0,
+          "both": 28,
+          "neither": 11
+        },
+        "math_two_sd": {
+          "gains": 1,
+          "losses": 0,
+          "both": 13,
+          "neither": 66
+        }
+      },
+      "lexical": {
+        "math_two": {
+          "gains": 7,
+          "losses": 0,
+          "both": 6,
+          "neither": 67
+        },
+        "math_steps": {
+          "gains": 1,
+          "losses": 0,
+          "both": 0,
+          "neither": 61
+        },
+        "mind": {
+          "gains": 0,
+          "losses": 0,
+          "both": 1,
+          "neither": 61
+        },
+        "typo": {
+          "gains": 1,
+          "losses": 0,
+          "both": 28,
+          "neither": 10
+        },
+        "math_two_sd": {
+          "gains": 5,
+          "losses": 0,
+          "both": 13,
+          "neither": 62
+        }
+      }
+    },
+    "macro": {
+      "plain": 0.1943155500413565,
+      "filter_only": 0.23266956162117453,
+      "merge_only": 0.19681555004135648,
+      "lexical": 0.23266956162117453
+    }
+  },
+  "test": {
+    "counts": {
+      "plain": {
+        "calendar": [
+          11,
+          76
+        ],
+        "math_one": [
+          23,
+          150
+        ],
+        "hop_landmark": [
+          11,
+          32
+        ],
+        "hop_person": [
+          9,
+          30
+        ]
+      },
+      "filter_only": {
+        "calendar": [
+          12,
+          76
+        ],
+        "math_one": [
+          26,
+          150
+        ],
+        "hop_landmark": [
+          11,
+          32
+        ],
+        "hop_person": [
+          10,
+          30
+        ]
+      },
+      "merge_only": {
+        "calendar": [
+          13,
+          76
+        ],
+        "math_one": [
+          23,
+          150
+        ],
+        "hop_landmark": [
+          11,
+          32
+        ],
+        "hop_person": [
+          9,
+          30
+        ]
+      },
+      "lexical": {
+        "calendar": [
+          13,
+          76
+        ],
+        "math_one": [
+          26,
+          150
+        ],
+        "hop_landmark": [
+          11,
+          32
+        ],
+        "hop_person": [
+          10,
+          30
+        ]
+      }
+    },
+    "paired": {
+      "filter_only": {
+        "calendar": {
+          "gains": 1,
+          "losses": 0,
+          "both": 11,
+          "neither": 64
+        },
+        "math_one": {
+          "gains": 3,
+          "losses": 0,
+          "both": 23,
+          "neither": 124
+        },
+        "hop_landmark": {
+          "gains": 0,
+          "losses": 0,
+          "both": 11,
+          "neither": 21
+        },
+        "hop_person": {
+          "gains": 1,
+          "losses": 0,
+          "both": 9,
+          "neither": 20
+        }
+      },
+      "merge_only": {
+        "calendar": {
+          "gains": 2,
+          "losses": 0,
+          "both": 11,
+          "neither": 63
+        },
+        "math_one": {
+          "gains": 0,
+          "losses": 0,
+          "both": 23,
+          "neither": 127
+        },
+        "hop_landmark": {
+          "gains": 0,
+          "losses": 0,
+          "both": 11,
+          "neither": 21
+        },
+        "hop_person": {
+          "gains": 0,
+          "losses": 0,
+          "both": 9,
+          "neither": 21
+        }
+      },
+      "lexical": {
+        "calendar": {
+          "gains": 2,
+          "losses": 0,
+          "both": 11,
+          "neither": 63
+        },
+        "math_one": {
+          "gains": 3,
+          "losses": 0,
+          "both": 23,
+          "neither": 124
+        },
+        "hop_landmark": {
+          "gains": 0,
+          "losses": 0,
+          "both": 11,
+          "neither": 21
+        },
+        "hop_person": {
+          "gains": 1,
+          "losses": 0,
+          "both": 9,
+          "neither": 20
+        }
+      }
+    },
+    "macro": {
+      "plain": 0.2354550438596491,
+      "filter_only": 0.252077850877193,
+      "merge_only": 0.24203399122807018,
+      "lexical": 0.2553673245614035
+    }
+  }
+}

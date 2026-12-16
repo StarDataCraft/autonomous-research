@@ -15,13 +15,13 @@ from transfer import judge, macro
 
 def read(cache, split, tok):
     folder = cache / split
-    plan = folder / ('transfer.json' if split == 'val' else 'rows.json')
+    plan = folder / ('transfer.json' if split in ('val','test') else 'rows.json')
     rows = json.loads(plan.read_text())
     digest = sha256(plan.read_bytes())
     states = []
     for i, (r, q) in enumerate(rows):
         assert r['public'] and r['license'].startswith('MIT')
-        assert r['split'] == {'reference':'train', 'val':'val', 'fresh':'test', 'lexical':'test'}[split]
+        assert r['split'] == {'reference':'train', 'val':'val', 'fresh':'test', 'lexical':'test', 'test':'test'}[split]
         assert r['ids'] == tok.encode(r['model_input'], add_special_tokens=False).ids
         assert r['read_position'] == len(r['ids']) - 1
         assert r['read_token'] == tok.decode([r['ids'][-1]], skip_special_tokens=False)
