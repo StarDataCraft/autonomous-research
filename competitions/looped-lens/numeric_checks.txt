@@ -1,0 +1,5 @@
+1723 distinct IDs, input strings and raw state hashes
+matched macro difference in percentage points 3.643
+mismatched macro difference in percentage points 4.845
+Decision checks {'positive interval': True, 'no control family loss': True, 'matched improvement exceeds mismatched': False}
+Advance to broader testing False

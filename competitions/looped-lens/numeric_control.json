@@ -1,0 +1,45 @@
+{
+  "rows_sha256": "186489bc7e22ae92061980a4c7727b480c8cacebcd8e74e7a8e5af42a85de6c1",
+  "counts": {
+    "lexical": {
+      "mind": [
+        0,
+        70
+      ],
+      "typo": [
+        40,
+        60
+      ]
+    },
+    "reserve": {
+      "mind": [
+        0,
+        70
+      ],
+      "typo": [
+        40,
+        60
+      ]
+    }
+  },
+  "paired": {
+    "mind": {
+      "gains": 0,
+      "losses": 0,
+      "both": 0,
+      "neither": 70
+    },
+    "typo": {
+      "gains": 0,
+      "losses": 0,
+      "both": 40,
+      "neither": 20
+    }
+  },
+  "macro": {
+    "lexical": 0.3333333333333333,
+    "reserve": 0.3333333333333333
+  },
+  "changed_lists": 287,
+  "lists": 1300
+}

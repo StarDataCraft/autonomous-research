@@ -1,0 +1,96 @@
+{
+  "rows_sha256": "f56bc3033960bd607cef285753b9e9df9e7536f3098def35975b7d050d316585",
+  "counts": {
+    "lexical": {
+      "math_two": [
+        23,
+        132
+      ],
+      "math_two_sd": [
+        37,
+        220
+      ]
+    },
+    "reserve": {
+      "math_two": [
+        29,
+        132
+      ],
+      "math_two_sd": [
+        43,
+        220
+      ]
+    }
+  },
+  "paired": {
+    "math_two": {
+      "gains": 9,
+      "losses": 3,
+      "both": 20,
+      "neither": 100
+    },
+    "math_two_sd": {
+      "gains": 11,
+      "losses": 5,
+      "both": 32,
+      "neither": 172
+    }
+  },
+  "macro": {
+    "lexical": 0.1712121212121212,
+    "reserve": 0.20757575757575758
+  },
+  "changed_lists": 1277,
+  "lists": 3520,
+  "interval": {
+    "method": "reserve",
+    "macro_delta": 0.03636363636363636,
+    "paired_bootstrap_95": [
+      0.006060606060606061,
+      0.06818181818181818
+    ],
+    "family_delta": {
+      "math_two": 0.045454545454545456,
+      "math_two_sd": 0.02727272727272727
+    },
+    "omit_one_family_delta": {
+      "math_two": 0.02727272727272727,
+      "math_two_sd": 0.045454545454545456
+    },
+    "seed": 20261216,
+    "replicates": 10000,
+    "positive_interval": true
+  },
+  "assignment": {
+    "lexical": {
+      "math_two": {
+        "eligible": 132,
+        "comparisons": 2810,
+        "matched": 0.17424242424242425,
+        "mismatched": 0.06486841376143881
+      },
+      "math_two_sd": {
+        "eligible": 219,
+        "comparisons": 2632,
+        "matched": 0.1689497716894977,
+        "mismatched": 0.07054429588676166
+      }
+    },
+    "reserve": {
+      "math_two": {
+        "eligible": 132,
+        "comparisons": 2810,
+        "matched": 0.2196969696969697,
+        "mismatched": 0.13383749327127073
+      },
+      "math_two_sd": {
+        "eligible": 219,
+        "comparisons": 2632,
+        "matched": 0.1963470319634703,
+        "mismatched": 0.09847945053424506
+      }
+    }
+  },
+  "matched_delta": 0.03642590286425902,
+  "mismatched_delta": 0.04845211707865766
+}
