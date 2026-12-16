@@ -4,6 +4,12 @@
 
 [Phase 2 rules](https://ndif.us/looped-lens-challenge/) · [Leaderboard on Hugging Face](https://huggingface.co/spaces/NDIF/looped-lens-challenge) · [Current lens source](lexical_template.py) · [Validation log](lexical-checks.txt)
 
+## Loop Probe · Matched arithmetic controls
+
+[Download ten trained probes and the interactive report](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/loop_probe/loop-probe.zip) · [Study, controls and limitations](loop_probe/) · [New paired dataset](loop_probe/controls/pairs.csv)
+
+The development-selected probe correctly assigned two possible intermediate values to 63 of 91 same-answer pairs. Only 5 pairs had both correct first choices over the full 51-value vocabulary. The 768 newly generated pairs are a separate bank for future inference. This diagnostic study uses public cached states. The submitted-token interface remains unchanged.
+
 ## Lexical Lens · More distinct words per readout
 
 **[Download the offline kit](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/lexical-lens.zip)** · [Instructions](KIT.md) · [SHA-256](lexical-lens.sha256) · [Reproduce](REPLAY.md#repeat-the-calibration-and-lexical-studies)

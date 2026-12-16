@@ -10,6 +10,10 @@ Extract the archive, then open either HTML file. The two example CSVs use differ
 
 [Looped Lens Challenge · Phase 2](competitions/looped-lens/) · [Hugging Face leaderboard](https://huggingface.co/spaces/NDIF/looped-lens-challenge)
 
+**[Loop Probe](competitions/looped-lens/loop_probe/)** · [Download probes, report and control questions](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/loop_probe/loop-probe.zip)
+
+Can a linear decoder distinguish two intermediate values when the final answer is held fixed? Ten trained probes cover three passes and a late comparison. The selected probe assigned 63/91 pairs correctly, with both independent predictions correct on 5/91. The offline kit also includes 768 new pairs awaiting inference. Open `report.html` after extracting.
+
 **[Download Lexical Lens](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/lexical-lens.zip)** · [Quick start](competitions/looped-lens/KIT.md) · [Results](competitions/looped-lens/lexical.json) · [Reproduction](competitions/looped-lens/REPLAY.md)
 
 Lexical Lens uses ten token slots to show distinct words and numbers. On 323 public auxiliary questions, it passed 62 against 48 for the plain logit lens. Both passed 6/10 public practice questions. A [follow-up control](competitions/looped-lens/NUMERIC.md) found that wider number coverage can raise arithmetic scores even with unrelated readouts. Offline replay only, with no official submission. Extract the kit and run `python -B demo.py` for a dependency-free example.
