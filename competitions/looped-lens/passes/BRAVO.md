@@ -1,0 +1,7 @@
+# Candidate allocation on a second public source
+
+The previous supervised map raised aggregate retrieval but hurt unseen targets. Freeze ten original visits and combine the same two lexical rankings at each visit. Reserve the first k original tokens, fill all remaining slots from the trained ranking, remove lexical duplicates and stop at ten. No cross-visit communication.
+
+Use public BRAVO RELATIONS and CounterFact one- and two-hop families only. Filter to top-level MIT marks, disjoint exact inputs from earlier runs, and one item per shared activation ID (validation first, then lexicographic ID). The upstream paired items are flattened into a single-question benchmark. These sources include curated questions filtered by a successful model check. They cannot estimate private contest scores.
+
+Choose k from 0, 2, 5, 8, 10 by equal-family local five-choice pass rate on validation, requiring validation pooled unseen-target passes at least as high as k=10. Break ties toward larger k. Save before any BRAVO test predictions. Compare once with k=10 and k=0 on test. Use paired bootstrap within families, including a subject-clustered sensitivity interval. Report unseen targets (defined by previous supervised fitting words) and two-hop results separately. A nontrivial k needs a positive lower 95% bound against the original and no pooled unseen regression to advance. No additional tuning on these questions.
