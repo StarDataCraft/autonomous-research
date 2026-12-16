@@ -1,0 +1,2 @@
+Verified four metrics, all three filters, wraparound, reveal and reset at 390 px
+Verified four metrics, all three filters, wraparound, reveal and reset at 1280 px

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>循环中的中间值 · Inkling 2 Mini</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f7f7f2;color:#1c3036;font:16px/1.6 system-ui,sans-serif;max-width:1030px;padding:32px 24px 50px}
+header{border-top:4px solid;padding-top:12px;display:flex;justify-content:space-between;gap:12px;letter-spacing:.09em;font:600 12px ui-monospace,monospace;color:#17644e}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.045em;line-height:1.2;margin:30px 0 12px}
+p{margin:8px 0 17px;max-width:78ch}h2{font-size:23px;line-height:1.4;margin:0 0 12px}section{margin:28px 0 0;border-top:1px solid #c8d1ca;padding:22px 0 0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+button,select{border:1px solid #98afa5;color:#173934;border-radius:7px;background:#fff;padding:9px 13px;font:inherit;font-size:14px;cursor:pointer}
+button:hover{background:#e4eee6}button[aria-pressed=true],#reveal{background:#10624f;color:white;border-color:#10624f}
+button:focus-visible,select:focus-visible{outline:3px solid #bc610f;outline-offset:2px}
+small,.note{font-size:14px;color:#4d6463}.note{min-height:24px}
+#chart{font-variant-numeric:tabular-nums;margin:14px 0}
+.line{display:grid;grid-template-columns:112px 1fr 1fr 1fr;gap:10px;margin:9px 0}
+.cell{border-radius:5px;background:white;border:1px solid #dae2db;padding:10px 12px}
+.cell.primary{border:2px solid #19725e}.track{height:9px;border-radius:2px;background:#e3ebe6;margin:5px 0 0}
+.track i{background:#167861;height:100%;display:block;border-radius:2px}.track.second i{background:#9b7047}
+.head{text-align:center;color:#446260;font-weight:600;font-size:14px}.label{align-self:center;font-size:14px}
+.cell strong{font-size:21px}.cell small{display:block;margin-top:7px;font-size:12px}
+.badge{color:#196350;font-size:14px;font-weight:bold}.summary{padding:15px 19px;background:#e6efe9;border-left:4px solid #20654e}
+.legend{font-size:14px;margin:14px 0}.dot{display:inline-block;vertical-align:middle;background:#167861;margin-right:6px;width:10px;height:10px;border-radius:50%}.dot.brown{background:#9b7047;margin-left:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.expr{padding:18px 18px;background:#fff;border:1px solid #d9e3dc;border-radius:8px}.expr output{display:block;font:600 clamp(19px,3vw,29px)/1.6 ui-monospace,monospace}.expr b{color:#12644e}
+#answer{font-size:17px;color:#12644e;font-weight:600}footer{font-size:13px;color:#55706c;margin-top:27px}#count{margin-left:auto;font:14px ui-monospace,monospace}
+@media(max-width:650px){body{padding:22px 13px}.line{grid-template-columns:55px 1fr 1fr 1fr;gap:5px}.cell{padding:8px 5px}.cell strong{font-size:16px}.cell small{font-size:11px}.label,.head{font-size:12px}.two{grid-template-columns:1fr}.expr{padding:12px}header{font-size:10px}button,select{padding:9px 10px}.legend{font-size:12px}.dot.brown{margin-left:10px}}
+</style>
+<body>
+<header><span>STAR DATA CRAFT / LOOP PROBE</span><span>INKLING 2 MINI</span></header>
+<h1>相同答案，不同的中间值</h1>
+<p>读出模型在三次循环中保留的信息。每个位置各训练一个线性解码器，只读取当前题目最后一个词元的状态。</p>
+<p class="summary"><b>开发集选中的位置为第 47 次访问（从 0 开始编号）。</b> 在 91 对题中，给出两个中间值后，它能正确分配 63 对。让它从 51 个候选值中独立选出两题的答案，只有 5 对全对。</p>
+<section><h2>01　真实激活上的读出结果</h2>
+<div class="controls" id="metrics">
+<button data-key="assignment" aria-pressed="true">两值配对</button>
+<button data-key="both_top1" aria-pressed="false">两题均独立答对</button>
+<button data-key="rows_top1" aria-pressed="false">单题首选命中</button>
+<button data-key="rows_top5" aria-pressed="false">单题前五命中</button>
+</div>
+<p id="explain" class="note" aria-live="polite"></p>
+<div class="legend"><span class="dot"></span>线性解码器<span class="dot brown"></span>原始输出头（相同的 51 个值）</div>
+<div id="chart"></div>
+<small>每格上方是解码器成绩，下方是原始输出头成绩。横条从 0% 到 100%。格内 v 表示访问编号。每个位置都使用同一批测试数据。</small>
+<p>三个物理层的配对成绩取平均，第一轮为 79.5%，第二轮为 76.6%，第三轮为 64.1%。第三轮比第一轮低 15.4 个百分点。按最终答案分组重采样，95% 区间为下降 8.3 至 23.1 个百分点。</p>
+<p class="note">第 9 次访问在测试集中表现最好，属于事后发现。第 47 次访问相对原始输出头的配对差值区间包含零。实验衡量可以线性读出的信息，不能证明模型内部采用了某种计算路径。</p>
+</section>
+<section><h2>02　试做新题库</h2>
+<p>以下 768 对是新生成的对照题。每对数字和顺序相同，两题的第一步结果不同。这里只展示算术真值，模型尚未在这批题上运行。</p>
+<div class="controls"><select id="family" aria-label="题型"><option value="all">全部题型</option><option value="add">加法结合律</option><option value="multiply">乘法结合律</option><option value="subtract">加减恒等式</option></select><button id="prev">上一对</button><button id="next">下一对</button><span id="count"></span></div>
+<div class="two">
+<div class="expr"><small>题目 A</small><output id="left"></output><b id="a"></b></div>
+<div class="expr"><small>题目 B</small><output id="right"></output><b id="b"></b></div>
+</div>
+<div class="controls"><button id="reveal">查看计算结果</button><span id="answer" aria-live="polite"></span></div>
+</section>
+<footer>公开数据源为 garipovroma 的 CHARLIE 和 restart-families。研究使用本地缓存，未调用 NDIF。所有图表均为离线诊断结果。题库可在配套压缩包中获取。</footer>
+<script>
+const {stats,questions}=/*REPORT_DATA*/;
+const el=id=>document.getElementById(id);
+const about={assignment:'91 对题。给定一对中间值，在两种分配方式中选择总分更高的一种。平局计半分，随机基准为 50%。',both_top1:'91 对题。每题独立从 51 个中间值中选第一名，只有两题全对才得分。',rows_top1:'915 道未参与训练或选择的题。中间值排名第一才计分。',rows_top5:'915 道测试题。中间值进入前五即计分。'};
+function render(k){
+ document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',String(k===b.dataset.key)));
+ el('explain').textContent=about[k];
+ const val=obj=>k==='assignment'?obj[k]:obj[k]/(k==='both_top1'?91:915);
+ const pct=x=>(x*100).toFixed(1)+'%';
+ const cell=v=>{
+  const a=pct(val(stats.probes[v])),b=pct(val(stats.head[v]));
+  return '<div class="cell '+(v===47?'primary':'')+'"><strong>'+a+'</strong><div class="track"><i style="width:'+a+'"></i></div><small>v'+v+' · '+b+'</small><div class="track second"><i style="width:'+b+'"></i></div></div>';
+ };
+ el('chart').innerHTML='<div class="line head"><span>物理层</span><span>第一轮</span><span>第二轮</span><span>第三轮</span></div>'+[9,13,17].map(v=>'<div class="line"><div class="label">层 '+v+'</div>'+[v,v+12,v+24].map(cell).join('')+'</div>').join('')+'<div class="line"><div class="label">末段</div>'+cell(47)+'<div class="label badge" style="grid-column:3/5">开发集选定</div></div>';
+}
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>render(b.dataset.key));render('assignment');
+let pos=0,shown=false,items=questions;
+function show(){
+ const q=items[pos];el('count').textContent=(pos+1)+' / '+items.length;
+ for(const side of ['left','right']) el(side).textContent=q[side];
+ el('a').textContent=shown?'第一步得到 '+q.left_value:'';el('b').textContent=shown?'第一步得到 '+q.right_value:'';
+ el('answer').textContent=shown?'共同的最终答案为 '+q.final:'';el('reveal').textContent=shown?'隐藏结果':'查看计算结果';
+}
+el('family').onchange=e=>{items=questions.filter(q=>e.target.value==='all'||q.family===e.target.value);pos=0;shown=false;show()};
+function move(d){pos=(pos+d+items.length)%items.length;shown=false;show()}
+el('next').onclick=()=>move(1);el('prev').onclick=()=>move(-1);el('reveal').onclick=()=>{shown=!shown;show()};show();
+</script>
+</body></html>
