@@ -1,0 +1,130 @@
+{
+  "lexical": {
+    "total": {
+      "never_visible": 253,
+      "no_option_votes": 204,
+      "r51_100": 39,
+      "pass": 62,
+      "r11_20": 30,
+      "beyond_100": 133,
+      "r21_50": 51,
+      "visible_no_vote": 2,
+      "tie": 2,
+      "outvoted": 4
+    },
+    "families": {
+      "math_two": {
+        "never_visible": 66,
+        "no_option_votes": 46,
+        "r51_100": 14,
+        "pass": 13,
+        "r11_20": 18,
+        "beyond_100": 21,
+        "r21_50": 13,
+        "visible_no_vote": 1
+      },
+      "math_steps": {
+        "never_visible": 60,
+        "no_option_votes": 49,
+        "r21_50": 14,
+        "r11_20": 6,
+        "beyond_100": 26,
+        "tie": 1,
+        "r51_100": 14,
+        "pass": 1
+      },
+      "mind": {
+        "never_visible": 61,
+        "no_option_votes": 61,
+        "beyond_100": 58,
+        "r21_50": 3,
+        "pass": 1
+      },
+      "typo": {
+        "pass": 29,
+        "never_visible": 10,
+        "no_option_votes": 10,
+        "beyond_100": 5,
+        "r51_100": 3,
+        "r21_50": 1,
+        "r11_20": 1
+      },
+      "math_two_sd": {
+        "outvoted": 4,
+        "never_visible": 56,
+        "no_option_votes": 38,
+        "beyond_100": 23,
+        "r51_100": 8,
+        "pass": 18,
+        "r21_50": 20,
+        "visible_no_vote": 1,
+        "r11_20": 5,
+        "tie": 1
+      }
+    },
+    "rows_sha256": "32b0d00eb1660c165a7f3e701162ac72f22f423ec2ce0366e8583cacac24cdd8"
+  },
+  "test": {
+    "total": {
+      "never_visible": 201,
+      "no_option_votes": 168,
+      "beyond_100": 108,
+      "r21_50": 33,
+      "r11_20": 21,
+      "r51_100": 39,
+      "pass": 60,
+      "outvoted": 14,
+      "tie": 4,
+      "visible_no_vote": 9
+    },
+    "families": {
+      "calendar": {
+        "never_visible": 53,
+        "no_option_votes": 46,
+        "beyond_100": 15,
+        "r21_50": 11,
+        "r11_20": 10,
+        "r51_100": 17,
+        "pass": 13,
+        "outvoted": 8,
+        "tie": 1,
+        "visible_no_vote": 1
+      },
+      "math_one": {
+        "never_visible": 119,
+        "no_option_votes": 112,
+        "beyond_100": 76,
+        "pass": 26,
+        "r21_50": 18,
+        "r51_100": 20,
+        "r11_20": 5,
+        "tie": 3,
+        "outvoted": 1,
+        "visible_no_vote": 1
+      },
+      "hop_landmark": {
+        "outvoted": 3,
+        "never_visible": 16,
+        "beyond_100": 11,
+        "pass": 11,
+        "no_option_votes": 3,
+        "r51_100": 1,
+        "visible_no_vote": 2,
+        "r21_50": 2,
+        "r11_20": 2
+      },
+      "hop_person": {
+        "never_visible": 13,
+        "no_option_votes": 7,
+        "beyond_100": 6,
+        "r51_100": 1,
+        "pass": 10,
+        "r21_50": 2,
+        "outvoted": 2,
+        "visible_no_vote": 5,
+        "r11_20": 4
+      }
+    },
+    "rows_sha256": "ee930dce82e17b62d4c3b790e39170dfd6c97884f5a822754f989f40648f6418"
+  }
+}
