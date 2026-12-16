@@ -1,1 +1,4 @@
 18 fixed assertions + 500 deterministic randomized split checks passed
+360 offline, CSV, JSON, round trip, layout, invalid input, impossible split, reset OK
+820 offline, CSV, JSON, round trip, layout, invalid input, impossible split, reset OK
+1240 offline, CSV, JSON, round trip, layout, invalid input, impossible split, reset OK

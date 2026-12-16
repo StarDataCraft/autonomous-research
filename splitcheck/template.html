@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>SplitCheck · 分组交叉验证</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192a46;--muted:#506079;--bg:#f2f4f9;--line:#dbe1ec;--purple:#5345c7;--red:#bb422d}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:35px 32px}
+header,.line,.labels,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{letter-spacing:2px;border-bottom:1px solid #d5dbe5;padding-bottom:18px}
+.logo{display:flex;align-items:center;gap:11px}
+header small{font-size:12px;letter-spacing:1px;color:var(--muted)}
+h1{margin:34px 0 4px;font-size:clamp(28px,4vw,44px);line-height:1.25;letter-spacing:-1px}
+h2{font-size:18px;margin:0 0 12px}
+p{color:var(--muted);margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:20px;margin:26px 0 16px}
+article{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+textarea{display:block;width:100%;height:237px;background:#f7f8fc;padding:14px;border:1px solid #c6cee2;border-radius:9px;resize:vertical;font:15px/1.48 monospace;color:var(--ink)}
+button,.file{font:600 14px system-ui;cursor:pointer;background:#eceafa;border:0;color:#4434b9;border-radius:9px;padding:12px 15px;display:inline-block}
+button:hover,.file:hover{filter:brightness(.95)}
+.primary{background:var(--purple);color:white}
+button:focus-visible,.file:focus-within,textarea:focus{outline:3px solid #d68f14;outline-offset:3px}
+.file input{width:1px;opacity:0;position:absolute}
+.actions{margin-top:16px;justify-content:flex-start;gap:8px}
+#origin{margin:10px 0;color:var(--muted);overflow-wrap:anywhere;font-size:14px}
+.figure{color:var(--red);font:bold 49px/1.2 system-ui;letter-spacing:-2px}
+.safe{color:#177158}
+.labels{font-size:13px;color:var(--muted);margin-top:17px}
+.key,.fold,.tracks{display:flex;align-items:center;gap:10px}
+.key{gap:5px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.before{background:#bfc7db}.hit{background:#ef8867}.after{background:#6559d1}
+.fold{margin:16px 0;font:14px/1.25 system-ui;font-variant-numeric:tabular-nums}
+.fold>span{min-width:52px;overflow-wrap:anywhere}
+.fold>span:last-child{min-width:78px;text-align:right}
+.bars{flex:1}
+.tracks{gap:0;height:11px;background:#f3f4f8;margin:4px 0;border-radius:3px;overflow:hidden}
+.tracks i{height:100%}
+.chart{max-height:270px;overflow:auto}
+.advice{background:#f4f3fc;border-radius:10px;padding:12px 14px;font-size:14px;margin:12px 0}
+small,details,footer{color:var(--muted);font-size:14px}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+footer{padding-top:8px}
+[hidden]{display:none!important}
+@media(max-width:780px){main{padding:22px 16px}.grid{grid-template-columns:minmax(0,1fr)}article{padding:18px}textarea{height:164px}header small{font-size:11px}.fold{font-size:13px;gap:6px}}
+</style></head>
+<body><main>
+<header><b class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#5345c7"/><path d="M7 7h9M7 14h5m4 0h5M12 21h9" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="7" r="2" fill="#ffaf88"/></svg>SPLITCHECK</b><small>StarDataCraft　/　离线工具</small></header>
+<h1>训练集和验证集有重复分组吗？</h1>
+<p>检查同一个人、设备或实验条件是否出现在多个折中。只需要折号和组号，数据留在本机。</p>
+<div class="grid">
+<article><h2>导入分组表</h2>
+<div class="actions"><label class="file">选择文件<input id="file" type="file" accept=".csv,.tsv,.txt" aria-label="选择分组表"></label><button id="reset">恢复示例</button></div>
+<div id="origin">合成示例 · 按原始行序排列</div>
+<textarea id="input" spellcheck="false" aria-label="分组表">fold,group
+0,A
+1,A
+0,B
+0,B
+0,C
+1,D
+1,D
+1,E
+2,E
+2,F
+2,F
+2,F</textarea>
+<div class="actions"><button class="primary" id="run">检查跨折重叠 →</button></div>
+<details><summary>输入要求与适用范围</summary>
+<p>表头为 fold,group，支持逗号或制表符。折号为非负整数，组号区分大小写和前导零，忽略两端空格。请使用匿名编号，不支持带引号或空值。最多 25 万行、100 折。</p>
+<p>适用于整组留出的普通 K 折。若每行有多个关联实体，请先按连通关系确定组号。时间预测任务需要额外的时间约束。</p></details>
+</article>
+<article><h2>跨折样本占比</h2>
+<div id="report" role="status" aria-live="polite"></div>
+<div class="actions"><button id="download" class="primary" hidden>下载新折号 CSV ↓</button><button id="json" hidden>导出摘要 JSON ↓</button></div>
+</article></div>
+<footer>仅检测提供的组号。跨折重叠是否影响评估取决于实际预测目标。更换折号后请从原始特征重新训练所有模型，重新拟合预处理步骤，并再次检查类别比例。</footer>
+</main>
+<script>
+/* ENGINE */
+</script>
+<script>
+const $=s=>document.getElementById(s)
+const source=$('input'), demo=source.value
+let current, request=0
+function reset(message) {
+  current=null
+  $('download').hidden=$('json').hidden=true
+  $('report').textContent=message
+}
+function render(s) {
+  const scale=Math.max(...s.stats.map(f=>Math.max(f.n,f.after)))
+  const width=n=>100*n/scale+'%'
+  const fixed=s.possible
+  const bars=s.stats.map(f=>
+    '<div class="fold"><span>折 '+f.fold+'</span><div class="bars"><div class="tracks">'+
+    '<i class="before" style="width:'+width(f.n-f.exposed)+'"></i>'+
+    '<i class="hit" style="width:'+width(f.exposed)+'"></i></div>'+
+    (fixed?'<div class="tracks"><i class="after" style="width:'+width(f.after)+'"></i></div>':'')+
+    '</div><span>'+f.n+(fixed?' → '+f.after:'')+' 行</span></div>').join('')
+  let message='独立组数量少于折数，无法让每折都有样本。请减少折数后再检查。'
+  if(fixed) message=(s.shared?'新方案将同组样本放入同一折。':'原分组无重叠。可保留原折号，也可试用重新平衡的方案。')+
+    '最大组 '+s.largest+' 行，新方案最大折 '+Math.max(...s.stats.map(f=>f.after))+' 行，理论下限 '+s.lowerBound+' 行。'
+  const rate=s.exposed/s.n*100
+  const percent=rate>0&&rate<0.01?'&lt;0.01':rate<100&&rate>99.99?'&gt;99.99':String(+rate.toFixed(2))
+  $('report').innerHTML='<div class="line"><span class="figure '+(s.shared?'':'safe')+'">'+percent+
+    '%</span><b>'+s.exposed+' / '+s.n+' 行</b></div><p>'+s.groups+' 个组中有 '+s.shared+
+    ' 个跨越多个折。这些组内的每一行都计入分子。</p>'+
+    '<div class="labels"><span class="key"><i class="before"></i>原折内独立</span><span class="key"><i class="hit"></i>跨折</span>'+
+    (fixed?'<span class="key"><i class="after"></i>重新分组后</span>':'')+'</div>'+
+    '<div class="chart">'+bars+'</div><div class="advice">'+message+'</div>'+
+    (fixed?'<small>按组大小从大到小放入当前最小折。下载只含行号、原折号、跨折标记与新折号，行号从 1 开始。</small>':'')
+}
+function run() {
+  request++
+  reset('')
+  try {
+    current=audit(source.value)
+    render(current.summary)
+    $('download').hidden=!current.summary.possible
+    $('json').hidden=false
+  } catch(e) {reset(e.message)}
+}
+source.oninput=()=>{request++;$('origin').textContent='手动编辑';$('file').value='';reset('数据已更改，请重新检查。')}
+$('run').onclick=run
+$('reset').onclick=()=>{source.value=demo;$('file').value='';$('origin').textContent='合成示例 · 按原始行序排列';run()}
+$('file').onchange=async e=>{
+  const f=e.target.files[0]
+  if(!f)return
+  const id=++request
+  reset('读取中…')
+  $('origin').textContent=f.name
+  source.value=''
+  try {
+    if(f.size>16*1024*1024) throw Error('文件超过 16 MB，请只保留两列。')
+    const text=await f.text()
+    if(id!==request)return
+    source.value=text
+    run()
+  } catch(err) {if(id===request)reset(err.message)}
+}
+function save(name,content,type) {
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([content],{type}))
+  a.download=name
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+}
+$('download').onclick=()=>{if(current) save('splitcheck.csv',csv(current),'text/csv')}
+$('json').onclick=()=>{if(current) save('audit.json',JSON.stringify(current.summary,null,2),'application/json')}
+run()
+</script>
+</body></html>
