@@ -75,11 +75,16 @@ def run(cache,split):
     else:
         from round2 import read as historical
         assert split in ['test','lexical']
-        meta,x,_ = historical(cache,split,tok)
+        meta,x,prior_digest = historical(cache,split,tok)
         rows,raw = [q for _,q in meta],x[:,VISITS]
     result = dict(states=digest(raw),weights=sha256(WEIGHTS.read_bytes()).hexdigest(),scores={},outputs={})
     for gain in gains:
-        ids = predict(raw,gain,scale,w,bank,lens)
+        if split in ['test','lexical'] and gain==0:
+            saved = np.load(cache/split/'ranks.npz',allow_pickle=False)
+            assert saved['visits'].tolist()==VISITS and str(saved['rows_sha256'])==prior_digest
+            ids = torch.tensor(saved['chosen'])
+        else:
+            ids = predict(raw,gain,scale,w,bank,lens)
         path = cache/'residual'/f'{split}-{gain}.npy'
         np.save(path,ids.numpy(),allow_pickle=False)
         result['outputs'][gain] = sha256(path.read_bytes()).hexdigest()
