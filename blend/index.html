@@ -3,12 +3,29 @@
 <style>
 [hidden]{display:none!important}
 *{box-sizing:border-box}body{margin:5vh auto;padding:0 5%;max-width:1100px;background:#f3f4ed;color:#172f33;font:16px/1.6 system-ui}header,section{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}header{border-bottom:1px solid #bcc9bf;padding-bottom:14px;letter-spacing:2px}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-1px;margin:32px 0 0}article{background:white;padding:24px;border-radius:18px;flex:1 1 320px;min-width:0}article+article{background:#12383b;color:white;flex-grow:1.5}textarea{width:100%;height:215px;background:#f6f8f5;border:1px solid #ced9d3;border-radius:9px;padding:12px;font:15px/1.5 monospace}button,label{display:inline-block;cursor:pointer;padding:9px 14px;border-radius:9px;background:#dcf599;color:#122f33;font:bold 14px system-ui;border:none;margin:6px 3px 6px 0}label,button+button{background:#e2ebe7}strong{font-size:38px;color:#dcf599;display:block}i{display:block;background:#7ecabe;height:7px;margin:4px 0 13px;border-radius:5px}small{opacity:.83}p{margin:12px 0 24px}pre{white-space:pre-wrap;font-size:14px;overflow-wrap:anywhere}input{max-width:100%}
+article{min-width:0}header small{letter-spacing:1px}
+button:focus-visible,summary:focus-visible{outline:3px solid #f79866;outline-offset:2px}
+table{width:100%;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px 5px;text-align:right;border-bottom:1px solid #ffffff30}
+th:first-child,td:first-child{text-align:left}
+.scroll{max-width:100%;max-height:330px;overflow:auto}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+.note{color:#bfdbd9;font-size:14px;margin:12px 0}
+.meter{display:flex;justify-content:space-between}
+.track{background:#ffffff1c;border-radius:8px}
+.positive{color:#dcf599}.negative{color:#ffbd90}
+#source{overflow-wrap:anywhere;font-size:14px}
+#result{overflow-wrap:anywhere}
+#save,#pred{font-size:13px}
+#file{font:inherit;font-size:14px}
+#metric{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+@media(max-width:600px){body{margin:20px auto}article{padding:18px}h1{line-height:1.25}}
 </style>
-<header><b>◩ FOLDWISE</b><small>StarDataCraft / ML LAB</small></header>
+<header><b>◩ FOLDWISE　2.0</b><small>StarDataCraft / ML LAB</small></header>
 <h1>融合后，误差真的更小吗？</h1>
-<p>逐折留出验证 · 回归 RMSE 越低越好 · 所有数据仅在本机处理</p>
-<section><article><b>01　折外预测</b><p>按 fold,y,a,b 排列折号、真实值和两组预测。至少两折，每行一个样本。</p>
-<input type=file id=file accept=".csv"><p></p>
+<p>折外诊断与独立权重复核 · 回归 RMSE 越低越好 · 所有数据仅在本机处理</p>
+<section><article><b>01　折外预测</b><p>按 fold,y,a,b 排列折号、真实值和两组预测。至少两折，每行一个样本。若有每折预先拟合的 A 权重，增加第五列 w。</p>
+<input type=file id=file accept=".csv"><p id=source>当前数据 · 合成示例</p>
 <textarea id=data aria-label="CSV" spellcheck=false>fold,y,a,b
 1,10,12,9
 1,15,14,17
@@ -16,64 +33,142 @@
 2,20,19,22
 3,12,11,14
 3,15,17,13</textarea>
-<button id=run>验证融合 →</button><button id=demo>恢复合成示例</button></article>
-<article><b>02　验证结果</b><div id=result aria-live=polite></div><button id=save>下载 JSON 报告 ↓</button></article></section>
-<p><small>每轮只用其余折拟合 A 的权重，B 的权重为 1 − A。全量权重仅供后续预测。普通折外预测可能共享训练数据，正式评估请用嵌套验证或独立测试集。时间序列需另用前向验证。</small></p>
+<button id=run>验证融合 →</button><button id=demo>恢复合成示例</button>
+<details><summary>如何准备权重？</summary>
+四列模式用其余折的预测和标签拟合权重，只适合初步诊断。五列模式直接使用你提供的 w，同一折内必须一致。若要复核嵌套验证，请仅在外层训练集内生成内层折外预测并拟合 w，随后用外层模型预测该折。工具无法检查数据来源。
+<pre>fold,y,a,b,w
+0,10,12,9,0.3
+1,15,14,17,0.6</pre></details></article>
+<article><b>02　验证结果</b><div id=result aria-live=polite></div><button id=save>下载 JSON 报告 ↓</button><button id=pred>逐行预测 CSV ↓</button></article></section>
+<p><small>融合预测 = w × A + (1 − w) × B。请按样本 ID 对齐输入。逐行 CSV 包含原始标签和预测，仅保存在本机。普通折外预测可能共享训练数据，正式评估请用嵌套验证或独立测试集。时间序列需另用前向验证。</small></p>
 <script>
-function analyze(csv){
- const lines=csv.trim().split(/\r?\n/)
- if(lines.shift().replaceAll(' ','')!=='fold,y,a,b') throw Error('表头应为 fold,y,a,b')
- const groups=new Map()
- lines.forEach((line,i)=>{
-  const cells=line.split(',').map(x=>x.trim())
-  if(cells.length!==4||!/^\d{1,9}$/.test(cells[0])||cells.slice(1).some(x=>!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(x)||Math.abs(+x)>1e100)) throw Error('请检查第 '+(i+2)+' 行，折号须为非负整数，其余列须为有效数值')
-  const [f,y,a,b]=cells.map(Number)
-  if(!groups.has(f))groups.set(f,{fold:f,rows:[],num:0,den:0})
-  const g=groups.get(f)
-  g.rows.push([y,a,b]);g.num+=(y-b)*(a-b);g.den+=(a-b)**2
+function analyze(csv, exportRows = false) {
+ const lines = csv.trim().split(/\r?\n/)
+ const header = lines.shift().split(',').map(c => c.trim()).join(',')
+ const supplied = header === 'fold,y,a,b,w'
+ if (!supplied && header !== 'fold,y,a,b') throw Error('表头应为 fold,y,a,b 或 fold,y,a,b,w')
+ const groups = new Map()
+ const number = /^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i
+ lines.forEach((line,i) => {
+  const cells = line.split(',').map(x=>x.trim())
+  if (cells.length !== (supplied ? 5 : 4) || !/^\d{1,9}$/.test(cells[0]) ||
+      cells.slice(1).some(x=>!number.test(x)||Math.abs(+x)>1e100))
+   throw Error('请检查第 '+(i+2)+' 行，折号须为非负整数，其余列须为有效数值')
+  const [f,y,a,b,w] = cells.map(Number)
+  if (!groups.has(f)) groups.set(f,{fold:f,rows:[],num:0,den:0,w})
+  const g = groups.get(f)
+  if (supplied && (w<0 || w>1 || g.w !== w))
+   throw Error('请检查第 '+(i+2)+' 行，w 须在 0 至 1 之间且同一折内一致')
+  g.rows.push([y,a,b,i])
+  g.num += (y-b)*(a-b)
+  g.den += (a-b)**2
  })
- const gs=[...groups.values()]
- if(gs.length<2||gs.length>100)throw Error('需要 2 至 100 个不同折号')
- function fit(skip){
+ const gs = [...groups.values()]
+ if (gs.length<2 || gs.length>100) throw Error('需要 2 至 100 个不同折号')
+ function fit(skip) {
   let n=0,d=0
-  for(const g of gs)if(g!==skip){n+=g.num;d+=g.den}
-  return d?Math.max(0,Math.min(1,n/d)):0.5
+  for (const g of gs) if (g!==skip) { n+=g.num; d+=g.den }
+  return d ? Math.max(0,Math.min(1,n/d)) : 0.5
  }
- const scores={A:0,B:0,equal:0,blend:0}
- const folds=gs.map(g=>{
-  const w=fit(g)
-  let loss=0
-  for(const [y,a,b] of g.rows){
-   scores.A+=(y-a)**2;scores.B+=(y-b)**2;scores.equal+=(y-(a+b)/2)**2
-   loss+=(y-(w*a+(1-w)*b))**2
+ const scores = {A:0,B:0,equal:0,blend:0}
+ const rows = exportRows ? new Array(lines.length) : null
+ const folds = gs.map(g=>{
+  const w = supplied ? g.w : fit(g)
+  const losses = {A:0,B:0,equal:0,blend:0}
+  for (const [y,a,b,i] of g.rows) {
+   const pred = {A:a,B:b,equal:(a+b)/2,blend:w*a+(1-w)*b}
+   for (const key in losses) losses[key]+=(y-pred[key])**2
+   if (rows) rows[i]=[g.fold,y,a,b,w,pred.blend,y-pred.blend].join(',')
   }
-  scores.blend+=loss
-  return {fold:g.fold,n:g.rows.length,w,rmse:Math.sqrt(loss/g.rows.length)}
+  const local = {}
+  for (const key in losses) {
+   scores[key]+=losses[key]
+   local[key]=Math.sqrt(losses[key]/g.rows.length)
+  }
+  return {fold:g.fold,n:g.rows.length,w,rmse:local.blend,scores:local}
  })
- for(const k in scores)scores[k]=Math.sqrt(scores[k]/lines.length)
- return {n:lines.length,fullWeightA:fit(),scores,folds}
+ for (const k in scores) scores[k]=Math.sqrt(scores[k]/lines.length)
+ if (rows) return 'fold,y,a,b,w,prediction,residual\n'+rows.join('\n')+'\n'
+ const baseline = scores.A<=scores.B ? 'A' : 'B'
+ const wins = folds.filter(f=>f.rmse < f.scores[baseline]).length
+ return {n:lines.length,mode:supplied?'provided':'refit',fullWeightA:supplied?null:fit(),baseline,wins,scores,folds}
 }
 </script>
 <script>
-const $=id=>document.getElementById(id), dataBox=$('data'), example=dataBox.value
-let report
-function clearReport(){report=null;$('save').hidden=true;$('result').textContent='数据已变更，请重新验证'}
-function run(){
- clearReport()
- try{
- report=analyze(dataBox.value)
- const {n,fullWeightA,scores:s,folds}=report, delta=Math.min(s.A,s.B)-s.blend
- const fmt=x=>Number(x.toPrecision(5))
- $('result').innerHTML='<strong>'+fmt(s.blend)+'</strong>相较较优单模 '+(delta>0?'降低 ':delta<0?'升高 ':'持平 ')+fmt(Math.abs(delta))+'<p></p>'+
- Object.entries(s).map(([k,v],i)=>['模型 A','模型 B','等权平均','逐折融合'][i]+'　'+fmt(v)+'<i style="width:'+100*v/(Math.max(...Object.values(s))||1)+'%"></i>').join('')+
- n+' 行 · 全量 A 权重 '+fmt(fullWeightA)+'<details><summary>查看各折权重与误差</summary><pre>'+folds.map(f=>'折 '+f.fold+'　A '+fmt(f.w)+'　RMSE '+fmt(f.rmse)).join('\n')+'</pre></details>'
- $('save').hidden=false
- }catch(e){$('result').textContent=e.message}
+const $ = id=>document.getElementById(id), box=$('data'), example=box.value
+let report, revision=0
+function clearReport(message='数据已变更，请重新验证') {
+ report=null
+ $('save').hidden=$('pred').hidden=true
+ $('result').textContent=message
 }
-dataBox.oninput=clearReport
-$('file').onchange=async e=>{const file=e.target.files[0];if(file){dataBox.value=await file.text();run()}}
-$('demo').onclick=()=>{$('file').value='';dataBox.value=example;run()}
+function run() {
+ revision++
+ clearReport()
+ try {
+  report=analyze(box.value)
+  const {n,fullWeightA,scores:s,folds,baseline,wins,mode}=report
+  const delta=s[baseline]-s.blend, supplied=mode==='provided'
+  const fmt=x=>Number(x.toPrecision(5))
+  const change=x=>x>0?'positive':x<0?'negative':''
+  const label=supplied?'外部权重':'其余折拟合'
+  const percent=s[baseline] ? ' ('+fmt(100*Math.abs(delta)/s[baseline])+'%)' : ''
+  const bars=Object.entries(s).map(([k,v],i)=>
+   '<div class="meter"><span>'+['模型 A','模型 B','等权平均','逐折融合'][i]+'</span><b>'+fmt(v)+'</b></div>'+
+   '<div class="track"><i style="background:'+(i===3?'#dcf599':'#7ecabe')+';width:'+
+   100*v/(Math.max(...Object.values(s))||1)+'%"></i></div>').join('')
+  const rows=folds.map(f=>{
+   const gain=f.scores[baseline]-f.rmse
+   return '<tr><td>'+f.fold+'</td><td>'+f.n+'</td><td>'+fmt(f.w)+'</td><td>'+fmt(f.rmse)+
+    '</td><td class="'+change(gain)+'">'+(gain>0?'+':'')+fmt(gain)+'</td></tr>'
+  }).join('')
+  $('result').innerHTML='<div id="metric"><strong>'+fmt(s.blend)+'</strong><small>RMSE · '+label+'</small></div>'+
+   '<div class="'+change(delta)+'">相较模型 '+baseline+(delta>0?' 降低 ':delta<0?' 升高 ':' 持平 ')+
+   fmt(Math.abs(delta))+percent+'</div><p></p>'+bars+
+   '<div>'+n+' 行 · '+wins+' / '+folds.length+' 折优于模型 '+baseline+'</div>'+
+   '<div class="note">'+(supplied?'已采用外部权重，请确认每折的拟合过程未使用该折标签。':
+   '全量 A 权重 '+fmt(fullWeightA)+'，仅供后续预测。当前为初步诊断。')+'</div>'+
+   '<details><summary>各折误差与权重</summary><div class="scroll"><table><thead><tr>'+
+   '<th>折号</th><th>行数</th><th>A 权重</th><th>RMSE</th><th>改善值</th></tr></thead><tbody>'+
+   rows+'</tbody></table></div><small>改善值 = 模型 '+baseline+' 的折内 RMSE − 融合 RMSE。正值表示改善。</small></details>'
+  $('save').hidden=$('pred').hidden=false
+ } catch(e) {clearReport(e.message)}
+}
+box.oninput=()=>{
+ revision++
+ $('file').value=''
+ $('source').textContent='当前数据 · 手动编辑'
+ clearReport()
+}
+$('file').onchange=async e=>{
+ const file=e.target.files[0]
+ if (!file) return
+ const id=++revision
+ clearReport('正在读取…')
+ $('source').textContent=file.name
+ box.value=''
+ try {
+  const text=await file.text()
+  if (id!==revision) return
+  box.value=text
+  run()
+ } catch(e) {if (id===revision) clearReport('读取失败，请重新选择文件')}
+}
+$('demo').onclick=()=>{
+ $('file').value=''
+ $('source').textContent='当前数据 · 合成示例'
+ box.value=example
+ run()
+}
+function download(name, content, type) {
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([content],{type}))
+ a.download=name
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
 $('run').onclick=run
-$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.download='foldwise.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('save').onclick=()=>report && download('foldwise.json',JSON.stringify(report,null,2),'application/json')
+$('pred').onclick=()=>report && download('predictions.csv',analyze(box.value,true),'text/csv')
 run()
 </script></html>
