@@ -1,0 +1,66 @@
+{
+  "fit": {
+    "n": 4402,
+    "groups": 3950,
+    "families": {
+      "calendar": 462,
+      "math_one": 991,
+      "mind": 904,
+      "math_steps": 957,
+      "typo": 826,
+      "hop_person": 137,
+      "hop_landmark": 125
+    },
+    "sha256": "93597b10385f23fe03e849235378acd8d0f57653e47d9e6de292116fc332d7b1"
+  },
+  "dev": {
+    "n": 568,
+    "groups": 501,
+    "families": {
+      "calendar": 67,
+      "math_one": 125,
+      "mind": 134,
+      "math_steps": 122,
+      "typo": 96,
+      "hop_person": 14,
+      "hop_landmark": 10
+    },
+    "sha256": "586042759c8585cfd6b33d2bc6474c93a0f85c5989a1856913a8e56d8f5d207b"
+  },
+  "audit": {
+    "n": 566,
+    "groups": 505,
+    "families": {
+      "calendar": 56,
+      "math_one": 127,
+      "mind": 122,
+      "math_steps": 128,
+      "typo": 89,
+      "hop_person": 27,
+      "hop_landmark": 17
+    },
+    "sha256": "84b92ed45404b8e02ad5144c1e677914c23e34365671355bc99a33ce5d2fb83c"
+  },
+  "transfer": {
+    "n": 216,
+    "groups": 216,
+    "families": {
+      "htl_bridge": 73,
+      "hop_person2": 12,
+      "chain_capital": 22,
+      "couplet1": 12,
+      "ml_seq": 15,
+      "scene": 8,
+      "hop_city": 6,
+      "couplet": 10,
+      "oneword2": 13,
+      "wsbfull_arith": 40,
+      "wsbfull_basic": 5
+    },
+    "sha256": "6e0a05fb8ad0644d71f25407c7ea2c167bd79a03363329d6c5fcbbb492f36ce5"
+  },
+  "excluded": {
+    "seen": 128,
+    "no_exact_token": 83
+  }
+}

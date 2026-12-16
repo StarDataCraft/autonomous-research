@@ -60,10 +60,13 @@ def plan(root):
             assert q['model_input']==r['model_input'] and q['split']==r['split']
             assert tok.encode(q['model_input'],add_special_tokens=False).ids==r['ids']
             assert r['read_position']==len(r['ids'])-1
-            assert q['target_single'] and all(tok.decode([t]).strip().lower()==q['intermediate'].lower()
-                                             for t in q['target_single']),q['id']
+            q['exact_ids'] = [t for t in q['target_single']
+                              if tok.decode([t]).strip().lower()==q['intermediate'].strip().lower()]
+            if not test and not q['exact_ids']:
+                excluded['no_exact_token'] += 1
+                continue
             part = split(q)
-            if part!='fit':
+            if test:
                 assert len(q['options'])==5 and q['intermediate'] in q['options']
             records[part].append(q)
             seen.add(q['model_input'])
