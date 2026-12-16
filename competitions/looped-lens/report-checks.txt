@@ -1,0 +1,2 @@
+Passed offline split changes, percentages, counts, page width and schedule details at 390 px
+Passed offline split changes, percentages, counts, page width and schedule details at 1280 px

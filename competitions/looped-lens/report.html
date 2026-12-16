@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inkling 2 Mini · Readout study</title><style>
+*{box-sizing:border-box}
+body{background:#f6f6f0;color:#182c30;font:16px/1.5 system-ui,sans-serif;margin:0 auto;max-width:970px;padding:40px 22px}
+h1{font:normal clamp(33px,6vw,64px)/1.03 Georgia,serif;letter-spacing:-.035em;margin:.35em 0}
+h2{font-size:19px;margin:1.7em 0 .4em}
+p{max-width:72ch;margin:10px 0 22px}
+small,summary,footer{font-size:14px;color:#425859}
+header{font:600 13px monospace;letter-spacing:.08em;color:#086454;border-top:4px solid;padding-top:16px}
+input{position:absolute;opacity:0}
+label{display:inline-block;cursor:pointer;border-radius:6px;margin:5px 5px 0 0;padding:9px 12px;background:#e4e9e3;font-weight:600;font-size:14px}
+input:checked+label{color:white;background:#155c55}
+input:focus-visible+label{outline:3px solid #ce732b;outline-offset:2px}
+section{display:none}
+#val:checked~.val,#test:checked~.test{display:block}
+.row{display:grid;grid-template-columns:185px 1fr 66px 75px;align-items:center;gap:14px;margin:10px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.track{background:#dfe6e1;height:15px;border-radius:2px;overflow:hidden}
+.fill{background:#14796c;height:100%}
+.agreement .fill{background:#af501b}
+.num{text-align:right}
+.scroller{overflow:auto}
+table{width:100%;border-collapse:collapse;font:14px/1.45 system-ui;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 6px;border-bottom:1px solid #d3dbd4}
+th:first-child,td:first-child{text-align:left}
+td:first-child{white-space:nowrap}
+thead{background:#e4e9e3}
+summary{cursor:pointer;font-weight:bold}
+details,footer{margin-top:26px;border-top:1px solid #c1cfc9;padding-top:14px}
+@media(max-width:640px){body{padding:24px 14px}.row{grid-template-columns:1fr 65px 65px;gap:4px;font-size:14px}.track{grid-row:2;grid-column:1/-1;height:9px}table{min-width:510px}label{font-size:13px}}
+@media print{section{display:block}input,label{display:none}.val{break-before:page}}
+</style>
+<body><header>INKLING 2 MINI &nbsp; / &nbsp; OFFLINE REPLAY &nbsp; / &nbsp; 01</header>
+<h1>Where to read a looped model</h1>
+<p>Does adding support from earlier blocks help when both methods read the same ten layer visits?
+Compare a plain logit lens and Agreement on two fixed schedules.</p>
+<input id="test" type="radio" name="split" checked><label for="test">Holdout · 288</label>
+<input id="val" type="radio" name="split"><label for="val">Validation · 152</label>
+<section class="test"><h2>Holdout · Mean accuracy across four families</h2><small>Bars use a 0–100% scale. Counts on the right pool all questions.</small><div class="row plain"><span>Plain · Starter</span><div class="track"><div class="fill" style="width:23.5455%"></div></div><b class="num">23.55%</b><small class="num">54/288</small></div><div class="row agreement"><span>Agreement · Starter</span><div class="track"><div class="fill" style="width:22.8876%"></div></div><b class="num">22.89%</b><small class="num">52/288</small></div><div class="row plain"><span>Plain · Spread</span><div class="track"><div class="fill" style="width:18.0570%"></div></div><b class="num">18.06%</b><small class="num">37/288</small></div><div class="row agreement"><span>Agreement · Spread</span><div class="track"><div class="fill" style="width:18.8383%"></div></div><b class="num">18.84%</b><small class="num">38/288</small></div><h2>Passed questions by family</h2><div class="scroller"><table><thead><tr><th scope="col">Readout · Visits</th><th scope="col">Calendar</th><th scope="col">Arithmetic</th><th scope="col">Landmarks</th><th scope="col">People</th></tr></thead><tbody><tr><td>Plain · Starter</td><td>11/76</td><td>23/150</td><td>11/32</td><td>9/30</td></tr><tr><td>Agreement · Starter</td><td>9/76</td><td>23/150</td><td>11/32</td><td>9/30</td></tr><tr><td>Plain · Spread</td><td>6/76</td><td>14/150</td><td>8/32</td><td>9/30</td></tr><tr><td>Agreement · Spread</td><td>6/76</td><td>14/150</td><td>9/32</td><td>9/30</td></tr></tbody></table></div><h2>Which questions changed?</h2><div class="scroller"><table><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">A only</th><th scope="col">B only</th><th scope="col">Both</th><th scope="col">Neither</th></tr></thead><tbody><tr><td>Plain · Starter</td><td>Agreement · Starter</td><td>2</td><td>0</td><td>52</td><td>234</td></tr><tr><td>Plain · Spread</td><td>Agreement · Spread</td><td>0</td><td>1</td><td>37</td><td>250</td></tr><tr><td>Plain · Starter</td><td>Plain · Spread</td><td>17</td><td>0</td><td>37</td><td>234</td></tr><tr><td>Agreement · Starter</td><td>Agreement · Spread</td><td>14</td><td>0</td><td>38</td><td>236</td></tr><tr><td>Plain · Starter</td><td>Agreement · Spread</td><td>16</td><td>0</td><td>38</td><td>234</td></tr></tbody></table></div></section><section class="val"><h2>Validation · Mean accuracy across four families</h2><small>Bars use a 0–100% scale. Counts on the right pool all questions.</small><div class="row plain"><span>Plain · Starter</span><div class="track"><div class="fill" style="width:46.4473%"></div></div><b class="num">46.45%</b><small class="num">51/152</small></div><div class="row agreement"><span>Agreement · Starter</span><div class="track"><div class="fill" style="width:46.1140%"></div></div><b class="num">46.11%</b><small class="num">50/152</small></div><div class="row plain"><span>Plain · Spread</span><div class="track"><div class="fill" style="width:43.1225%"></div></div><b class="num">43.12%</b><small class="num">42/152</small></div><div class="row agreement"><span>Agreement · Spread</span><div class="track"><div class="fill" style="width:43.6434%"></div></div><b class="num">43.64%</b><small class="num">43/152</small></div><h2>Passed questions by family</h2><div class="scroller"><table><thead><tr><th scope="col">Readout · Visits</th><th scope="col">Calendar</th><th scope="col">Arithmetic</th><th scope="col">Landmarks</th><th scope="col">People</th></tr></thead><tbody><tr><td>Plain · Starter</td><td>25/48</td><td>8/75</td><td>7/12</td><td>11/17</td></tr><tr><td>Agreement · Starter</td><td>25/48</td><td>7/75</td><td>7/12</td><td>11/17</td></tr><tr><td>Plain · Spread</td><td>20/48</td><td>4/75</td><td>8/12</td><td>10/17</td></tr><tr><td>Agreement · Spread</td><td>21/48</td><td>4/75</td><td>8/12</td><td>10/17</td></tr></tbody></table></div><h2>Which questions changed?</h2><div class="scroller"><table><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">A only</th><th scope="col">B only</th><th scope="col">Both</th><th scope="col">Neither</th></tr></thead><tbody><tr><td>Plain · Starter</td><td>Agreement · Starter</td><td>1</td><td>0</td><td>50</td><td>101</td></tr><tr><td>Plain · Spread</td><td>Agreement · Spread</td><td>1</td><td>2</td><td>41</td><td>108</td></tr><tr><td>Plain · Starter</td><td>Plain · Spread</td><td>11</td><td>2</td><td>40</td><td>99</td></tr><tr><td>Agreement · Starter</td><td>Agreement · Spread</td><td>8</td><td>1</td><td>42</td><td>101</td></tr><tr><td>Plain · Starter</td><td>Agreement · Spread</td><td>9</td><td>1</td><td>42</td><td>100</td></tr></tbody></table></div></section>
+<details><summary>Visit schedules and scoring</summary><p><b>Starter</b> &nbsp; 12, 24, 34, 35, 36, 43, 44, 45, 46, 47</p><p><b>Spread</b> &nbsp; 12, 16, 22, 24, 28, 34, 36, 40, 44, 47</p>
+<p>Agreement weights saved block directions by positive cosine similarity to the current state.
+Each visit returns ten tokens. The organizer's string matcher scores the readouts.
+Family accuracies receive equal weight, even when family sizes differ.</p></details>
+<footer>Exploratory analysis of public CHARLIE activations and restart families by garipovroma.
+The paired comparisons were designed after seeing the first holdout scores.
+No official NDIF score or ranking. All data in this file are aggregate counts.</footer></body></html>

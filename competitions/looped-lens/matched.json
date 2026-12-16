@@ -1,0 +1,272 @@
+{
+  "val": {
+    "schedules": {
+      "starter": [
+        12,
+        24,
+        34,
+        35,
+        36,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "spread": [
+        12,
+        16,
+        22,
+        24,
+        28,
+        34,
+        36,
+        40,
+        44,
+        47
+      ]
+    },
+    "counts": {
+      "plain_starter": {
+        "calendar": [
+          25,
+          48
+        ],
+        "math_one": [
+          8,
+          75
+        ],
+        "hop_landmark": [
+          7,
+          12
+        ],
+        "hop_person": [
+          11,
+          17
+        ]
+      },
+      "agreement_starter": {
+        "calendar": [
+          25,
+          48
+        ],
+        "math_one": [
+          7,
+          75
+        ],
+        "hop_landmark": [
+          7,
+          12
+        ],
+        "hop_person": [
+          11,
+          17
+        ]
+      },
+      "plain_spread": {
+        "calendar": [
+          20,
+          48
+        ],
+        "math_one": [
+          4,
+          75
+        ],
+        "hop_landmark": [
+          8,
+          12
+        ],
+        "hop_person": [
+          10,
+          17
+        ]
+      },
+      "agreement_spread": {
+        "calendar": [
+          21,
+          48
+        ],
+        "math_one": [
+          4,
+          75
+        ],
+        "hop_landmark": [
+          8,
+          12
+        ],
+        "hop_person": [
+          10,
+          17
+        ]
+      }
+    },
+    "paired": {
+      "plain_starter vs agreement_starter": {
+        "left_only": 1,
+        "right_only": 0,
+        "both_pass": 50
+      },
+      "plain_spread vs agreement_spread": {
+        "left_only": 1,
+        "right_only": 2,
+        "both_pass": 41
+      },
+      "plain_starter vs plain_spread": {
+        "left_only": 11,
+        "right_only": 2,
+        "both_pass": 40
+      },
+      "agreement_starter vs agreement_spread": {
+        "left_only": 8,
+        "right_only": 1,
+        "both_pass": 42
+      },
+      "plain_starter vs agreement_spread": {
+        "left_only": 9,
+        "right_only": 1,
+        "both_pass": 42
+      }
+    },
+    "macro": {
+      "plain_starter": 0.4644730392156863,
+      "agreement_starter": 0.461139705882353,
+      "plain_spread": 0.4312254901960784,
+      "agreement_spread": 0.43643382352941174
+    }
+  },
+  "test": {
+    "schedules": {
+      "starter": [
+        12,
+        24,
+        34,
+        35,
+        36,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "spread": [
+        12,
+        16,
+        22,
+        24,
+        28,
+        34,
+        36,
+        40,
+        44,
+        47
+      ]
+    },
+    "counts": {
+      "plain_starter": {
+        "calendar": [
+          11,
+          76
+        ],
+        "math_one": [
+          23,
+          150
+        ],
+        "hop_landmark": [
+          11,
+          32
+        ],
+        "hop_person": [
+          9,
+          30
+        ]
+      },
+      "agreement_starter": {
+        "calendar": [
+          9,
+          76
+        ],
+        "math_one": [
+          23,
+          150
+        ],
+        "hop_landmark": [
+          11,
+          32
+        ],
+        "hop_person": [
+          9,
+          30
+        ]
+      },
+      "plain_spread": {
+        "calendar": [
+          6,
+          76
+        ],
+        "math_one": [
+          14,
+          150
+        ],
+        "hop_landmark": [
+          8,
+          32
+        ],
+        "hop_person": [
+          9,
+          30
+        ]
+      },
+      "agreement_spread": {
+        "calendar": [
+          6,
+          76
+        ],
+        "math_one": [
+          14,
+          150
+        ],
+        "hop_landmark": [
+          9,
+          32
+        ],
+        "hop_person": [
+          9,
+          30
+        ]
+      }
+    },
+    "paired": {
+      "plain_starter vs agreement_starter": {
+        "left_only": 2,
+        "right_only": 0,
+        "both_pass": 52
+      },
+      "plain_spread vs agreement_spread": {
+        "left_only": 0,
+        "right_only": 1,
+        "both_pass": 37
+      },
+      "plain_starter vs plain_spread": {
+        "left_only": 17,
+        "right_only": 0,
+        "both_pass": 37
+      },
+      "agreement_starter vs agreement_spread": {
+        "left_only": 14,
+        "right_only": 0,
+        "both_pass": 38
+      },
+      "plain_starter vs agreement_spread": {
+        "left_only": 16,
+        "right_only": 0,
+        "both_pass": 38
+      }
+    },
+    "macro": {
+      "plain_starter": 0.2354550438596491,
+      "agreement_starter": 0.22887609649122806,
+      "plain_spread": 0.1805701754385965,
+      "agreement_spread": 0.1883826754385965
+    }
+  }
+}

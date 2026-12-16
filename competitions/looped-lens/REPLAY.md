@@ -47,3 +47,5 @@ Question IDs, tokenization and exact input strings are checked. No exact input o
 ## Reading the follow-up
 
 [matched.py](matched.py) recomputes all four combinations and checks every overlapping count against the initial results. The matched study comes after the frozen test, so it is exploratory. [report.py](report.py) builds a self-contained HTML comparison from the aggregates alone. It needs only Python's standard library. The [six custom examples](extra_questions.py) were validated by the official input loader using a tokenizer adapter, including a deliberate mismatch as a negative control. See the [validation log](smoke.txt). No custom question has yet run through NDIF.
+
+For the optional offline browser check, install Python Playwright and provide Chromium at `/usr/bin/chromium`. Run `python check_report.py` from this folder. The check exercises the split selector and verifies all displayed percentages at phone and desktop widths.

@@ -4,6 +4,29 @@
 
 [Phase 2 rules](https://ndif.us/looped-lens-challenge/) · [Leaderboard on Hugging Face](https://huggingface.co/spaces/NDIF/looped-lens-challenge) · [Candidate](submission/agreement.py) · [Validation log](checks.txt)
 
+## What changed when we held the readout fixed?
+
+Agreement recovered 14 net passes when we switched its ten visits to the starter schedule on 288 public auxiliary questions. The plain starter still led by two. We kept Agreement as a research candidate. There is no evidence here to recommend submitting it.
+
+**[Download the offline comparison](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/report.html)** · [Study plan](PROTOCOL.md) · [Data, licenses and reproduction](REPLAY.md) · [Cache audit](audit.txt)
+
+The comparison uses public Inkling 2 Mini activations from garipovroma's CHARLIE release, the matching output weights and the organizer's string matcher. Each percentage is the unweighted mean of four family pass rates. The question counts in the last column pool the families, so the percentages and pooled fractions can differ.
+
+| Readout | Ten visits | Validation, 152 | Holdout, 288 | Holdout passes |
+|---|---|---:|---:|---:|
+| Plain | Starter | 46.45% | 23.55% | 54 |
+| Agreement | Starter | 46.11% | 22.89% | 52 |
+| Plain | Spread | 43.12% | 18.06% | 37 |
+| Agreement | Spread | 43.64% | 18.84% | 38 |
+
+The starter visits include 43 through 47. Spread is the candidate's original [schedule](submission/submission.yaml). Both methods return one list of ten tokens per visit.
+
+- **Practice.** Five methods passed the same 6 of 10 official public practice questions in [two precision settings](practice.txt). At the final state all ten top predictions and all 100 top-ten memberships reproduced the cache. These checks cover the output projection. They cannot validate every intermediate block reconstruction.
+- **Initial comparison.** The plain starter tied a late schedule on [validation](val.json) and won the predeclared tie-break. On the [public auxiliary holdout](test.json), it passed 16 questions missed by the original candidate. The candidate had no exclusive passes. The differences were nine arithmetic, five calendar and two landmark questions.
+- **Exploratory comparison.** We crossed both methods with both schedules after seeing the initial holdout. All five previously measured cells across the two splits reproduced their per-family counts. [Paired outcomes](matched.json) separate gains from losses. The same public holdout cannot serve as fresh confirmation.
+
+The next experiment needs new questions, with arithmetic and calendar templates split by construction. Keep visits fixed when testing a new readout. The live NDIF runtime and leaderboard judge remain untested.
+
 ## Should a lens use the saved block states?
 
 A hidden state can contain a useful direction even when earlier blocks point elsewhere. The [candidate](submission/) preserves the running state and adds bounded support from the saved blocks supplied at that same visit and position. It skips the embedding row. Each remaining unit vector is scaled by its positive cosine with the running state. Their mean is scaled to at most half the running norm and added before the model's final normalization and vocabulary projection. One top-ten list is returned. The method uses no training data, prompt text, other token positions, other visits, or external calls.
@@ -29,6 +52,6 @@ python -B check.py /path/to/looped-lens-challenge
 python -B simulation.py
 ```
 
-The [10 visits](submission/submission.yaml) cover recurrent and late layers. Interface tests exercise all five block counts at each visit. Real multi-device execution, official practice questions, judge behavior and leaderboard results remain untested. A next experiment would compare plain, fixed and gated readouts on identical practice visits before choosing any entry.
+The [10 visits](submission/submission.yaml) cover recurrent and late layers. Interface tests exercise five block counts at each visit. The [input test](smoke.txt) uses the official loader with six original questions and a negative control. The input test makes no model calls.
 
 The event uses NDIF for execution and admission. See the [participation rules](https://github.com/ndif-team/looped-lens-challenge#rules) for registration, terms and publication. This directory contains no account information or registration materials.

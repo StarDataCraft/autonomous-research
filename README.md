@@ -10,7 +10,7 @@ Extract the archive, then open either HTML file. The two example CSVs use differ
 
 [Looped Lens Challenge · Phase 2](competitions/looped-lens/) · [Hugging Face leaderboard](https://huggingface.co/spaces/NDIF/looped-lens-challenge)
 
-**Local candidate, unsubmitted.** Can saved block states improve token readouts? The candidate passed the organizer’s local packaging checks and 50 simulated interface cases. [See the synthetic comparisons and limitations](competitions/looped-lens/checks.txt).
+**Offline research · No official submission.** On 288 public auxiliary questions, Agreement passed 38 with its original visits and 52 with the starter visits. The plain starter passed 54. [Explore the paired results offline](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/report.html) · [Reproduce the experiment](competitions/looped-lens/REPLAY.md)
 
 ## SplitCheck · Audit your validation folds
 
