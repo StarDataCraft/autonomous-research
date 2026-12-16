@@ -1,0 +1,6 @@
+768 pairs verified, 256 per identity, balanced intermediate ordering
+No repeated operand triple, no intermediate or final value copied from operands
+1536 prompt links verified, matched token positions within each pair
+Official input loader accepted 1536 prompts with pinned tokenizer adapter
+Reloaded all 10 probes. Reproduced 9,150 classifications and 910 paired comparisons.
+CLI output matched the library. Wrong width, unsupported visit and NaN rejected.
