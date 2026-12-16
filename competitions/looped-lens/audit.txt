@@ -1,0 +1,7 @@
+16 boundary checks passed
+val 152 unique public inputs checked
+test 288 unique public inputs checked
+No exact input or ID overlap between the three sets
+model combined SHA-256 cf9216948c88038dcf0f07ea605710e492d83828010aa4607edabb827c2958eb
+practice combined SHA-256 256ff43260350af4e466f15df829e5d664ccb96fafa932e003c84350d0ac10e6
+transfer combined SHA-256 a2cbfd636d4914b0341155f31243d12db7a53264b24dcdf095ad698a0787fe76
