@@ -1,0 +1,127 @@
+{
+  "split": "lexical",
+  "gain": 180,
+  "metric": "string-match plurality",
+  "primary": {
+    "families": {
+      "math_steps": {
+        "n": 62,
+        "base": 0.016129032258064516,
+        "candidate": 0.4838709677419355,
+        "gains": 29,
+        "losses": 0,
+        "groups": 62
+      },
+      "math_two": {
+        "n": 80,
+        "base": 0.1625,
+        "candidate": 0.6375,
+        "gains": 39,
+        "losses": 1,
+        "groups": 80
+      },
+      "math_two_sd": {
+        "n": 80,
+        "base": 0.225,
+        "candidate": 0.6,
+        "gains": 34,
+        "losses": 4,
+        "groups": 80
+      },
+      "mind": {
+        "n": 62,
+        "base": 0.016129032258064516,
+        "candidate": 0.5806451612903226,
+        "gains": 35,
+        "losses": 0,
+        "groups": 48
+      },
+      "typo": {
+        "n": 39,
+        "base": 0.7435897435897436,
+        "candidate": 0.7692307692307693,
+        "gains": 3,
+        "losses": 2,
+        "groups": 39
+      }
+    },
+    "macro": [
+      0.23266956162117455,
+      0.6142493796526054
+    ],
+    "delta": 0.3815798180314308,
+    "interval95": [
+      0.3284201819685691,
+      0.4355248330243703
+    ],
+    "pooled": [
+      0.19195046439628483,
+      0.6037151702786377
+    ],
+    "gains": 140,
+    "losses": 7
+  },
+  "coverage": {
+    "families": {
+      "math_steps": {
+        "n": 62,
+        "base": 0.03225806451612903,
+        "candidate": 0.9516129032258065,
+        "gains": 57,
+        "losses": 0,
+        "groups": 62
+      },
+      "math_two": {
+        "n": 80,
+        "base": 0.175,
+        "candidate": 1.0,
+        "gains": 66,
+        "losses": 0,
+        "groups": 80
+      },
+      "math_two_sd": {
+        "n": 80,
+        "base": 0.3,
+        "candidate": 0.9875,
+        "gains": 55,
+        "losses": 0,
+        "groups": 80
+      },
+      "mind": {
+        "n": 62,
+        "base": 0.016129032258064516,
+        "candidate": 0.6774193548387096,
+        "gains": 41,
+        "losses": 0,
+        "groups": 48
+      },
+      "typo": {
+        "n": 39,
+        "base": 0.7435897435897436,
+        "candidate": 0.7948717948717948,
+        "gains": 3,
+        "losses": 1,
+        "groups": 39
+      }
+    },
+    "macro": [
+      0.25339536807278745,
+      0.8822808105872623
+    ],
+    "delta": 0.6288854425144748,
+    "interval95": [
+      0.5863851323407774,
+      0.6721606953848958
+    ],
+    "pooled": [
+      0.21671826625386997,
+      0.9009287925696594
+    ],
+    "gains": 222,
+    "losses": 1
+  },
+  "counts": [
+    62,
+    195
+  ]
+}
