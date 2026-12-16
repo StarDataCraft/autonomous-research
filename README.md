@@ -2,11 +2,19 @@
 
 A collection of working tools and reproducible experiments for applied machine learning.
 
-## Foldwise · Offline regression lab
+## Foldwise 2 · Offline regression lab
 
 **[Download Foldwise](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blend/index.html)** · [Sample CSV](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blend/sample.csv) · [Methods and source](blend/)
 
-Open the downloaded HTML file in a browser. Try the built-in example or import two sets of out-of-fold predictions. Compare their errors, inspect how the blend weights change across folds and export a JSON report. Your data stays on your device.
+Open the downloaded HTML file in a browser. Try the built-in example or import two sets of out-of-fold predictions. Compare their errors, inspect how the blend weights change across folds and export a JSON report or predictions CSV. Your data stays on your device.
+
+### What changes when test groups are new?
+
+Import the [five-column example](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blend/study/yacht.csv) to score weights learned inside each outer training split. The app should show 308 predictions and RMSE 1.0651.
+
+In a [four-dataset study](blend/study/), learning weights improved red-wine RMSE by 1.37% over the stronger individual model. A simple average came within 0.00005 RMSE. On Airfoil, holding out whole test settings increased the tree model’s error by about 62% compared with a random row split.
+
+[Study design](blend/study/DESIGN.md) · [Per-seed measurements](blend/study/scores.csv) · [Paired resampling](blend/study/wine-results.txt)
 
 ### Did blending improve the predictions?
 

@@ -21,6 +21,7 @@ with sync_playwright() as p:
         page.on("request", lambda r: errors.append(r.url) if r.url.startswith('http') else None)
         page.set_content(Path('index.html').read_text())
         assert page.locator('strong').count()==1
+        assert '比等权平均高' in page.inner_text('#versusEqual')
         page.set_input_files('#file','sample.csv')
         page.locator('strong').filter(has_text='54.957').wait_for(timeout=3000)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

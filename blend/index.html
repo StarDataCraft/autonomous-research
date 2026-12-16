@@ -117,6 +117,8 @@ function run() {
    '<div class="meter"><span>'+['模型 A','模型 B','等权平均','逐折融合'][i]+'</span><b>'+fmt(v)+'</b></div>'+
    '<div class="track"><i style="background:'+(i===3?'#dcf599':'#7ecabe')+';width:'+
    100*v/(Math.max(...Object.values(s))||1)+'%"></i></div>').join('')
+  const equalGap=s.equal-s.blend
+  const comparison=equalGap===0?'与等权平均持平':'比等权平均'+(equalGap>0?'低 ':'高 ')+fmt(Math.abs(equalGap))
   const rows=folds.map(f=>{
    const gain=f.scores[baseline]-f.rmse
    return '<tr><td>'+f.fold+'</td><td>'+f.n+'</td><td>'+fmt(f.w)+'</td><td>'+fmt(f.rmse)+
@@ -124,7 +126,7 @@ function run() {
   }).join('')
   $('result').innerHTML='<div id="metric"><strong>'+fmt(s.blend)+'</strong><small>RMSE · '+label+'</small></div>'+
    '<div class="'+change(delta)+'">相较模型 '+baseline+(delta>0?' 降低 ':delta<0?' 升高 ':' 持平 ')+
-   fmt(Math.abs(delta))+percent+'</div><p></p>'+bars+
+   fmt(Math.abs(delta))+percent+'</div><div class="note" id="versusEqual">'+comparison+'</div>'+bars+
    '<div>'+n+' 行 · '+wins+' / '+folds.length+' 折优于模型 '+baseline+'</div>'+
    '<div class="note">'+(supplied?'已采用外部权重，请确认每折的拟合过程未使用该折标签。':
    '全量 A 权重 '+fmt(fullWeightA)+'，仅供后续预测。当前为初步诊断。')+'</div>'+
