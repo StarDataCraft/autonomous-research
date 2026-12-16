@@ -1,0 +1,10 @@
+sklearn 1.8.0 numpy 2.3.5
+yacht 308 22
+row {'ridge': 9.09541, 'trees': 1.02716, 'equal': 4.64614, 'nested': 1.02731, 'shortcut': 1.04224, 'mean_weight_a': 0.0033} gain -0.015% wins 1
+group {'ridge': 8.91744, 'trees': 1.04464, 'equal': 4.55871, 'nested': 1.04771, 'shortcut': 1.05619, 'mean_weight_a': 0.00136} gain -0.294% wins 1
+airfoil 1503 106
+row {'ridge': 4.82436, 'trees': 1.51672, 'equal': 2.8134, 'nested': 1.51672, 'shortcut': 1.51672, 'mean_weight_a': 0.0} gain 0.000% wins 0
+group {'ridge': 4.86859, 'trees': 2.46185, 'equal': 3.26093, 'nested': 2.46921, 'shortcut': 2.46276, 'mean_weight_a': 0.01518} gain -0.299% wins 1
+wine-red 1599 1359
+row {'ridge': 0.65207, 'trees': 0.56593, 'equal': 0.58035, 'nested': 0.56456, 'shortcut': 0.56411, 'mean_weight_a': 0.18253} gain 0.242% wins 3
+group {'ridge': 0.65345, 'trees': 0.63936, 'equal': 0.63064, 'nested': 0.6306, 'shortcut': 0.63027, 'mean_weight_a': 0.40227} gain 1.371% wins 3
