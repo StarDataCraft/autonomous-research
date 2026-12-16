@@ -1,0 +1,23 @@
+Matched 10 public inputs, token IDs and read positions. Loop resets verified.
+bf16 final top-1 matches 10 / 10, top-10 overlap 100 / 100
+[evaluate] 10 readouts judged by string-match in 0.0s
+bf16 starter 0.6 misses ['arith-10', 'dayafter-01', 'daybefore-04', 'monthafter-07']
+[evaluate] 10 readouts judged by string-match in 0.0s
+bf16 plain 0.6 misses ['arith-10', 'dayafter-01', 'daybefore-04', 'monthafter-07']
+[evaluate] 10 readouts judged by string-match in 0.0s
+bf16 agreement 0.6 misses ['arith-10', 'dayafter-01', 'daybefore-04', 'monthafter-07']
+[evaluate] 10 readouts judged by string-match in 0.0s
+bf16 fixed 0.6 misses ['arith-10', 'dayafter-01', 'daybefore-04', 'monthafter-07']
+[evaluate] 10 readouts judged by string-match in 0.0s
+bf16 contrast 0.6 misses ['arith-10', 'dayafter-01', 'daybefore-04', 'monthafter-07']
+fp32_logits final top-1 matches 10 / 10, top-10 overlap 100 / 100
+[evaluate] 10 readouts judged by string-match in 0.0s
+fp32_logits starter 0.6 misses ['arith-10', 'dayafter-01', 'daybefore-04', 'monthafter-07']
+[evaluate] 10 readouts judged by string-match in 0.0s
+fp32_logits plain 0.6 misses ['arith-10', 'dayafter-01', 'daybefore-04', 'monthafter-07']
+[evaluate] 10 readouts judged by string-match in 0.0s
+fp32_logits agreement 0.6 misses ['arith-10', 'dayafter-01', 'daybefore-04', 'monthafter-07']
+[evaluate] 10 readouts judged by string-match in 0.0s
+fp32_logits fixed 0.6 misses ['arith-10', 'dayafter-01', 'daybefore-04', 'monthafter-07']
+[evaluate] 10 readouts judged by string-match in 0.0s
+fp32_logits contrast 0.6 misses ['arith-10', 'dayafter-01', 'daybefore-04', 'monthafter-07']
