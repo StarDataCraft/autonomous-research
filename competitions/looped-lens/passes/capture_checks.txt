@@ -1,0 +1,3 @@
+1536 verified IDs and read positions.
+Ten NNsight visits matched raw PyTorch hooks for two toy inputs across 48 calls each.
+Synthetic checkpoint resume, export and row-order rejection passed. No NDIF call.
