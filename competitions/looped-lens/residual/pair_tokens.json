@@ -1,0 +1,275 @@
+{
+  "visits": [
+    12,
+    24,
+    34,
+    35,
+    36,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "pairs": 91,
+  "states": "2c4ca4713a70f0b6129f17be5f650cfd71c3636194e6c6cd7450f2502aa655dc",
+  "models": {
+    "original": {
+      "both": {
+        "per_visit": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_visits": 0,
+        "rate": 0.0,
+        "any_visit": 0
+      },
+      "swapped": {
+        "per_visit": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_visits": 0,
+        "rate": 0.0,
+        "any_visit": 0
+      },
+      "exclusive": {
+        "per_visit": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_visits": 0,
+        "rate": 0.0,
+        "any_visit": 0
+      },
+      "first": {
+        "per_visit": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_visits": 0,
+        "rate": 0.0,
+        "any_visit": 0
+      },
+      "both_minus_swapped": {
+        "estimate": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "pairs": 91,
+        "groups": 49
+      }
+    },
+    "translated": {
+      "both": {
+        "per_visit": [
+          65,
+          55,
+          41,
+          41,
+          42,
+          45,
+          39,
+          42,
+          43,
+          46
+        ],
+        "pair_visits": 459,
+        "rate": 0.5043956043956044,
+        "any_visit": 76
+      },
+      "swapped": {
+        "per_visit": [
+          44,
+          37,
+          34,
+          34,
+          34,
+          41,
+          34,
+          33,
+          37,
+          36
+        ],
+        "pair_visits": 364,
+        "rate": 0.4,
+        "any_visit": 67
+      },
+      "exclusive": {
+        "per_visit": [
+          5,
+          4,
+          3,
+          4,
+          2,
+          7,
+          4,
+          0,
+          1,
+          4
+        ],
+        "pair_visits": 34,
+        "rate": 0.03736263736263736,
+        "any_visit": 22
+      },
+      "first": {
+        "per_visit": [
+          17,
+          8,
+          8,
+          4,
+          4,
+          9,
+          12,
+          11,
+          8,
+          6
+        ],
+        "pair_visits": 87,
+        "rate": 0.0956043956043956,
+        "any_visit": 28
+      },
+      "both_minus_swapped": {
+        "estimate": 0.10439560439560437,
+        "interval95": [
+          0.05681748035914702,
+          0.15065670178877716
+        ],
+        "pairs": 91,
+        "groups": 49
+      }
+    },
+    "merge": {
+      "both": {
+        "per_visit": [
+          47,
+          30,
+          29,
+          28,
+          27,
+          30,
+          30,
+          26,
+          30,
+          25
+        ],
+        "pair_visits": 302,
+        "rate": 0.33186813186813185,
+        "any_visit": 59
+      },
+      "swapped": {
+        "per_visit": [
+          17,
+          13,
+          13,
+          8,
+          12,
+          13,
+          12,
+          13,
+          13,
+          16
+        ],
+        "pair_visits": 130,
+        "rate": 0.14285714285714285,
+        "any_visit": 32
+      },
+      "exclusive": {
+        "per_visit": [
+          15,
+          6,
+          9,
+          8,
+          8,
+          10,
+          11,
+          10,
+          13,
+          6
+        ],
+        "pair_visits": 96,
+        "rate": 0.1054945054945055,
+        "any_visit": 37
+      },
+      "first": {
+        "per_visit": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_visits": 0,
+        "rate": 0.0,
+        "any_visit": 0
+      },
+      "both_minus_swapped": {
+        "estimate": 0.18901098901098898,
+        "interval95": [
+          0.09305239898989899,
+          0.28478425559947296
+        ],
+        "pairs": 91,
+        "groups": 49
+      }
+    }
+  },
+  "difference_in_differences": {
+    "translated": {
+      "estimate": 0.10439560439560437,
+      "interval95": [
+        0.05681748035914702,
+        0.15065670178877716
+      ],
+      "pairs": 91,
+      "groups": 49
+    },
+    "merge": {
+      "estimate": 0.18901098901098898,
+      "interval95": [
+        0.09305239898989899,
+        0.28478425559947296
+      ],
+      "pairs": 91,
+      "groups": 49
+    }
+  }
+}

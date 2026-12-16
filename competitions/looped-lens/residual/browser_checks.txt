@@ -1,0 +1,2 @@
+Offline Chromium at 360 px passed all datasets, both metrics, five merge subsets and all probe views.
+Offline Chromium at 1280 px passed all datasets, both metrics, five merge subsets and all probe views.

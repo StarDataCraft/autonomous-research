@@ -21,7 +21,11 @@ with sync_playwright() as p:
             page.locator('#mode').select_option(mode)
             assert page.locator('#probe .line').count()==10
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        for key,n in [('all',82),('seen',41),('unseen',41),('additional',30),('earlier_families',52)]:
+            page.locator('#sample').select_option(key)
+            assert page.locator('#mix b').last.inner_text().startswith(str(n)+' /')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert not errors,errors
-        print('Offline Chromium at',width,'px passed all datasets, both metrics and all probe views.')
+        print('Offline Chromium at',width,'px passed all datasets, both metrics, five merge subsets and all probe views.')
         page.close()
     browser.close()

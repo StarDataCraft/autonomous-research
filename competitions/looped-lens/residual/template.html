@@ -12,6 +12,9 @@ header{border-bottom:1px solid #c8ceca;padding-bottom:16px;font:600 13px monospa
 <nav id="sets"><button data-set="transfer">跨题型 · 216</button><button data-set="audit">同题型 · 566</button><button data-set="lexical">历史 · 323</button><button data-set="test">历史 · 288</button></nav>
 <section><div class="head"><h2 id="title"></h2><select id="metric" aria-label="选择评测指标"><option value="primary">主要指标</option><option value="coverage">至少命中一次</option></select></div>
 <div id="stat" aria-live="polite"></div><p id="text"></p><div class="legend"><span style="--c:#869aab">Lexical Lens</span><span style="--c:#087866">低秩修正</span></div><div id="chart"></div><div id="detail"></div></section>
+<section><div class="head"><h2>两套候选词交替取用</h2><select id="sample" aria-label="选择合并实验分组"><option value="all">全部新题</option><option value="seen">训练中见过的目标词</option><option value="unseen">训练中未见的目标词</option><option value="additional">新增九类题</option><option value="earlier_families">前述十一类的新题</option></select></div>
+<p class="hint">另取 190 题，用原版第一名开头，交替取词并去重。下方展示各组通过题数。</p><div id="mix"></div>
+<p class="hint">按 20 类题型等权计算，合并版比原版高 7.75 个百分点，比低秩修正高 0.26 个百分点。未见目标词仍少通过 2 题，保留原版。</p></section>
 <section><div class="head"><h2>中间值能读回来吗？</h2><select id="mode" aria-label="选择探针指标"><option value="assignment">配对正确率</option><option value="both_top1">两题都独立答对</option><option value="rows_top1">全部单题首选正确率</option></select></div>
 <p class="hint" id="definition"></p>
 <div class="legend"><span style="--c:#869aab">岭回归</span><span style="--c:#087866">线性对照</span><span style="--c:#cc7236">GELU</span></div>
@@ -41,5 +44,9 @@ function probe(){
  el('definition').textContent=k==='assignment'?'91 对题的最终答案相同。评测时给出两个中间值，比较正确配对与互换配对的总分。':k==='both_top1'?'91 对题。两题都要在 51 个候选值中独立选对第一名。':'915 道题，每道在 51 个数值中选一个。';
  el('probe').innerHTML=n.visits.map((v,j)=>{let a=['ridge','linear','nonlinear'].map(m=>n.models[m].per_visit[v][k]/f);return '<div class="line"><div>V'+v+'<small>'+(j===9?'末段':'第 '+(1+Math.floor(j/3))+' 轮')+'</small></div>'+bars(a)+'<b>'+a.map((x,i)=>'<span style="color:'+['#546b7d','#087866','#a9521c'][i]+'">'+pct(x)+'</span>').join(' ')+'</b></div>'}).join('');
 }
+function mergeView(){
+ const item=D.merge[el('sample').value];el('mix').innerHTML=['original','translated','merge'].map((k,i)=>'<div class="line"><div>'+['Lexical Lens','低秩修正','交替合并'][i]+'</div><div class="bar"><i style="--c:'+colors[i]+';width:'+100*item.passes[k]/item.n+'%"></i></div><b>'+item.passes[k]+' / '+item.n+'</b></div>').join('')
+}
+el('sample').onchange=mergeView;mergeView();
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{name=b.dataset.set;show()});el('metric').onchange=show;el('mode').onchange=probe;show();probe()
 </script></html>
