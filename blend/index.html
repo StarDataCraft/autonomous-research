@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foldwise · 模型融合实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:5vh auto;padding:0 5%;max-width:1100px;background:#f3f4ed;color:#172f33;font:16px/1.6 system-ui}header,section{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}header{border-bottom:1px solid #bcc9bf;padding-bottom:14px;letter-spacing:2px}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-1px;margin:32px 0 0}article{background:white;padding:24px;border-radius:18px;flex:1 1 320px;min-width:0}article+article{background:#12383b;color:white;flex-grow:1.5}textarea{width:100%;height:215px;background:#f6f8f5;border:1px solid #ced9d3;border-radius:9px;padding:12px;font:15px/1.5 monospace}button,label{display:inline-block;cursor:pointer;padding:9px 14px;border-radius:9px;background:#dcf599;color:#122f33;font:bold 14px system-ui;border:none;margin:6px 3px 6px 0}label,button+button{background:#e2ebe7}strong{font-size:38px;color:#dcf599;display:block}i{display:block;background:#7ecabe;height:7px;margin:4px 0 13px;border-radius:5px}small{opacity:.83}p{margin:12px 0 24px}pre{white-space:pre-wrap;font-size:14px;overflow-wrap:anywhere}input{max-width:100%}
+</style>
+<header><b>◩ FOLDWISE</b><small>StarDataCraft / ML LAB</small></header>
+<h1>融合后，误差真的更小吗？</h1>
+<p>逐折留出验证 · 回归 RMSE 越低越好 · 所有数据仅在本机处理</p>
+<section><article><b>01　折外预测</b><p>按 fold,y,a,b 排列折号、真实值和两组预测。至少两折，每行一个样本。</p>
+<input type=file id=file accept=".csv"><p></p>
+<textarea id=data aria-label="CSV" spellcheck=false>fold,y,a,b
+1,10,12,9
+1,15,14,17
+2,10,13,8
+2,20,19,22
+3,12,11,14
+3,15,17,13</textarea>
+<button id=run>验证融合 →</button><button id=demo>恢复合成示例</button></article>
+<article><b>02　验证结果</b><div id=result aria-live=polite></div><button id=save>下载 JSON 报告 ↓</button></article></section>
+<p><small>每轮只用其余折拟合 A 的权重，B 的权重为 1 − A。全量权重仅供后续预测。普通折外预测可能共享训练数据，正式评估请用嵌套验证或独立测试集。时间序列需另用前向验证。</small></p>
+<script>
+function analyze(csv){
+ const lines=csv.trim().split(/\r?\n/)
+ if(lines.shift().replaceAll(' ','')!=='fold,y,a,b') throw Error('表头应为 fold,y,a,b')
+ const groups=new Map()
+ lines.forEach((line,i)=>{
+  const cells=line.split(',').map(x=>x.trim())
+  if(cells.length!==4||!/^\d{1,9}$/.test(cells[0])||cells.slice(1).some(x=>!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(x)||Math.abs(+x)>1e100)) throw Error('请检查第 '+(i+2)+' 行，折号须为非负整数，其余列须为有效数值')
+  const [f,y,a,b]=cells.map(Number)
+  if(!groups.has(f))groups.set(f,{fold:f,rows:[],num:0,den:0})
+  const g=groups.get(f)
+  g.rows.push([y,a,b]);g.num+=(y-b)*(a-b);g.den+=(a-b)**2
+ })
+ const gs=[...groups.values()]
+ if(gs.length<2||gs.length>100)throw Error('需要 2 至 100 个不同折号')
+ function fit(skip){
+  let n=0,d=0
+  for(const g of gs)if(g!==skip){n+=g.num;d+=g.den}
+  return d?Math.max(0,Math.min(1,n/d)):0.5
+ }
+ const scores={A:0,B:0,equal:0,blend:0}
+ const folds=gs.map(g=>{
+  const w=fit(g)
+  let loss=0
+  for(const [y,a,b] of g.rows){
+   scores.A+=(y-a)**2;scores.B+=(y-b)**2;scores.equal+=(y-(a+b)/2)**2
+   loss+=(y-(w*a+(1-w)*b))**2
+  }
+  scores.blend+=loss
+  return {fold:g.fold,n:g.rows.length,w,rmse:Math.sqrt(loss/g.rows.length)}
+ })
+ for(const k in scores)scores[k]=Math.sqrt(scores[k]/lines.length)
+ return {n:lines.length,fullWeightA:fit(),scores,folds}
+}
+</script>
+<script>
+const $=id=>document.getElementById(id), dataBox=$('data'), example=dataBox.value
+let report
+function clearReport(){report=null;$('save').hidden=true;$('result').textContent='数据已变更，请重新验证'}
+function run(){
+ clearReport()
+ try{
+ report=analyze(dataBox.value)
+ const {n,fullWeightA,scores:s,folds}=report, delta=Math.min(s.A,s.B)-s.blend
+ const fmt=x=>Number(x.toPrecision(5))
+ $('result').innerHTML='<strong>'+fmt(s.blend)+'</strong>相较较优单模 '+(delta>0?'降低 ':delta<0?'升高 ':'持平 ')+fmt(Math.abs(delta))+'<p></p>'+
+ Object.entries(s).map(([k,v],i)=>['模型 A','模型 B','等权平均','逐折融合'][i]+'　'+fmt(v)+'<i style="width:'+100*v/(Math.max(...Object.values(s))||1)+'%"></i>').join('')+
+ n+' 行 · 全量 A 权重 '+fmt(fullWeightA)+'<details><summary>查看各折权重与误差</summary><pre>'+folds.map(f=>'折 '+f.fold+'　A '+fmt(f.w)+'　RMSE '+fmt(f.rmse)).join('\n')+'</pre></details>'
+ $('save').hidden=false
+ }catch(e){$('result').textContent=e.message}
+}
+dataBox.oninput=clearReport
+$('file').onchange=async e=>{const file=e.target.files[0];if(file){dataBox.value=await file.text();run()}}
+$('demo').onclick=()=>{$('file').value='';dataBox.value=example;run()}
+$('run').onclick=run
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.download='foldwise.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+run()
+</script></html>
