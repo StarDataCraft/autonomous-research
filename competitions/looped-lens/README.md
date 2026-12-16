@@ -4,6 +4,10 @@
 
 [Phase 2 rules](https://ndif.us/looped-lens-challenge/) · [Leaderboard on Hugging Face](https://huggingface.co/spaces/NDIF/looped-lens-challenge) · [Current lens source](lexical_template.py) · [Validation log](lexical-checks.txt)
 
+**[Where does intermediate reasoning go?](passes/)** · [Download Loop Pass Lab](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/passes/loop-pass-lab.zip) · [Interactive report in Chinese](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/passes/report.html)
+
+We compared aligned layers across three passes of Inkling 2 Mini. On 2,175 new public examples, distilling the final distribution reduced exact top-ten target retrieval from 8.23% to 7.19%. On a separate factual benchmark, the original lexical lens passed 238/321 against 178/321 for a supervised map. The paper includes a matched-answer analysis and five-fold probe controls. All results are offline.
+
 ## Residual Lens · Testing unseen targets
 
 [Download the offline Chinese report](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/residual/report.html) · [Results and trained decoders](residual/) · [Run on local states](residual/inspect_states.py)

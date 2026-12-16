@@ -10,6 +10,10 @@ Extract the archive, then open either HTML file. The two example CSVs use differ
 
 [Looped Lens Challenge · Phase 2](competitions/looped-lens/) · [Hugging Face leaderboard](https://huggingface.co/spaces/NDIF/looped-lens-challenge)
 
+**[Where does intermediate reasoning go?](competitions/looped-lens/passes/)** · [Download Loop Pass Lab](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/passes/loop-pass-lab.zip) · [Interactive report in Chinese](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/passes/report.html)
+
+We compared aligned layers across three passes of Inkling 2 Mini. On 2,175 new public examples, distilling the final distribution reduced exact top-ten target retrieval from 8.23% to 7.19%. On a separate factual benchmark, the original lexical lens passed 238/321 against 178/321 for a supervised map. The paper includes a matched-answer analysis and five-fold probe controls. All results are offline.
+
 **[Residual Lens · Testing unseen targets](competitions/looped-lens/residual/)**
 
 [Download the offline Chinese report](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/competitions/looped-lens/residual/report.html) · [Results and trained decoders](competitions/looped-lens/residual/) · [Run on local states](competitions/looped-lens/residual/inspect_states.py)

@@ -1,0 +1,1 @@
+Portable archive passed extraction and independent CLI calls at all three visits.
