@@ -38,9 +38,9 @@ def data(name, cache):
     if not path.exists():
         path.write_bytes(raw)
     with zipfile.ZipFile(io.BytesIO(raw)) as z, z.open(member) as stream:
-        arr = np.loadtxt(stream, **({'delimiter':';','skiprows':1} if name=='wine-red' else {}))
+        arr = np.loadtxt(stream, **({'delimiter':';','skiprows':1} if name.startswith('wine-') else {}))
     x, y = arr[:, :-1], arr[:, -1]
-    keys = {'yacht': x[:, :-1], 'airfoil': x[:, 1:], 'wine-red': x}[name]
+    keys = {'yacht': x[:, :-1], 'airfoil': x[:, 1:], 'wine-red': x, 'wine-white': x}[name]
     groups = np.unique(keys, axis=0, return_inverse=True)[1].reshape(-1)
     return x, y, groups
 
