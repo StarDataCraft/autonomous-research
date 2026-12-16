@@ -1,0 +1,202 @@
+{
+  "split": "audit",
+  "gain": 180,
+  "metric": "visit recall",
+  "primary": {
+    "families": {
+      "calendar": {
+        "n": 56,
+        "base": 0.1392857142857143,
+        "candidate": 0.9339285714285713,
+        "gains": 55,
+        "losses": 0,
+        "groups": 56
+      },
+      "hop_landmark": {
+        "n": 17,
+        "base": 0.30588235294117655,
+        "candidate": 0.9235294117647059,
+        "gains": 16,
+        "losses": 0,
+        "groups": 17
+      },
+      "hop_person": {
+        "n": 27,
+        "base": 0.19259259259259262,
+        "candidate": 0.9148148148148147,
+        "gains": 26,
+        "losses": 0,
+        "groups": 27
+      },
+      "math_one": {
+        "n": 127,
+        "base": 0.07244094488188976,
+        "candidate": 0.4181102362204724,
+        "gains": 95,
+        "losses": 1,
+        "groups": 127
+      },
+      "math_steps": {
+        "n": 128,
+        "base": 0.003125,
+        "candidate": 0.57421875,
+        "gains": 120,
+        "losses": 1,
+        "groups": 128
+      },
+      "mind": {
+        "n": 122,
+        "base": 0.004098360655737705,
+        "candidate": 0.4180327868852459,
+        "gains": 70,
+        "losses": 0,
+        "groups": 61
+      },
+      "typo": {
+        "n": 89,
+        "base": 0.27303370786516856,
+        "candidate": 0.2573033707865169,
+        "gains": 30,
+        "losses": 29,
+        "groups": 89
+      }
+    },
+    "macro": [
+      0.14149409617461137,
+      0.6342768488429039
+    ],
+    "delta": 0.4927827526682925,
+    "interval95": [
+      0.46298868550959815,
+      0.5213450986745019
+    ],
+    "pooled": [
+      0.09293286219081272,
+      0.5180212014134277
+    ],
+    "gains": 412,
+    "losses": 31
+  },
+  "coverage": {
+    "families": {
+      "calendar": {
+        "n": 56,
+        "base": 0.375,
+        "candidate": 0.9821428571428571,
+        "gains": 34,
+        "losses": 0,
+        "groups": 56
+      },
+      "hop_landmark": {
+        "n": 17,
+        "base": 0.7647058823529411,
+        "candidate": 1.0,
+        "gains": 4,
+        "losses": 0,
+        "groups": 17
+      },
+      "hop_person": {
+        "n": 27,
+        "base": 0.7407407407407407,
+        "candidate": 0.9629629629629629,
+        "gains": 6,
+        "losses": 0,
+        "groups": 27
+      },
+      "math_one": {
+        "n": 127,
+        "base": 0.2204724409448819,
+        "candidate": 0.8031496062992126,
+        "gains": 74,
+        "losses": 0,
+        "groups": 127
+      },
+      "math_steps": {
+        "n": 128,
+        "base": 0.0234375,
+        "candidate": 0.9375,
+        "gains": 118,
+        "losses": 1,
+        "groups": 128
+      },
+      "mind": {
+        "n": 122,
+        "base": 0.00819672131147541,
+        "candidate": 0.5737704918032787,
+        "gains": 69,
+        "losses": 0,
+        "groups": 61
+      },
+      "typo": {
+        "n": 89,
+        "base": 0.651685393258427,
+        "candidate": 0.5842696629213483,
+        "gains": 5,
+        "losses": 11,
+        "groups": 89
+      }
+    },
+    "macro": [
+      0.3977483826583522,
+      0.8348279401613798
+    ],
+    "delta": 0.4370795575030276,
+    "interval95": [
+      0.3918626519732825,
+      0.4827832939967824
+    ],
+    "pooled": [
+      0.254416961130742,
+      0.7809187279151943
+    ],
+    "gains": 310,
+    "losses": 12
+  },
+  "counts": [
+    144,
+    442
+  ],
+  "control": [
+    {
+      "family": {
+        "items": 566,
+        "comparisons": 58784,
+        "families": 7,
+        "matched": 0.14149409617461137,
+        "mismatched": 0.012032267538334316
+      },
+      "kind": {
+        "items": 566,
+        "comparisons": 22238,
+        "families": 7,
+        "matched": 0.14149409617461137,
+        "mismatched": 0.015645440694507646
+      }
+    },
+    {
+      "family": {
+        "items": 566,
+        "comparisons": 58784,
+        "families": 7,
+        "matched": 0.6342768488429039,
+        "mismatched": 0.1952414801573765
+      },
+      "kind": {
+        "items": 566,
+        "comparisons": 22238,
+        "families": 7,
+        "matched": 0.6342768488429039,
+        "mismatched": 0.24333571057463727
+      }
+    }
+  ],
+  "family_lift": {
+    "matched": 0.4927827526682925,
+    "mismatched": 0.1832092126190422
+  },
+  "kind_lift": {
+    "matched": 0.4927827526682925,
+    "mismatched": 0.2276902698801296
+  },
+  "passes_gate": true
+}
