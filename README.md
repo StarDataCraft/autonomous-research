@@ -2,6 +2,14 @@
 
 A collection of working tools and reproducible experiments for applied machine learning.
 
+## SplitCheck · Audit your validation folds
+
+**[Download SplitCheck](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/splitcheck/index.html)** · [Example CSV](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/splitcheck/example.csv) · [Results](splitcheck/)
+
+Do the same devices, users or experimental settings appear on both sides of a validation split? Import just the fold and group columns. Inspect overlap and export a new partition that holds whole groups together. The offline tool removed all overlap on the supplied group keys in [nine test partitions](splitcheck/evaluation.csv).
+
+**[Run the complete regression workflow](WORKFLOW.md)** · SplitCheck → [retrain in Python](nested.py) → Foldwise 2. A [browser integration test](integration.txt) checks the exports, changes held-out labels and verifies all four error scores independently.
+
 ## Foldwise 2 · Offline regression lab
 
 **[Download Foldwise](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blend/index.html)** · [Sample CSV](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blend/sample.csv) · [Methods and source](blend/)
@@ -28,6 +36,10 @@ On 442 observations from the scikit-learn diabetes dataset, the first split sugg
 | Extra Trees | 57.894 |
 
 [Reproduce the experiment](blend/experiment.py) · [Per-seed results](blend/results.txt) · [Calculation and browser checks](blend/checks.txt)
+
+## AI Governance Lab · When a keyword is just part of a word
+
+A rule matching “SLA” inside “translation” can produce a misleading risk label. [The proposed change](https://github.com/StarDataCraft/ai-governance-lab/pull/3) uses word boundaries and explicit variants. All 41 tests passed locally. The [coverage audit](https://github.com/StarDataCraft/ai-governance-lab/blob/6e4e9c5f9877d0b5cb16c23cbb48d59322b4e270/docs/evidence.md) also found that 23 of 25 archived descriptions still lacked a direct category match.
 
 ## Autonomous Research Mini-Pipeline · Streamlit
 

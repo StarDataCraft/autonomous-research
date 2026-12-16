@@ -1,0 +1,6 @@
+Airfoil 1503 rows 106 groups 5 folds
+Renaming text groups with reversed numeric IDs leaves predictions unchanged
+Perturbing outer fold 0 labels by +100 leaves its predictions and weights unchanged
+Rejected reordered rows, overlap, truncated assignment and incorrect exposure flag
+All four browser scores match Python within 1e-10
+{'A': 4.852658, 'B': 2.363397, 'equal': 3.220715, 'blend': 2.364701}
