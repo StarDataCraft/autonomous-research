@@ -1,5 +1,7 @@
 # Sungrazer | 彗星轨迹复核工具
 
+[去星与暗弱彗星搜索 / Faint comet search](DEEP.md)
+
 [星场与双相机复核 / Star field and camera matching](FIELD.md)
 
 [轨迹可信度与自动重捕获 / Track ranking and recovery](TRUST.md)
