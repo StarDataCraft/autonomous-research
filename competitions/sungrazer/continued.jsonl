@@ -1,0 +1,2 @@
+{"day": "20100301", "status": "tested", "frames": 10, "end": "2010-03-01T14:42:00", "mean_excess": 0.878, "future_excess": 0.795, "future_hits": 1, "shuffled_ge": 2}
+{"day": "20100303", "status": "tested", "frames": 10, "end": "2010-03-03T15:18:00", "mean_excess": 0.858, "future_excess": -0.363, "future_hits": 0, "shuffled_ge": 11}
