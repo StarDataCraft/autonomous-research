@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>近日彗星 · C2 轨迹复核</title>
+<style>
+body{margin:5vw auto;padding:0 5vw;max-width:960px;background:#081420;color:#e4edf8;font:16px/1.65 system-ui}header,section{display:flex;gap:24px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}b,output{color:#79e2ce}h1{font-size:26px;margin:6px 0}label,small{color:#abc2da}canvas{background:#10243a;width:min(90vw,510px);border:1px solid #314961}article{flex:1;min-width:230px}select,input,button{accent-color:#79e2ce;padding:8px;max-width:100%}button,select{background:#183750;color:white;border:1px solid #66829b;border-radius:6px}input[type=range]{width:90%}hr{border:0;border-top:1px solid #314961}p{max-width:70ch}small{display:block}
+</style>
+<header><div><b>SOHO / LASCO C2</b><h1>彗星轨迹复核</h1></div><label>本地扫描结果 <input type="file" id="file" accept=".json"></label></header>
+<p id="note">历史示例 · SOHO-1562，2008 年 11 月 7 日。可载入 scan.py 生成的 JSON，文件只在本机读取。</p>
+<section><canvas id="chart" width="1024" height="1024"></canvas>
+<article><label>候选轨迹 <select id="rank"></select></label>
+<h2 id="clock"></h2><output id="xy"></output>
+<p><input type="range" id="slider" min="0" value="0"></p><button id="play">逐帧播放</button>
+<hr><p id="score"></p><small>圆点为预测位置，原点在左上角。网格间距 128 像素，背景为坐标示意图。分数只适合同窗口比较。打乱顺序后若也能获得高分，需警惕误报。</small></article></section>
+<script>
+const $=id=>document.getElementById(id),ctx=$('chart').getContext('2d');
+let data,timer;
+function show(){
+ const i=+$('slider').value,r=+$('rank').value,t=data.tracks[r];
+ ctx.clearRect(0,0,1024,1024);
+ ctx.strokeStyle='#29435a';ctx.lineWidth=2;
+ for(let k=0;k<1025;k+=128){ctx.beginPath();ctx.moveTo(k,0);ctx.lineTo(k,1024);ctx.moveTo(0,k);ctx.lineTo(1024,k);ctx.stroke()}
+ ctx.beginPath();ctx.strokeStyle='#62e4c8';ctx.lineWidth=4;t.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
+ t.forEach(([x,y],j)=>{ctx.fillStyle=j===i?'#ffbc61':'#62e4c8';ctx.beginPath();ctx.arc(x,y,j===i?12:5,0,7);ctx.fill()});
+ $('clock').textContent=data.times[i].replace('T',' ')+' UTC';
+ $('xy').textContent='X '+t[i][0].toFixed(1)+'　 Y '+t[i][1].toFixed(1)+'　 '+(i+1)+' / '+t.length;
+ const controls=data.null.filter(Number.isFinite);
+ $('score').textContent='轨迹分数 '+data.scores[r]+' · '+controls.filter(x=>x>=data.scores[r]).length+' / '+controls.length+' 次乱序最高分达到或超过此分数';
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='逐帧播放'}
+function load(d){
+ if(!d.tracks.length||d.tracks.length>10||!d.times.length||d.times.length>24||!d.times.every(s=>typeof s==='string')||!d.tracks.every(t=>t.length===d.times.length&&t.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))||!Array.isArray(d.null)||!Array.isArray(d.scores))throw Error();
+ stop();data=d;$('rank').replaceChildren(...data.tracks.map((_,i)=>new Option('#'+(i+1),i)));$('slider').max=d.times.length-1;$('slider').value=0;show();
+}
+$('file').onchange=async e=>{try{const f=e.target.files[0];if(f.size>2e6)throw Error();load(JSON.parse(await f.text()));$('note').textContent=f.name+' · 本地候选，未经确认'}catch{$('note').textContent='未能读取扫描结果，请选择含轨迹的 scan.py 输出。保留上一幅图。'}};
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='暂停';timer=setInterval(()=>{$('slider').value=(+$('slider').value+1)%data.times.length;show()},650)};
+$('rank').onchange=$('slider').oninput=show;
+load({"camera": "c2", "seasonal": true, "null": [0.9526, 0.8931, 1.0214, 1.0424, 0.8918, 0.9029, 0.943, 0.7819, 0.8804], "scores": [0.9908, 0.9463, 0.8343, 0.7362, 0.7328, 0.7145, 0.6479, 0.6345, 0.6179, 0.609], "tracks": [[[578.0, 1010.0], [566.0, 990.286], [560.0, 980.429], [548.0, 960.714], [536.0, 941.0], [530.0, 931.143], [518.0, 911.429]], [[603.75, 1012.25], [589.0, 988.0], [581.625, 975.875], [566.875, 951.625], [552.125, 927.375], [544.75, 915.25], [530.0, 891.0]], [[753.0, 1015.5], [737.0, 997.0], [729.0, 987.75], [713.0, 969.25], [697.0, 950.75], [689.0, 941.5], [673.0, 923.0]], [[609.0, 1001.0], [596.8, 982.2], [590.7, 972.8], [578.5, 954.0], [566.3, 935.2], [560.2, 925.8], [548.0, 907.0]], [[237.0, 926.0], [228.4, 905.6], [224.1, 895.4], [215.5, 875.0], [206.9, 854.6], [202.6, 844.4], [194.0, 824.0]], [[427.0, 914.0], [413.8, 894.0], [407.2, 884.0], [394.0, 864.0], [380.8, 844.0], [374.2, 834.0], [361.0, 814.0]], [[520.0, 929.25], [508.0, 912.0], [502.0, 903.375], [490.0, 886.125], [478.0, 868.875], [472.0, 860.25], [460.0, 843.0]], [[589.0, 982.0], [577.2, 963.8], [571.3, 954.7], [559.5, 936.5], [547.7, 918.3], [541.8, 909.2], [530.0, 891.0]], [[620.0, 997.0], [604.571, 975.0], [596.857, 964.0], [581.429, 942.0], [566.0, 920.0], [558.286, 909.0], [542.857, 887.0]], [[656.0, 916.0], [640.857, 894.857], [633.286, 884.286], [618.143, 863.143], [603.0, 842.0], [595.429, 831.429], [580.286, 810.286]]], "times": ["2008-11-07T01:30:00", "2008-11-07T01:54:00", "2008-11-07T02:06:00", "2008-11-07T02:30:00", "2008-11-07T02:54:00", "2008-11-07T03:06:00", "2008-11-07T03:30:00"]});
+</script></html>
