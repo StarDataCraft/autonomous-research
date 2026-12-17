@@ -12,6 +12,8 @@ A collection of working tools and reproducible experiments for applied machine l
 
 **[Sungrazer · comet track review](competitions/sungrazer/)** — [Cross-camera validation and faint-object search](competitions/sungrazer/DISCOVERY.md) · 40 of 44 historical pairs linked. Includes a local review tool, decoy tests and [forecast benchmarks](competitions/sungrazer/FORECAST.md). No new discovery claimed. [Sequential tracking and background controls](competitions/sungrazer/TRACKING.md).
 
+近期续查工具的 [六小时边界与缺测状态](competitions/sungrazer/TRACKING.md#六小时续查--six-hour-follow-up) 已加入合成测试；缺测不能视为目标不存在。The follow-up script now bounds predictions to six hours; missing observations remain unknown.
+
 **Sungrazer v4 · 第四代下载 / Downloads**
 
 | 语言 / Language | 完整研究工具包 / Research kit | 双相机交互报告 / Dual-camera review |
