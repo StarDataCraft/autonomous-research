@@ -1,5 +1,7 @@
 # Sungrazer | 彗星轨迹复核工具
 
+[轨迹可信度与自动重捕获 / Track ranking and recovery](TRUST.md)
+
 [多目标追踪与重捕获实验 / Parallel tracking and reacquisition](BANK.md)
 
 **Sungrazer v4 · 第四代下载 / Downloads**

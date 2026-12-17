@@ -1,5 +1,7 @@
 # Autonomous Research · StarDataCraft
 
+[彗星自动追踪审计 / Comet tracking audit](competitions/sungrazer/TRUST.md)
+
 [SOHO 多目标追踪实验 / Parallel comet tracking](competitions/sungrazer/BANK.md)
 
 A collection of working tools and reproducible experiments for applied machine learning.
