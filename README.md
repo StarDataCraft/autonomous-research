@@ -2,6 +2,8 @@
 
 A collection of working tools and reproducible experiments for applied machine learning.
 
+**[Sungrazer · comet track review](competitions/sungrazer/)** — Blind image search and local contact sheets. A known comet ranked in the top five in 3 of 6 historical sequences. No new discovery claimed.
+
 **[Download both offline apps and examples (.zip)](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/downloads/validation-tools.zip)** · [SHA-256](downloads/SHA256SUMS)
 
 Extract the archive, then open either HTML file. The two example CSVs use different datasets. For individual HTML links below, save the file locally if your browser displays source text.
