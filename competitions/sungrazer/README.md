@@ -1,5 +1,7 @@
 # Sungrazer | 彗星轨迹复核工具
 
+**[双相机复核与暗弱搜索](DISCOVERY.md)** · 两种方法各保留一条候选，支持报告查重、后续帧复核与离线图册。
+
 **[第三版 · 轨迹预测与独立时间窗验证](FORECAST.md)** — 445 帧近期扫描，附历史对照、局部图册生成器和可复现记录。
 
 **[下载中文离线查看器](https://raw.githubusercontent.com/StarDataCraft/autonomous-research/main/competitions/sungrazer/viewer.html)** · 保存为 viewer.html 后打开。内置 SOHO-1562，可切换排名、逐帧播放或读取本机扫描结果。仅显示轨迹示意，原图复核见下方。不会报送或上传文件。

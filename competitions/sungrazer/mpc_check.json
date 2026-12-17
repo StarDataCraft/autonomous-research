@@ -1,0 +1,115 @@
+{
+  "shared": 18,
+  "scale_arcsec_px": 56,
+  "median_abs_difference_px": 0.3315,
+  "rows": [
+    {
+      "utc": "2010-01-20T21:18",
+      "mpc_arcsec": 1649.74,
+      "image_px": 29.855,
+      "abs_difference_px": 0.395
+    },
+    {
+      "utc": "2010-01-20T21:42",
+      "mpc_arcsec": 1743.27,
+      "image_px": 30.894,
+      "abs_difference_px": 0.236
+    },
+    {
+      "utc": "2010-01-20T22:18",
+      "mpc_arcsec": 1756.32,
+      "image_px": 31.025,
+      "abs_difference_px": 0.338
+    },
+    {
+      "utc": "2010-01-20T23:18",
+      "mpc_arcsec": 1767.24,
+      "image_px": 31.444,
+      "abs_difference_px": 0.114
+    },
+    {
+      "utc": "2010-01-20T23:42",
+      "mpc_arcsec": 1868.82,
+      "image_px": 33.194,
+      "abs_difference_px": 0.178
+    },
+    {
+      "utc": "2010-01-21T00:18",
+      "mpc_arcsec": 1847.05,
+      "image_px": 32.66,
+      "abs_difference_px": 0.323
+    },
+    {
+      "utc": "2010-01-21T00:42",
+      "mpc_arcsec": 1899.01,
+      "image_px": 33.521,
+      "abs_difference_px": 0.39
+    },
+    {
+      "utc": "2010-01-21T01:42",
+      "mpc_arcsec": 1941.63,
+      "image_px": 34.594,
+      "abs_difference_px": 0.077
+    },
+    {
+      "utc": "2010-01-21T02:18",
+      "mpc_arcsec": 2035.81,
+      "image_px": 35.51,
+      "abs_difference_px": 0.843
+    },
+    {
+      "utc": "2010-01-21T02:42",
+      "mpc_arcsec": 2019.55,
+      "image_px": 35.488,
+      "abs_difference_px": 0.576
+    },
+    {
+      "utc": "2010-01-21T03:42",
+      "mpc_arcsec": 2116.66,
+      "image_px": 37.111,
+      "abs_difference_px": 0.686
+    },
+    {
+      "utc": "2010-01-21T04:18",
+      "mpc_arcsec": 2173.99,
+      "image_px": 38.384,
+      "abs_difference_px": 0.437
+    },
+    {
+      "utc": "2010-01-21T04:42",
+      "mpc_arcsec": 2246.93,
+      "image_px": 39.787,
+      "abs_difference_px": 0.336
+    },
+    {
+      "utc": "2010-01-21T05:18",
+      "mpc_arcsec": 2291.44,
+      "image_px": 40.268,
+      "abs_difference_px": 0.651
+    },
+    {
+      "utc": "2010-01-21T05:42",
+      "mpc_arcsec": 2338.58,
+      "image_px": 41.586,
+      "abs_difference_px": 0.174
+    },
+    {
+      "utc": "2010-01-21T06:18",
+      "mpc_arcsec": 2396.29,
+      "image_px": 42.819,
+      "abs_difference_px": 0.028
+    },
+    {
+      "utc": "2010-01-21T06:42",
+      "mpc_arcsec": 2437.18,
+      "image_px": 43.737,
+      "abs_difference_px": 0.216
+    },
+    {
+      "utc": "2010-01-21T07:42",
+      "mpc_arcsec": 2631.14,
+      "image_px": 47.311,
+      "abs_difference_px": 0.327
+    }
+  ]
+}

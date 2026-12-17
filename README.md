@@ -2,7 +2,7 @@
 
 A collection of working tools and reproducible experiments for applied machine learning.
 
-**[Sungrazer · comet track review](competitions/sungrazer/)** — [Forecast evaluation](competitions/sungrazer/FORECAST.md) · The top trajectory predicted four held-out frames within 5 px median error in 4 of 6 catalog windows. Includes a local review tool and a separate 445-frame scan. No discovery claimed.
+**[Sungrazer · comet track review](competitions/sungrazer/)** — [Cross-camera validation and faint-object search](competitions/sungrazer/DISCOVERY.md) · 40 of 44 historical pairs linked. Includes a local review tool, decoy tests and [forecast benchmarks](competitions/sungrazer/FORECAST.md). No new discovery claimed.
 
 **[Download both offline apps and examples (.zip)](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/downloads/validation-tools.zip)** · [SHA-256](downloads/SHA256SUMS)
 

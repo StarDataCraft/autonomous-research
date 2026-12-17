@@ -34,7 +34,12 @@ def trial(root, num, refine=False):
 
     with ThreadPoolExecutor(3) as pool:
         paths = list(pool.map(load, stamps))
-    result = track(paths, "c3", refine)
+    if refine == "faint":
+        from faint import detect
+
+        result = detect(paths)
+    else:
+        result = track(paths, "c3", refine)
     truth = np.array([labels[t] for t in stamps])
     errors = np.array([np.linalg.norm(truth - xy, axis=1) for _, xy, _ in result])
     return dict(

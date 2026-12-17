@@ -1,0 +1,9 @@
+{
+  "status": "tested",
+  "frames": 10,
+  "end": "2026-12-17T03:06:00",
+  "mean_excess": -0.107,
+  "future_excess": -0.066,
+  "future_hits": 0,
+  "shuffled_ge": 608
+}

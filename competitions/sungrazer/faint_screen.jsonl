@@ -1,0 +1,18 @@
+{"window": "20261215_0554_c3_1024", "rank": 8, "mean_excess": -0.013, "future_excess": 0.128, "future_hits": 0, "shuffled_ge": 478, "overlap": [], "review": false}
+{"window": "20261215_0906_c3_1024", "rank": 4, "mean_excess": 0.314, "future_excess": 0.473, "future_hits": 1, "shuffled_ge": 2, "overlap": [], "review": false}
+{"window": "20261215_1218_c3_1024", "rank": 1, "mean_excess": 2.42, "future_excess": 2.9, "future_hits": 4, "shuffled_ge": 0, "overlap": [{"report": "report_wb_20261215030606", "kind": "Known Comet Now Entering Kreutz ", "shared": 3, "close": 3, "median_px": 2.016}], "review": false}
+{"window": "20261215_1506_c3_1024", "rank": 4, "mean_excess": 0.332, "future_excess": -0.07, "future_hits": 0, "shuffled_ge": 2, "overlap": [], "review": false}
+{"window": "20261215_1506_c3_1024", "rank": 9, "mean_excess": 0.266, "future_excess": -0.065, "future_hits": 0, "shuffled_ge": 36, "overlap": [], "review": false}
+{"window": "20261215_1506_c3_1024", "rank": 10, "mean_excess": -0.121, "future_excess": -0.21, "future_hits": 0, "shuffled_ge": 778, "overlap": [], "review": false}
+{"window": "20261215_1730_c3_1024", "rank": 4, "mean_excess": 0.416, "future_excess": 0.235, "future_hits": 0, "shuffled_ge": 5, "overlap": [], "review": false}
+{"window": "20261216_0142_c3_1024", "rank": 7, "mean_excess": 0.448, "future_excess": 0.899, "future_hits": 2, "shuffled_ge": 1, "overlap": [], "review": false}
+{"window": "20261216_0142_c3_1024", "rank": 9, "mean_excess": 0.072, "future_excess": -0.272, "future_hits": 0, "shuffled_ge": 396, "overlap": [], "review": false}
+{"window": "20261216_0654_c3_1024", "rank": 2, "mean_excess": 0.228, "future_excess": 0.125, "future_hits": 0, "shuffled_ge": 16, "overlap": [], "review": false}
+{"window": "20261216_2006_c3_1024", "rank": 5, "mean_excess": 0.034, "future_excess": -0.17, "future_hits": 0, "shuffled_ge": 152, "overlap": [], "review": false}
+{"window": "20261216_2006_c3_1024", "rank": 9, "mean_excess": 0.125, "future_excess": 0.0, "future_hits": 0, "shuffled_ge": 14, "overlap": [], "review": false}
+{"window": "20261216_2254_c3_1024", "rank": 3, "mean_excess": 0.323, "future_excess": -0.086, "future_hits": 0, "shuffled_ge": 0, "overlap": [], "review": false}
+{"window": "20261217_0142_c3_1024", "rank": 1, "mean_excess": 0.346, "future_excess": 0.699, "future_hits": 1, "shuffled_ge": 3, "overlap": [], "review": false}
+{"window": "20261217_0142_c3_1024", "rank": 3, "mean_excess": 0.233, "future_excess": 0.788, "future_hits": 2, "shuffled_ge": 24, "overlap": [], "review": false}
+{"window": "20261217_0142_c3_1024", "rank": 4, "mean_excess": 0.149, "future_excess": 0.567, "future_hits": 0, "shuffled_ge": 67, "overlap": [], "review": false}
+{"window": "20261217_0142_c3_1024", "rank": 5, "mean_excess": 0.658, "future_excess": 0.669, "future_hits": 0, "shuffled_ge": 1, "overlap": [], "review": false}
+{"window": "20261217_0142_c3_1024", "rank": 8, "mean_excess": 0.187, "future_excess": 0.016, "future_hits": 0, "shuffled_ge": 85, "overlap": [], "review": false}
