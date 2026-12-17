@@ -1,5 +1,14 @@
 # Sungrazer | 彗星轨迹复核工具
 
+**Sungrazer v4 · 第四代下载 / Downloads**
+
+| 语言 / Language | 完整研究工具包 / Research kit | 双相机交互报告 / Dual-camera review |
+|---|---|---|
+| 中文 | [下载 ZIP](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/downloads/sungrazer-v4/sungrazer-discovery.zip) | [下载 HTML](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/downloads/sungrazer-v4/dual-review.html) |
+| English | [Download ZIP](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/downloads/sungrazer-v4/sungrazer-discovery-en.zip) | [Download HTML](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/downloads/sungrazer-v4/dual-review-en.html) |
+
+保存 HTML 后用浏览器离线打开。Save the HTML and open it offline in a browser.
+
 **[连续跟踪与真实背景校准](TRACKING.md)** · 逐帧预测、独立日期复测和本地监测工具。
 
 **[双相机复核与暗弱搜索](DISCOVERY.md)** · 两种方法各保留一条候选，支持报告查重、后续帧复核与离线图册。

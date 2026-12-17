@@ -4,6 +4,15 @@ A collection of working tools and reproducible experiments for applied machine l
 
 **[Sungrazer · comet track review](competitions/sungrazer/)** — [Cross-camera validation and faint-object search](competitions/sungrazer/DISCOVERY.md) · 40 of 44 historical pairs linked. Includes a local review tool, decoy tests and [forecast benchmarks](competitions/sungrazer/FORECAST.md). No new discovery claimed. [Sequential tracking and background controls](competitions/sungrazer/TRACKING.md).
 
+**Sungrazer v4 · 第四代下载 / Downloads**
+
+| 语言 / Language | 完整研究工具包 / Research kit | 双相机交互报告 / Dual-camera review |
+|---|---|---|
+| 中文 | [下载 ZIP](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/downloads/sungrazer-v4/sungrazer-discovery.zip) | [下载 HTML](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/downloads/sungrazer-v4/dual-review.html) |
+| English | [Download ZIP](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/downloads/sungrazer-v4/sungrazer-discovery-en.zip) | [Download HTML](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/downloads/sungrazer-v4/dual-review-en.html) |
+
+保存 HTML 后用浏览器离线打开。Save the HTML and open it offline in a browser.
+
 **[Download both offline apps and examples (.zip)](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/downloads/validation-tools.zip)** · [SHA-256](downloads/SHA256SUMS)
 
 Extract the archive, then open either HTML file. The two example CSVs use different datasets. For individual HTML links below, save the file locally if your browser displays source text.
