@@ -51,3 +51,9 @@ python -m unittest
 ~~~
 
 使用 collect.py 下载其他日期后，运行 `python monitor.py 图像根目录 新输出目录`。输入根目录下需要 c3 子目录。程序按 18 帧窗口、9 帧步长输出统计和通过筛选的本地图册，跳过相邻间隔超过一小时的窗口。报告查重和跨相机核对仍需另做。
+
+## 六小时续查 / Six-hour follow-up
+
+`follow.py` 只使用锁定轨迹末帧之后六小时内的观测（含六小时边界）。若该窗口内不足十帧且后续观测已超过六小时，返回 `expired`；没有足够后续数据时返回 `waiting`，不能将缺测解读为不支持。该限制只约束此脚本，不保证其他扫描器自动继承，也不代表天体确认。
+
+`follow.py` limits the next ten exposures to six hours after the locked track, inclusive. It returns `expired` if later observations extend beyond that window but fewer than ten fall inside it; otherwise insufficient observations remain `waiting`. This does not establish an object identity, and other scanners must enforce their own time bounds.
