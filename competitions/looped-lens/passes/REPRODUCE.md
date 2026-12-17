@@ -46,7 +46,13 @@ Only for an authorized free NDIF session with Inkling 2 Mini available, the sepa
 
 ```bash
 python -B bank_capture.py --remote "$CACHE/authored"
-python -B ../loop_probe/score_bank.py "$CACHE/authored/v47.safetensors" --visit 47
+python -B bank_score.py "$CACHE/authored" "$CACHE/authored-results.json"
 ```
 
 Before interpreting any live scores, verify deployment revision and input/output alignment on known controls. Preserve the original 91-pair analysis separately. If pursuing a competition entry, follow the current organizer requirements for live practice, custom smoke tests, weight hosting and team registration. No trained map in this directory is packaged as an official submission.
+
+## Score validation
+
+[Independent bank protocol](BANK.md) · [Synthetic tests](bank_checks.txt)
+
+Run `python -B test_bank_score.py` to check all ten positions, group bootstrap estimates and input rejection without any live model call. The joint scorer requires all ten complete exports and writes only a new output file. It verifies input metadata, ID coverage, question and weight digests and checks paired assignment against the original one-visit scorer. It cannot certify remote provenance.

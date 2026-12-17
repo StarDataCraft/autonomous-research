@@ -1,0 +1,4 @@
+Perfect, swapped, tied, and known pass-change fixtures passed for 768 pairs.
+Ten synthetic files, shuffled IDs and four subgroup summaries passed.
+Rejected wrong visit, missing or extra IDs, invalid width and non-finite state.
+No live model call or competition submission.
