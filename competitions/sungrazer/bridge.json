@@ -1,0 +1,35 @@
+{
+  "historical": {
+    "gap_hours": 1.9,
+    "position_px": 1.851,
+    "velocity_px_h": 1.431,
+    "configuration": 1,
+    "compatible": true
+  },
+  "overlay": {
+    "gap_hours": 1.9,
+    "position_px": 5.368,
+    "velocity_px_h": 1.431,
+    "configuration": 1,
+    "compatible": true
+  },
+  "overlay_offset": [
+    505.385,
+    528.842
+  ],
+  "gap_frames": 7,
+  "interpolation": {
+    "held": [
+      2.863,
+      2.22,
+      1.879,
+      0.395,
+      0.0,
+      4.0,
+      0.0
+    ],
+    "hits": 3,
+    "rank": 1,
+    "count": 334
+  }
+}
