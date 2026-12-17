@@ -26,11 +26,11 @@ def features(frames):
     return maps, peaks
 
 
-def search(t, maps, peaks, camera, bank=None):
+def search(t, maps, peaks, camera, bank=None, speeds=None):
     n = len(t)
     t = t - t[0]
     candidates = []
-    low, high = (30, 99) if camera == "c2" else (6, 21)
+    low, high = speeds or ((30, 99) if camera == "c2" else (6, 21))
     for i, j in [
         (0, n - 1),
         (1, n - 2),
