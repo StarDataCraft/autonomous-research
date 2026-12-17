@@ -16,10 +16,13 @@ def follow(root, d, k):
     times = np.array(
         [(datetime.fromisoformat(s) - end).total_seconds() / 3600 for s in d["times"]]
     )
-    paths = [
+    later = [
         p for p in sorted((root / cam).glob(f"*_{cam}_1024.jpg")) if time(p) > end
-    ][:10]
+    ]
+    paths = [p for p in later if (time(p) - end).total_seconds() <= 6 * 3600][:10]
     if len(paths) < 10:
+        if any((time(p) - end).total_seconds() > 6 * 3600 for p in later):
+            return dict(status="expired", available=len(paths))
         return dict(status="waiting", available=len(paths))
     future = np.array([(time(p) - end).total_seconds() / 3600 for p in paths])
     if np.max(np.diff(np.r_[0, future])) > 1:
