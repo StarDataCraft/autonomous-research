@@ -1,5 +1,7 @@
 # Autonomous Research · StarDataCraft
 
+[SOHO 多目标追踪实验 / Parallel comet tracking](competitions/sungrazer/BANK.md)
+
 A collection of working tools and reproducible experiments for applied machine learning.
 
 **[Sungrazer · comet track review](competitions/sungrazer/)** — [Cross-camera validation and faint-object search](competitions/sungrazer/DISCOVERY.md) · 40 of 44 historical pairs linked. Includes a local review tool, decoy tests and [forecast benchmarks](competitions/sungrazer/FORECAST.md). No new discovery claimed. [Sequential tracking and background controls](competitions/sungrazer/TRACKING.md).

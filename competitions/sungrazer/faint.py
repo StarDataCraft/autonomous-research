@@ -7,11 +7,11 @@ from scipy.spatial import cKDTree
 from point import contrast, read, time, controls, maps
 
 
-def rank(t, z):
+def rank(t, z, bounds=(104, 370)):
     n = len(z)
     y, x = np.ogrid[:1024, :1024]
     radius = np.hypot(x - 512, y - 512)
-    roi = (radius > 104) & (radius < 370)
+    roi = (radius > bounds[0]) & (radius < bounds[1])
     pts = []
     strength = []
     for m in z:
