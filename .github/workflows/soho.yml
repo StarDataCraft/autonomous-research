@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '17,47 * * * *'
   workflow_dispatch:
+    inputs:
+      test_telegram:
+        description: '仅测试私人通知 / Test Telegram only'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['.github/workflows/soho.yml']
@@ -13,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   scan:
-    if: github.event.repository.private == false && github.repository == 'StarDataCraft/autonomous-research'
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false && github.repository == 'StarDataCraft/autonomous-research'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -24,12 +29,20 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - working-directory: competitions/sungrazer
+      - if: inputs.test_telegram != true
+        working-directory: competitions/sungrazer
         shell: bash
         run: |
           python -m pip install --no-cache-dir -q -r requirements.txt
-          python sentinel.py | tee "$GITHUB_STEP_SUMMARY"
+          python sentinel.py | tee "$GITHUB_STEP_SUMMARY" "$RUNNER_TEMP/scan.json"
           echo "::notice::$(cat "$GITHUB_STEP_SUMMARY")"
           if grep -Eq '"12": \{"windows": [0-9]+, "flags": [1-9]' "$GITHUB_STEP_SUMMARY"; then
             echo "::warning::C3 requires private review / 请私下复核"
           fi
+      - name: Private review alert
+        working-directory: competitions/sungrazer
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          C3_TEST: ${{ inputs.test_telegram }}
+        run: python -I notify_private.py "$RUNNER_TEMP/scan.json"

@@ -8,6 +8,7 @@ import sys
 import time as clock
 
 import numpy as np
+from continuity import recover
 from rapid import names, cache
 from five import preview, extend
 from forward import read, controls, verify_maps, time
@@ -25,28 +26,32 @@ def latest(now):
     return files[-14:]
 
 
-def screen(paths):
+def screen(paths, secondary=None):
     t = np.array([(time(p) - time(paths[0])).total_seconds()/3600 for p in paths])
     if np.any(np.diff(t) <= 0) or np.any(np.diff(t) > 1):
         return None
-    rows = [r for r in extend(paths[:8], preview(paths[:5])) if all(r['support'])]
+    rows = [r for r in extend(paths[:8], preview(paths[:5])) if sum(r['support']) >= (2 if len(paths)==12 else 3)]
     if not rows:
         return 0
     frames = read(paths)
     bg = np.median(frames[:5], axis=0).astype('f')
     first = verify_maps(frames[5:8], bg)
     last = verify_maps(frames[8:], bg) if len(paths) == 12 else None
+    joint = np.concatenate((first,last)) if last is not None and secondary is not None else None
     count = 0
     for row in rows:
-        c = controls(first, np.asarray(row['future']))
-        if not c or not c['review']:
-            continue
+        q = np.asarray(row['future'])
+        a = controls(first, q)
+        strict = bool(a and a['review'] and all(row['support']))
         if last is not None:
             v, p = np.polyfit(t[:5], row['xy'], 1)
-            c = controls(last, p + np.outer(t[8:], v))
-            if not c or not c['review']:
-                continue
-        count += 1
+            future = p + np.outer(t[8:], v)
+            b = controls(last, future)
+            strict = bool(strict and b and b['review'])
+            if not strict and joint is not None and recover(
+                    a, b, controls(joint, np.vstack((q, future))), row['support']):
+                secondary.append(1)
+        count += int(strict)
     return count
 
 
@@ -61,12 +66,14 @@ def poll():
     result = {'status': 'ok', 'age_min': int(age)}
     with TemporaryDirectory() as root:
         paths = cache(Path(root), files)
+        secondary = []
         for n in (8, 12):
-            values = [screen(paths[end-n:end]) for end in range(len(paths), max(n-1,len(paths)-3), -1)]
+            values = [screen(paths[end-n:end], secondary) for end in range(len(paths), max(n-1,len(paths)-3), -1)]
             result[str(n)] = dict(windows=sum(v is not None for v in values),
                                   flags=sum(v or 0 for v in values))
             if not values or None in values:
                 result['status'] = 'partial'
+        result["secondary_only"] = len(secondary)
     return result
 
 
