@@ -14,6 +14,8 @@ A collection of working tools and reproducible experiments for applied machine l
 
 近期续查工具的 [六小时边界与缺测状态](competitions/sungrazer/TRACKING.md#六小时续查--six-hour-follow-up) 已加入合成测试；缺测不能视为目标不存在。The follow-up script now bounds predictions to six hours; missing observations remain unknown.
 
+[2026-12-19 SOHO 图像分窗初筛 / Windowed screening](competitions/sungrazer/RUN_20261220.md)：C2 与 C3 各 12 帧，独立搜索与留出检验；候选尚未确认，也未报送。 / One C3 screen remains unconfirmed; no report submitted.
+
 **Sungrazer v4 · 第四代下载 / Downloads**
 
 | 语言 / Language | 完整研究工具包 / Research kit | 双相机交互报告 / Dual-camera review |
