@@ -9,6 +9,7 @@ import time as clock
 
 import numpy as np
 from continuity import recover
+from longer import candidates
 from rapid import names, cache
 from five import preview, extend
 from forward import read, controls, verify_maps, time
@@ -74,6 +75,13 @@ def poll():
             if not values or None in values:
                 result['status'] = 'partial'
         result["secondary_only"] = len(secondary)
+        if result['status'] == 'ok':
+            try:
+                result['longer_flags'] = sum(len(candidates(paths[end-12:end]))
+                                             for end in range(len(paths),max(11,len(paths)-3),-1))
+            except Exception:
+                # A research failure must not suppress primary notifications.
+                result['longer_flags'] = None
     return result
 
 

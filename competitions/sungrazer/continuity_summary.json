@@ -1,0 +1,52 @@
+{
+  "all": {
+    "n": 26,
+    "max_peak": 20.796,
+    "translated": 2080,
+    "strict": {
+      "flags": 10,
+      "unmatched": 2,
+      "targets": 8,
+      "translated_hits": 0,
+      "seeded": 13
+    },
+    "combined": {
+      "flags": 14,
+      "unmatched": 3,
+      "targets": 11,
+      "translated_hits": 1,
+      "seeded": 15
+    },
+    "longer": {
+      "flags": 17,
+      "unmatched": 6,
+      "targets": 11
+    },
+    "union": 15
+  },
+  "lower_contrast": {
+    "n": 13,
+    "max_peak": 5.617,
+    "translated": 1040,
+    "strict": {
+      "flags": 0,
+      "unmatched": 0,
+      "targets": 0,
+      "translated_hits": 0,
+      "seeded": 1
+    },
+    "combined": {
+      "flags": 3,
+      "unmatched": 1,
+      "targets": 2,
+      "translated_hits": 1,
+      "seeded": 3
+    },
+    "longer": {
+      "flags": 6,
+      "unmatched": 2,
+      "targets": 4
+    },
+    "union": 5
+  }
+}

@@ -10,7 +10,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ['.github/workflows/soho.yml']
+    paths: ['.github/workflows/soho.yml', 'competitions/sungrazer/sentinel.py']
 permissions:
   contents: read
 concurrency:

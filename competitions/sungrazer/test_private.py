@@ -35,3 +35,16 @@ class Alerts(unittest.TestCase):
         self.assertFalse(recover(a,b,c,[1,0,0]))
         self.assertFalse(recover(a,b,c|{'rank':2},[1,1,1]))
         self.assertFalse(recover(None,b,c,[1,1,1]))
+
+class Shadow(unittest.TestCase):
+    def test_shadow_isolation(self):
+        import sentinel as s
+        from datetime import datetime, timezone
+        name = datetime.now(timezone.utc).strftime('%Y%m%d_%H%M_c3_1024.jpg')
+        with patch.object(s,'latest',return_value=[name]*14), \
+             patch.object(s,'cache',return_value=[name]*14), \
+             patch.object(s,'screen',return_value=1), \
+             patch.object(s,'candidates',side_effect=ValueError):
+            row = s.poll()
+            self.assertIsNone(row['longer_flags'])
+            self.assertTrue(eligible(row))
