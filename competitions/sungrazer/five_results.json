@@ -1,0 +1,114 @@
+{
+  "1907": {
+    "minutes": 60,
+    "rank": 1,
+    "verified": true,
+    "alerts": 1,
+    "correct_alerts": 1
+  },
+  "1909": {
+    "minutes": 50,
+    "rank": 6,
+    "verified": true,
+    "alerts": 2,
+    "correct_alerts": 0
+  },
+  "1910": {
+    "minutes": 36,
+    "rank": 10,
+    "verified": true,
+    "alerts": 1,
+    "correct_alerts": 0
+  },
+  "1911": {
+    "minutes": 72,
+    "rank": null,
+    "verified": false,
+    "alerts": 0,
+    "correct_alerts": 0
+  },
+  "1912": {
+    "minutes": 60,
+    "rank": 6,
+    "verified": false,
+    "alerts": 2,
+    "correct_alerts": 0
+  },
+  "1914": {
+    "minutes": 36,
+    "rank": 2,
+    "verified": true,
+    "alerts": 2,
+    "correct_alerts": 1
+  },
+  "1916": {
+    "minutes": 132,
+    "rank": null,
+    "verified": false,
+    "alerts": 0,
+    "correct_alerts": 0
+  },
+  "1920": {
+    "minutes": 60,
+    "rank": 1,
+    "verified": true,
+    "alerts": 1,
+    "correct_alerts": 1
+  },
+  "1922": {
+    "minutes": 48,
+    "rank": 2,
+    "verified": false,
+    "alerts": 0,
+    "correct_alerts": 0
+  },
+  "1932": {
+    "minutes": 84,
+    "rank": null,
+    "verified": false,
+    "alerts": 0,
+    "correct_alerts": 0
+  },
+  "1934": {
+    "minutes": 72,
+    "rank": null,
+    "verified": false,
+    "alerts": 1,
+    "correct_alerts": 0
+  },
+  "1936": {
+    "minutes": 72,
+    "rank": null,
+    "verified": false,
+    "alerts": 0,
+    "correct_alerts": 0
+  },
+  "1938": {
+    "minutes": 36,
+    "rank": null,
+    "verified": false,
+    "alerts": 2,
+    "correct_alerts": 0
+  },
+  "1948": {
+    "minutes": 168,
+    "rank": 1,
+    "verified": true,
+    "alerts": 1,
+    "correct_alerts": 1
+  },
+  "1954": {
+    "minutes": 96,
+    "rank": 1,
+    "verified": true,
+    "alerts": 1,
+    "correct_alerts": 1
+  },
+  "1960": {
+    "minutes": 96,
+    "rank": null,
+    "verified": false,
+    "alerts": 1,
+    "correct_alerts": 0
+  }
+}
