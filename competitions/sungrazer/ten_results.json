@@ -1,0 +1,101 @@
+{
+  "feed_size": 19,
+  "candidates": [
+    {
+      "initial_rank": 1,
+      "motion": {
+        "speed": 6.01,
+        "limit": 14.74,
+        "fast": false,
+        "co_moving": false,
+        "curved": false,
+        "drift_difference": 4.01
+      },
+      "hits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "control": {
+        "held": [
+          4.461,
+          -1.781,
+          -1.665,
+          -1.101
+        ],
+        "hits": 1,
+        "rank": 150,
+        "count": 334,
+        "review": false
+      },
+      "report_matches": 0,
+      "extended_hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "initial_rank": 3,
+      "motion": {
+        "speed": 5.59,
+        "limit": 17.66,
+        "fast": false,
+        "co_moving": false,
+        "curved": false,
+        "drift_difference": 3.34
+      },
+      "hits": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "control": {
+        "held": [
+          4.531,
+          0.704,
+          -0.732,
+          -1.461
+        ],
+        "hits": 1,
+        "rank": 42,
+        "count": 334,
+        "review": false
+      },
+      "report_matches": 0,
+      "extended_hits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "images": {
+    "20261220_0554_c3_1024.jpg": "e72ca8f52e9a25c603efea2f056a45e2938ec55ae26d4f0d188f9efa0809b0a0",
+    "20261220_0630_c3_1024.jpg": "8a560c88b3bde7a74c9ec7c36832e46538d2fe5bba15f436acf0ab9bba436a12",
+    "20261220_0642_c3_1024.jpg": "fc898beed08e976ffa29945880562caa62caa46c8b194e2d3473aec8f63a327e",
+    "20261220_0654_c3_1024.jpg": "d46894f51b645962681fe45531be3be3824cac265ecd4b22bcce11a85881622d",
+    "20261220_0706_c3_1024.jpg": "d450f9c77fbf22de735d9358ee7f47c7033401ebedd42735f314224f8bd9aac4",
+    "20261220_0718_c3_1024.jpg": "1034d0525fedea04eeb0699a6a9c5cbbf442c58326e45009bb6e3214d1195cf0",
+    "20261220_0730_c3_1024.jpg": "d4c9ce7ebc32db93b54f8bfba6b8d77d8e8e742cef454f4b825a56cca5d0202b",
+    "20261220_0742_c3_1024.jpg": "4e595550647a70d0b326c8be4574bdacf0119eadb6b9c685550c133f5b40d0be",
+    "20261220_0754_c3_1024.jpg": "6b293f11086cb4d514ed605b8b3b63c3d6ca4598a5db6b97c41455731640d232",
+    "20261220_0806_c3_1024.jpg": "8a52376b3275f3bba87c0d17f0f8d1e2bd075bded4314e866d47a513099bbcd4"
+  }
+}
