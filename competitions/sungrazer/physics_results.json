@@ -1,0 +1,250 @@
+{
+  "1907": {
+    "speed": 11.45,
+    "limit": 18.15,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 13.6
+  },
+  "1909": {
+    "speed": 16.01,
+    "limit": 23.0,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 18.39
+  },
+  "1910": {
+    "speed": 13.72,
+    "limit": 19.4,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 16.1
+  },
+  "1911": {
+    "speed": 10.86,
+    "limit": 16.36,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 13.24
+  },
+  "1912": {
+    "speed": 12.46,
+    "limit": 20.22,
+    "fast": false,
+    "co_moving": false,
+    "curved": true,
+    "drift_difference": 14.83
+  },
+  "1914": {
+    "speed": 13.74,
+    "limit": 20.9,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 15.98
+  },
+  "1916": {
+    "speed": 10.87,
+    "limit": 15.92,
+    "fast": false,
+    "co_moving": false,
+    "curved": true,
+    "drift_difference": 13.19
+  },
+  "1920": {
+    "speed": 11.51,
+    "limit": 15.4,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 13.81
+  },
+  "1922": {
+    "speed": 11.99,
+    "limit": 15.94,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 14.27
+  },
+  "1932": {
+    "speed": 11.12,
+    "limit": 14.41,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 13.32
+  },
+  "1934": {
+    "speed": 13.5,
+    "limit": 22.47,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 15.64
+  },
+  "1936": {
+    "speed": 5.22,
+    "limit": 23.7,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 2.45
+  },
+  "1938": {
+    "speed": 14.26,
+    "limit": 24.62,
+    "fast": false,
+    "co_moving": false,
+    "curved": true,
+    "drift_difference": 16.16
+  },
+  "1948": {
+    "speed": 9.88,
+    "limit": 16.74,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 11.91
+  },
+  "1954": {
+    "speed": 9.3,
+    "limit": 15.87,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 11.28
+  },
+  "1960": {
+    "speed": 14.78,
+    "limit": 23.62,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 12.67
+  },
+  "1801": {
+    "speed": 13.97,
+    "limit": 20.86,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 12.17
+  },
+  "1803": {
+    "speed": 13.88,
+    "limit": 20.3,
+    "fast": false,
+    "co_moving": false,
+    "curved": true,
+    "drift_difference": 11.76
+  },
+  "1807": {
+    "speed": 14.62,
+    "limit": 20.22,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 12.45
+  },
+  "1809": {
+    "speed": 14.58,
+    "limit": 20.79,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 12.43
+  },
+  "1813": {
+    "speed": 14.66,
+    "limit": 21.52,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 12.62
+  },
+  "1817": {
+    "speed": 14.51,
+    "limit": 22.13,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 12.39
+  },
+  "1818": {
+    "speed": 14.03,
+    "limit": 21.34,
+    "fast": false,
+    "co_moving": false,
+    "curved": true,
+    "drift_difference": 11.92
+  },
+  "1830": {
+    "speed": 13.12,
+    "limit": 20.61,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 15.3
+  },
+  "1836": {
+    "speed": 14.37,
+    "limit": 20.54,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 16.78
+  },
+  "1876": {
+    "speed": 7.24,
+    "limit": 22.56,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 7.94
+  },
+  "1879": {
+    "speed": 6.65,
+    "limit": 22.99,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 7.58
+  },
+  "1881": {
+    "speed": 8.8,
+    "limit": 22.09,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 9.64
+  },
+  "1885": {
+    "speed": 7.41,
+    "limit": 23.36,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 8.69
+  },
+  "1888": {
+    "speed": 8.17,
+    "limit": 23.0,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 9.82
+  },
+  "1892": {
+    "speed": 8.88,
+    "limit": 21.25,
+    "fast": false,
+    "co_moving": false,
+    "curved": false,
+    "drift_difference": 10.87
+  }
+}

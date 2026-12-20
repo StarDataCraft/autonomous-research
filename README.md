@@ -1,5 +1,7 @@
 # Autonomous Research · StarDataCraft
 
+[SOHO 优先续查与运动复核 / Priority checks and motion review](competitions/sungrazer/WATCH.md)
+
 [SOHO 五帧预警 / Five-frame comet screening](competitions/sungrazer/FIVE.md)
 
 [SOHO 双区域提前筛查 / Early comet screening](competitions/sungrazer/ANNULUS.md)

@@ -1,5 +1,7 @@
 # Sungrazer | 彗星轨迹复核工具
 
+[优先续查与运动复核 / Priority checks and motion review](WATCH.md)
+
 [五帧预警与补帧检查 / Five-frame alerts](FIVE.md)
 
 [双区域提前筛查 / Early two-zone screening](ANNULUS.md)
