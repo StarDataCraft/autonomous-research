@@ -35,3 +35,11 @@ python continuity_summary.py
 
 并集按目录目标去重，线上计数尚未跨窗口或方法去重。仅严格标记可触发私人提醒。两种辅助方法仅观察。平移对照触发由 0/2080 增至 1/2080，不能据此估计发现概率。
 The union counts distinct catalog targets. Live counts can repeat across windows and methods. Only strict flags can trigger private notifications. Secondary and longer checks run in observation mode. Translated triggers rose from 0/2080 to 1/2080. These data do not estimate discovery probability.
+
+## 实时复核 / Live review · 2026-12-20 UTC
+
+八帧法的一条标记通过后四帧与一帧追加观测。扩至 27 帧后，以附近 44 对亮点估计背景漂移，在第五个建轨帧锚定亮点。恒星模型命中 27/27，平均命中偏差 0.223 像素。原外推仅 17/27，平均命中偏差 0.997 像素。疑似恒星，降级。仅为单例诊断，未作为自动剔除条件。
+
+One longer-fit flag passed four held frames and one later observation. Across 27 images, local drift from 44 peak pairs anchored at training frame five gave 27/27 hits (mean hit offset 0.223 px), versus 17/27 (0.997 px) for the original extrapolation. Likely a field star. This retrospective diagnostic is not an automatic veto. No submission.
+
+[复核程序 / Diagnostic](star_check.py) · python star_check.py PRIVATE_ROOT PRIVATE_JSON · c3/ images and private files list plus two quadratic coefficient columns (hours from first seed).
