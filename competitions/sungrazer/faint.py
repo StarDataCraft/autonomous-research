@@ -7,7 +7,7 @@ from scipy.spatial import cKDTree
 from point import contrast, read, time, controls, maps
 
 
-def rank(t, z, bounds=(104, 370)):
+def rank(t, z, bounds=(104, 370), wide=False):
     n = len(z)
     y, x = np.ogrid[:1024, :1024]
     radius = np.hypot(x - 512, y - 512)
@@ -22,7 +22,10 @@ def rank(t, z, bounds=(104, 370)):
         strength.append((s - uniform_filter(s, 17)) * roi)
     candidates = []
     tau = t / t[n - 1]
-    for i, j in [(1, n - 2), (n // 4, n - 1), (n // 3, 3 * n // 4)]:
+    pairs0 = [(1, n - 2), (n // 4, n - 1), (n // 3, 3 * n // 4)]
+    if wide:
+        pairs0 += [(0,n-1),(0,n-4),(2,n-3),(1,n-5),(4,n-2)]
+    for i,j in pairs0:
         h = t[j] - t[i]
         pairs = cKDTree(pts[i]).sparse_distance_matrix(
             cKDTree(pts[j]), 17 * h, output_type="ndarray"
@@ -61,7 +64,7 @@ def rank(t, z, bounds=(104, 370)):
             for _, other in out
         ):
             out.append((s, xy))
-        if len(out) >= 10:
+        if len(out) >= (30 if wide else 10):
             break
     return out
 
