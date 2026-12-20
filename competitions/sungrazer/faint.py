@@ -24,8 +24,8 @@ def rank(t, z, bounds=(104, 370), wide=False):
     tau = t / t[n - 1]
     pairs0 = [(1, n - 2), (n // 4, n - 1), (n // 3, 3 * n // 4)]
     if wide:
-        pairs0 += [(0,n-1),(0,n-4),(2,n-3),(1,n-5),(4,n-2)]
-    for i,j in pairs0:
+        pairs0 += [(0, n - 1), (0, n - 4), (2, n - 3), (1, n - 5), (4, n - 2)]
+    for i, j in pairs0:
         h = t[j] - t[i]
         pairs = cKDTree(pts[i]).sparse_distance_matrix(
             cKDTree(pts[j]), 17 * h, output_type="ndarray"

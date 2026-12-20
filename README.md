@@ -1,5 +1,7 @@
 # Autonomous Research · StarDataCraft
 
+[SOHO 低对比度目标复测 / Dim comet holdout](competitions/sungrazer/DIM.md)
+
 [彗星盲测与续查 / Comet replay and follow-up](competitions/sungrazer/FINE.md)
 
 [SOHO 暗弱彗星搜索 / Faint comet search](competitions/sungrazer/DEEP.md)
