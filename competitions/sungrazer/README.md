@@ -1,5 +1,7 @@
 # Sungrazer | 彗星轨迹复核工具
 
+[Telegram 私人提醒 / Private alerts](PRIVATE.md)
+
 [十帧复核与在线监测 / Ten-frame audit and monitoring](SENTINEL.md)
 
 [优先续查与运动复核 / Priority checks and motion review](WATCH.md)
