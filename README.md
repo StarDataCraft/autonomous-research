@@ -1,5 +1,7 @@
 # Autonomous Research · StarDataCraft
 
+[SOHO 双区域提前筛查 / Early comet screening](competitions/sungrazer/ANNULUS.md)
+
 [SOHO 低对比度目标复测 / Dim comet holdout](competitions/sungrazer/DIM.md)
 
 [彗星盲测与续查 / Comet replay and follow-up](competitions/sungrazer/FINE.md)

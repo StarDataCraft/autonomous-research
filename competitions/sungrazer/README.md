@@ -1,5 +1,7 @@
 # Sungrazer | 彗星轨迹复核工具
 
+[双区域提前筛查 / Early two-zone screening](ANNULUS.md)
+
 [低对比度彗星与跨日搜索 / Dim targets and overnight search](DIM.md)
 
 [坐标盲测与续查 / Blind replay and follow-up](FINE.md)
