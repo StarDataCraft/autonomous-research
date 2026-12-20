@@ -1,5 +1,7 @@
 # 优先续查与运动复核 / Priority checks and motion review
 
+> [后续十帧复核已完成，A 与 B 均未通过。Follow-up complete. Neither track passed.](SENTINEL.md)
+
 [测试记录 / Evidence](watch_audit.json) · [历史运动 / Catalog motion](physics_results.json)
 
 ## 中文

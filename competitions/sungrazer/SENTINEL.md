@@ -25,3 +25,11 @@ The audit requires private tracks. Run once or use --loop on an existing host wi
 本地实测 / Local live run 22:38 UTC · newest observation age 32 min · 8-frame flags 3 across 3 windows · 12-frame flags 0 across 3 windows.
 
 [GitHub Actions billing / 计费规则](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+
+## 在线监测 / Online monitoring
+
+[运行记录 / Runs](https://github.com/StarDataCraft/autonomous-research/actions/workflows/soho.yml) · [配置 / Configuration](../../.github/workflows/soho.yml)
+
+每小时第 17、47 分钟计划运行，可能延迟、跳过或因公开仓库长期不活跃而被停用。仅在指定公开仓库使用标准 Ubuntu 运行器，无付费服务、密钥或上传附件。十二帧标记会在运行页产生警告，需人工查看，不推送私人消息。图像年龄含观测至归档时间，不能视为发布到告警的耗时。
+
+Scheduled at minutes 17 and 47. Runs may be delayed, dropped or disabled after prolonged inactivity. Public repository guard, standard Ubuntu runner, no paid services, secret configuration or uploaded artifacts. Twelve-frame flags produce a workflow warning for manual inspection, without direct messages. Image age includes archive latency.
