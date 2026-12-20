@@ -1,5 +1,7 @@
 # Sungrazer | 彗星轨迹复核工具
 
+[坐标盲测与续查 / Blind replay and follow-up](FINE.md)
+
 [去星与暗弱彗星搜索 / Faint comet search](DEEP.md)
 
 [星场与双相机复核 / Star field and camera matching](FIELD.md)

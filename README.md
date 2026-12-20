@@ -1,5 +1,7 @@
 # Autonomous Research · StarDataCraft
 
+[彗星盲测与续查 / Comet replay and follow-up](competitions/sungrazer/FINE.md)
+
 [SOHO 暗弱彗星搜索 / Faint comet search](competitions/sungrazer/DEEP.md)
 
 [SOHO 星场与双相机复核 / Star field and camera matching](competitions/sungrazer/FIELD.md)
