@@ -71,7 +71,7 @@ def record_review(reviews, method, paths, xy):
     reviews[method][label] += 1
 
 
-def poll():
+def poll(priority=False):
     now = datetime.now(timezone.utc)
     files = latest(now)
     if len(files) < 8:
@@ -87,10 +87,15 @@ def poll():
             record_review(reviews, method, files, xy)
 
         secondary = []
-        for n in (8, 12):
+        for n in (12, 8):
             values = [screen(paths[end-n:end], secondary, on_track) for end in range(len(paths), max(n-1,len(paths)-3), -1)]
             result[str(n)] = dict(windows=sum(v is not None for v in values),
                                   flags=sum(v or 0 for v in values))
+            if priority and n == 12 and len(values) == 3 and None not in values and sum(values):
+                result['stellar_review'] = reviews
+                result['secondary_only'] = len(secondary)
+                result['priority_alert'] = True
+                return result
             if not values or None in values:
                 result['status'] = 'partial'
         result["secondary_only"] = len(secondary)
@@ -111,7 +116,9 @@ def poll():
 def main(loop):
     while True:
         try:
-            result = poll()
+            start = clock.monotonic()
+            result = poll(priority='--priority' in sys.argv)
+            result['elapsed_s'] = round(clock.monotonic()-start, 2)
         except Exception as exc:
             result = {'status': 'error', 'type': type(exc).__name__}
         result['utc'] = datetime.now(timezone.utc).isoformat()
