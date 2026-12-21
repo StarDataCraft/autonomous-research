@@ -1,5 +1,7 @@
 # Sungrazer | 彗星轨迹复核工具
 
+[多源监测、重捕获与历史补查 / Recovery and replay](RECOVERY.md)
+
 [监测可靠性与独立盲测 / Reliability and holdouts](RELIABILITY.md)
 
 [恒星运动复核 / Stellar motion review](STELLAR.md)
