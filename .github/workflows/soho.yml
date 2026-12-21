@@ -81,3 +81,16 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           C3_TEST: ${{ inputs.test_telegram }}
         run: python -I notify_private.py "$RUNNER_TEMP/scan.json"
+      - name: Helioviewer C3 fallback
+        if: always() && !cancelled() && inputs.test_telegram != true && (failure() || steps.coverage.outputs.mode != 'scan')
+        working-directory: competitions/sungrazer
+        timeout-minutes: 2
+        run: |
+          python hv_backup.py | tee "$RUNNER_TEMP/hv.json"
+          echo "::notice::$(cat "$RUNNER_TEMP/hv.json")"
+        shell: bash
+      - name: Historical C3 checks
+        if: success() && inputs.test_telegram != true && steps.coverage.outputs.mode != 'stale'
+        working-directory: competitions/sungrazer
+        timeout-minutes: 4
+        run: python backfill.py
