@@ -9,7 +9,7 @@ from starfield import peaks
 from stack_follow import contrast, measure
 
 
-def compare(paths, predicted, anchor):
+def local_drift(paths, predicted):
     dt = (time(paths[-1])-time(paths[0])).total_seconds()/3600
     if not 1 <= dt <= 8 or len(paths) != len(predicted):
         raise ValueError('window')
@@ -19,11 +19,18 @@ def compare(paths, predicted, anchor):
     if len(set(ids[local])) < 12:
         raise ValueError('insufficient local stars')
     drift = np.median((b[ids[local]]-a[local])/dt,axis=0)
+    return drift, int(local.sum())
+
+
+def compare(paths, predicted, anchor):
+    drift, pairs = local_drift(paths, predicted)
     maps = [contrast(f) for f in read(paths)]
     start = predicted[anchor]+measure(maps[anchor],predicted[anchor])[0]
     hours = [(time(p)-time(paths[anchor])).total_seconds()/3600 for p in paths]
     star = start+np.outer(hours,drift)
-    result = dict(pairs=int(local.sum()),frames=len(paths))
+    displacement = predicted[-1] - predicted[0]
+    mismatch = np.linalg.norm(displacement - (star[-1] - star[0]))
+    result = dict(pairs=pairs,frames=len(paths), displacement_error=float(mismatch))
     for label,series in [('star',star),('forecast',predicted)]:
         hits = []
         for m,p in zip(maps,series):

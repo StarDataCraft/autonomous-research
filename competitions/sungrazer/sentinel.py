@@ -10,6 +10,8 @@ import time as clock
 import numpy as np
 from continuity import recover
 from longer import candidates
+from stellar import classify
+from collections import Counter
 from rapid import names, cache
 from five import preview, extend
 from forward import read, controls, verify_maps, time
@@ -27,7 +29,7 @@ def latest(now):
     return files[-14:]
 
 
-def screen(paths, secondary=None):
+def screen(paths, secondary=None, on_track=None):
     t = np.array([(time(p) - time(paths[0])).total_seconds()/3600 for p in paths])
     if np.any(np.diff(t) <= 0) or np.any(np.diff(t) > 1):
         return None
@@ -49,11 +51,24 @@ def screen(paths, secondary=None):
             future = p + np.outer(t[8:], v)
             b = controls(last, future)
             strict = bool(strict and b and b['review'])
-            if not strict and joint is not None and recover(
-                    a, b, controls(joint, np.vstack((q, future))), row['support']):
+            recovered = not strict and joint is not None and recover(
+                    a, b, controls(joint, np.vstack((q, future))), row['support'])
+            if recovered:
                 secondary.append(1)
+            if on_track is not None and (strict or recovered):
+                xy = p + np.outer(t, v)
+                on_track('strict' if strict else 'secondary', paths, xy)
         count += int(strict)
     return count
+
+
+def record_review(reviews, method, paths, xy):
+    try:
+        label = classify(paths, xy)
+    except Exception:
+        # Preserve the original trigger on diagnostic failure.
+        label = 'unknown'
+    reviews[method][label] += 1
 
 
 def poll():
@@ -67,9 +82,13 @@ def poll():
     result = {'status': 'ok', 'age_min': int(age)}
     with TemporaryDirectory() as root:
         paths = cache(Path(root), files)
+        reviews = {method: Counter() for method in ('strict','secondary','longer')}
+        def on_track(method, files, xy):
+            record_review(reviews, method, files, xy)
+
         secondary = []
         for n in (8, 12):
-            values = [screen(paths[end-n:end], secondary) for end in range(len(paths), max(n-1,len(paths)-3), -1)]
+            values = [screen(paths[end-n:end], secondary, on_track) for end in range(len(paths), max(n-1,len(paths)-3), -1)]
             result[str(n)] = dict(windows=sum(v is not None for v in values),
                                   flags=sum(v or 0 for v in values))
             if not values or None in values:
@@ -77,11 +96,15 @@ def poll():
         result["secondary_only"] = len(secondary)
         if result['status'] == 'ok':
             try:
-                result['longer_flags'] = sum(len(candidates(paths[end-12:end]))
-                                             for end in range(len(paths),max(11,len(paths)-3),-1))
+                for end in range(len(paths), max(11,len(paths)-3), -1):
+                    window = paths[end-12:end]
+                    for xy in candidates(window):
+                        record_review(reviews, 'longer', window, xy)
+                result['longer_flags'] = sum(reviews['longer'].values())
             except Exception:
                 # A research failure must not suppress primary notifications.
                 result['longer_flags'] = None
+        result['stellar_review'] = reviews
     return result
 
 
