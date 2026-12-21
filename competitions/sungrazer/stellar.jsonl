@@ -1,0 +1,26 @@
+{"id": "1509", "catalog": "moving", "flags": [[true, "moving"]]}
+{"id": "1512", "catalog": "ambiguous", "flags": []}
+{"id": "1513", "catalog": "moving", "flags": [[true, "moving"]]}
+{"id": "1514", "catalog": "moving", "flags": [[false, "moving"]]}
+{"id": "1518", "catalog": "moving", "flags": []}
+{"id": "1519", "catalog": "moving", "flags": [[true, "moving"]]}
+{"id": "1520", "catalog": "moving", "flags": []}
+{"id": "1521", "catalog": "moving", "flags": [[false, "moving"]]}
+{"id": "1522", "catalog": "moving", "flags": []}
+{"id": "1786", "catalog": "moving", "flags": [[true, "moving"]]}
+{"id": "1787", "catalog": "moving", "flags": [[true, "moving"]]}
+{"id": "1793", "catalog": "moving", "flags": [[true, "moving"], [false, "moving"]]}
+{"id": "1795", "catalog": "moving", "flags": []}
+{"id": "1798", "catalog": "moving", "flags": []}
+{"id": "1799", "catalog": "overlap", "flags": []}
+{"id": "1814", "catalog": "moving", "flags": [[true, "moving"]]}
+{"id": "1815", "catalog": "moving", "flags": [[false, "moving"]]}
+{"id": "1816", "catalog": "moving", "flags": [[true, "moving"]]}
+{"id": "1819", "catalog": "overlap", "flags": [[true, "overlap"]]}
+{"id": "1823", "catalog": "ambiguous", "flags": []}
+{"id": "1825", "catalog": "moving", "flags": []}
+{"id": "1844", "catalog": "moving", "flags": []}
+{"id": "1851", "catalog": "moving", "flags": []}
+{"id": "1875", "catalog": "moving", "flags": [[true, "moving"]]}
+{"id": "1876", "catalog": "moving", "flags": [[false, "moving"]]}
+{"id": "1900", "catalog": "moving", "flags": [[true, "moving"], [false, "overlap"]]}

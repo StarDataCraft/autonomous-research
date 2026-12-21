@@ -1,5 +1,7 @@
 # Sungrazer | 彗星轨迹复核工具
 
+[恒星运动复核 / Stellar motion review](STELLAR.md)
+
 [暗弱目标连续检出 / Faint target continuity](CONTINUITY.md)
 
 [Telegram 私人提醒 / Private alerts](PRIVATE.md)
