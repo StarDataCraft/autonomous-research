@@ -39,10 +39,12 @@ class Alerts(unittest.TestCase):
 class Shadow(unittest.TestCase):
     def test_shadow_isolation(self):
         import sentinel as s
-        from datetime import datetime, timezone
-        name = datetime.now(timezone.utc).strftime('%Y%m%d_%H%M_c3_1024.jpg')
-        with patch.object(s,'latest',return_value=[name]*14), \
-             patch.object(s,'cache',return_value=[name]*14), \
+        from datetime import datetime, timezone, timedelta
+        now = datetime.now(timezone.utc)
+        files = [(now-timedelta(minutes=12*i)).strftime('%Y%m%d_%H%M_c3_1024.jpg')
+                 for i in reversed(range(14))]
+        with patch.object(s,'latest',return_value=files), \
+             patch.object(s,'cache',return_value=files), \
              patch.object(s,'screen',return_value=1), \
              patch.object(s,'candidates',side_effect=ValueError):
             row = s.poll()

@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from unittest.mock import patch
 
 import sentinel
@@ -8,8 +8,9 @@ from notify_private import eligible
 
 class Priority(unittest.TestCase):
     def run_scan(self, counts):
-        name = datetime.now(timezone.utc).strftime('%Y%m%d_%H%M_c3_1024.jpg')
-        files = [name]*14
+        now = datetime.now(timezone.utc)
+        files = [(now-timedelta(minutes=12*i)).strftime('%Y%m%d_%H%M_c3_1024.jpg')
+                 for i in reversed(range(14))]
         with patch.object(sentinel,'latest',return_value=files), \
              patch.object(sentinel,'cache',return_value=files), \
              patch.object(sentinel,'screen',side_effect=counts) as scan, \

@@ -29,15 +29,36 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Scan NASA C3 frames
+      - name: Check NASA C3 availability
+        id: coverage
         if: inputs.test_telegram != true
         working-directory: competitions/sungrazer
         shell: bash
         run: |
           python -m pip install --no-cache-dir -q -r requirements.txt
+          for attempt in 1 2; do
+            if python readiness.py > "$RUNNER_TEMP/coverage.json"; then
+              break
+            fi
+            if [[ $attempt == 2 ]]; then exit 1; fi
+            sleep 20
+          done
+          cat "$RUNNER_TEMP/coverage.json" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::$(cat "$RUNNER_TEMP/coverage.json")"
+      - name: C3 preview only
+        if: steps.coverage.outputs.mode == 'preview'
+        working-directory: competitions/sungrazer
+        run: |
+          python sentinel.py --preview --manifest "$RUNNER_TEMP/frames.json" > "$RUNNER_TEMP/preview.json"
+          cat "$RUNNER_TEMP/preview.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Scan NASA C3 frames
+        if: steps.coverage.outputs.mode == 'scan'
+        working-directory: competitions/sungrazer
+        shell: bash
+        run: |
           echo "Event $GITHUB_EVENT_NAME · run $GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
           for attempt in 1 2; do
-            if python sentinel.py --priority > "$RUNNER_TEMP/scan.json"; then
+            if python sentinel.py --priority --manifest "$RUNNER_TEMP/frames.json" > "$RUNNER_TEMP/scan.json"; then
               break
             fi
             cat "$RUNNER_TEMP/scan.json" >> "$GITHUB_STEP_SUMMARY"
@@ -53,6 +74,7 @@ jobs:
             echo "::warning::C3 requires private review / 请私下复核"
           fi
       - name: Private review alert
+        if: success() && (inputs.test_telegram == true || steps.coverage.outputs.mode == 'scan')
         working-directory: competitions/sungrazer
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

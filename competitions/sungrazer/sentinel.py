@@ -11,6 +11,7 @@ import numpy as np
 from continuity import recover
 from longer import candidates
 from stellar import classify
+from readiness import readiness
 from collections import Counter
 from rapid import names, cache
 from five import preview, extend
@@ -71,15 +72,20 @@ def record_review(reviews, method, paths, xy):
     reviews[method][label] += 1
 
 
-def poll(priority=False):
+def poll(priority=False, files=None):
     now = datetime.now(timezone.utc)
-    files = latest(now)
+    if files is None:
+        files = latest(now)
     if len(files) < 8:
         return {'status': 'insufficient'}
     age = (now - time(Path(files[-1])).replace(tzinfo=timezone.utc)).total_seconds()/60
     if not 0 <= age <= 180:
         return {'status': 'stale', 'age_min': int(age)}
-    result = {'status': 'ok', 'age_min': int(age)}
+    coverage = readiness(files, now)
+    files = files[-coverage['continuous']:]
+    if len(files) < 8:
+        return dict(status='waiting', coverage=coverage)
+    result = {'status': 'ok', 'age_min': int(age), 'coverage': coverage}
     with TemporaryDirectory() as root:
         paths = cache(Path(root), files)
         reviews = {method: Counter() for method in ('strict','secondary','longer')}
@@ -87,7 +93,7 @@ def poll(priority=False):
             record_review(reviews, method, files, xy)
 
         secondary = []
-        for n in (12, 8):
+        for n in ((12, 8) if len(files) >= 12 else (8,)):
             values = [screen(paths[end-n:end], secondary, on_track) for end in range(len(paths), max(n-1,len(paths)-3), -1)]
             result[str(n)] = dict(windows=sum(v is not None for v in values),
                                   flags=sum(v or 0 for v in values))
@@ -99,6 +105,8 @@ def poll(priority=False):
             if not values or None in values:
                 result['status'] = 'partial'
         result["secondary_only"] = len(secondary)
+        if len(files) < 12:
+            result['status'] = 'preview'
         if result['status'] == 'ok':
             try:
                 for end in range(len(paths), max(11,len(paths)-3), -1):
@@ -117,14 +125,18 @@ def main(loop):
     while True:
         try:
             start = clock.monotonic()
-            result = poll(priority='--priority' in sys.argv)
+            files = None
+            if '--manifest' in sys.argv:
+                manifest = Path(sys.argv[sys.argv.index('--manifest')+1])
+                files = json.loads(manifest.read_text())
+            result = poll(priority='--priority' in sys.argv, files=files)
             result['elapsed_s'] = round(clock.monotonic()-start, 2)
         except Exception as exc:
             result = {'status': 'error', 'type': type(exc).__name__}
         result['utc'] = datetime.now(timezone.utc).isoformat()
         print(json.dumps(result), flush=True)
         if not loop:
-            return int(result['status'] != 'ok')
+            return int(result['status'] != 'ok' and not (result['status']=='preview' and '--preview' in sys.argv))
         clock.sleep(1800)
 
 
