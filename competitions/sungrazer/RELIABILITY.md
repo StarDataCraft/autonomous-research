@@ -44,3 +44,17 @@ Run from this directory with Bash and installed requirements. 本地准备依赖
 The two sampling methods are reported separately. The exploratory moving extension keeps all strict flags and adds auxiliary tracks labeled moving. Two of three extra windows matched their catalog targets. One did not. Window counts do not estimate messages per day. Telegram remains strict.
 
 [目录结果 / Catalog rows](catalog_holdout.jsonl) · [连续观测 / Consecutive rows](consecutive.jsonl) · [输入 / Inputs](holdout_inputs.json)
+
+## 2026-12-21 UTC · 观测断档 / Archive gap
+
+C3 在 00:42 至 03:54 出现 192 分钟空档。C2 也有同长度空档。按事后归档回放，五个可补窗口中一条严格标记符合恒星运动。历史补查仅输出统计。原失败运行未保留具体原因，无法确定当时的归档状态。
+
+C3 had a 192-minute gap from 00:42 to 03:54. C2 showed the same duration. Five eligible retrospective windows produced one strict flag consistent with stellar drift. The original failure lacked a detailed diagnostic, so the archive state at that instant remains unknown.
+
+[补查 / Replay](gap_replay.jsonl) · [云端等待记录 / Waiting run](https://github.com/StarDataCraft/autonomous-research/actions/runs/50730759874)
+
+工作流锁定当轮图像清单。间隔超过 60 分钟后重新计数。低于 8 帧等待，8–11 帧仅预览，12 帧开始正式扫描，14 帧才有三个完整窗口可推送。超过 180 分钟的图像视为过期。健康检查只认可正式扫描步骤成功。
+
+Each poll freezes its image list. After a gap over 60 minutes, wait for eight frames, preview at 8–11, scan at 12, and require 14 for three alert windows. Data older than 180 minutes are stale. Only a successful scan step refreshes scan health.
+
+    python gap_replay.py 2026-12-20T23:42 2026-12-21T04:47

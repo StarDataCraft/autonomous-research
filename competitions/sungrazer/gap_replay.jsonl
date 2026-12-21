@@ -1,0 +1,6 @@
+{"end": "20261220_2354", "status": "scanned", "reviews": {"strict": {"stellar": 1}, "secondary": {}, "longer": {}}}
+{"end": "20261221_0006", "status": "scanned", "reviews": {"strict": {}, "secondary": {}, "longer": {"overlap": 1}}}
+{"end": "20261221_0018", "status": "scanned", "reviews": {"strict": {}, "secondary": {"overlap": 1}, "longer": {"overlap": 1}}}
+{"end": "20261221_0030", "status": "scanned", "reviews": {"strict": {}, "secondary": {}, "longer": {"stellar": 1, "overlap": 2}}}
+{"end": "20261221_0042", "status": "scanned", "reviews": {"strict": {}, "secondary": {}, "longer": {"ambiguous": 1}}}
+{"end": "20261221_0354", "status": "gap"}
