@@ -29,7 +29,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - if: inputs.test_telegram != true
+      - name: Scan NASA C3 frames
+        if: inputs.test_telegram != true
         working-directory: competitions/sungrazer
         shell: bash
         run: |

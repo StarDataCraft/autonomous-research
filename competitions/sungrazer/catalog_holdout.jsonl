@@ -1,0 +1,24 @@
+{"id": "2001", "status": "no_window"}
+{"id": "2002", "status": "no_window"}
+{"id": "2003", "status": "ok", "start": "2010-12-31T17:06", "flags": []}
+{"id": "2004", "status": "no_window"}
+{"id": "2005", "status": "ok", "start": "2011-01-07T10:42", "flags": [{"method": "strict", "label": "moving", "match": true}, {"method": "longer", "label": "moving", "match": true}]}
+{"id": "2006", "status": "ok", "start": "2011-01-13T14:18", "flags": []}
+{"id": "2007", "status": "ok", "start": "2011-01-13T20:18", "flags": [{"method": "longer", "label": "moving", "match": true}]}
+{"id": "2008", "status": "no_window"}
+{"id": "2009", "status": "HTTPError"}
+{"id": "2010", "status": "HTTPError"}
+{"id": "2011", "status": "ok", "start": "2011-01-16T18:42", "flags": []}
+{"id": "2012", "status": "ok", "start": "2011-01-19T19:54", "flags": []}
+{"id": "2013", "status": "ok", "start": "2011-01-22T03:28", "flags": [{"method": "strict", "label": "moving", "match": true}, {"method": "longer", "label": "moving", "match": true}]}
+{"id": "2014", "status": "ok", "start": "2011-01-23T04:42", "flags": [{"method": "strict", "label": "moving", "match": true}, {"method": "longer", "label": "moving", "match": true}]}
+{"id": "2015", "status": "no_window"}
+{"id": "2016", "status": "ok", "start": "2011-01-24T11:54", "flags": [{"method": "longer", "label": "overlap", "match": false}]}
+{"id": "2017", "status": "ok", "start": "2011-01-30T10:42", "flags": [{"method": "longer", "label": "overlap", "match": false}, {"method": "longer", "label": "overlap", "match": false}]}
+{"id": "2018", "status": "ok", "start": "2011-02-01T09:54", "flags": [{"method": "strict", "label": "moving", "match": true}]}
+{"id": "2019", "status": "ok", "start": "2011-02-02T09:06", "flags": []}
+{"id": "2020", "status": "ok", "start": "2011-02-04T13:30", "flags": []}
+{"id": "2021", "status": "ok", "start": "2011-02-05T00:18", "flags": [{"method": "longer", "label": "overlap", "match": false}]}
+{"id": "2022", "status": "ok", "start": "2011-02-08T19:06", "flags": [{"method": "longer", "label": "overlap", "match": false}]}
+{"id": "2023", "status": "ok", "start": "2011-02-13T16:54", "flags": [{"method": "secondary", "label": "overlap", "match": false}, {"method": "longer", "label": "stellar", "match": false}, {"method": "longer", "label": "overlap", "match": false}]}
+{"id": "2024", "status": "no_window"}
