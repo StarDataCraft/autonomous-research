@@ -1,0 +1,52 @@
+{
+  "catalog_holdout": {
+    "status": {
+      "no_window": 6,
+      "ok": 16,
+      "HTTPError": 2
+    },
+    "strict": {
+      "targets": 4,
+      "flagged_windows": 4,
+      "unmatched_tracks": 0,
+      "extra_windows_without_match": 0
+    },
+    "all": {
+      "targets": 5,
+      "flagged_windows": 10,
+      "unmatched_tracks": 8,
+      "extra_windows_without_match": 5
+    },
+    "moving_extra": {
+      "targets": 5,
+      "flagged_windows": 5,
+      "unmatched_tracks": 0,
+      "extra_windows_without_match": 0
+    }
+  },
+  "consecutive": {
+    "status": {
+      "ok": 12,
+      "short": 3,
+      "sparse": 1
+    },
+    "strict": {
+      "targets": 2,
+      "flagged_windows": 3,
+      "unmatched_tracks": 1,
+      "extra_windows_without_match": 0
+    },
+    "all": {
+      "targets": 3,
+      "flagged_windows": 12,
+      "unmatched_tracks": 20,
+      "extra_windows_without_match": 8
+    },
+    "moving_extra": {
+      "targets": 3,
+      "flagged_windows": 5,
+      "unmatched_tracks": 3,
+      "extra_windows_without_match": 1
+    }
+  }
+}

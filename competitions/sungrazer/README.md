@@ -1,5 +1,7 @@
 # Sungrazer | 彗星轨迹复核工具
 
+[监测可靠性与独立盲测 / Reliability and holdouts](RELIABILITY.md)
+
 [恒星运动复核 / Stellar motion review](STELLAR.md)
 
 [暗弱目标连续检出 / Faint target continuity](CONTINUITY.md)

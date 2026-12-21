@@ -30,6 +30,8 @@ The audit requires private tracks. Run once or use --loop on an existing host wi
 
 [运行记录 / Runs](https://github.com/StarDataCraft/autonomous-research/actions/workflows/soho.yml) · [配置 / Configuration](../../.github/workflows/soho.yml)
 
-每小时第 17、47 分钟计划运行，可能延迟、跳过或因公开仓库长期不活跃而被停用。仅在指定公开仓库使用标准 Ubuntu 运行器，无付费服务、密钥或上传附件。十二帧标记会在运行页产生警告，需人工查看，不推送私人消息。图像年龄含观测至归档时间，不能视为发布到告警的耗时。
+每小时第 13、28、43、58 分钟计划运行。严格标记在完整、新鲜的扫描中触发 Telegram 私聊。任务可能延迟或跳过。图像年龄包含归档延迟。
 
-Scheduled at minutes 17 and 47. Runs may be delayed, dropped or disabled after prolonged inactivity. Public repository guard, standard Ubuntu runner, no paid services, secret configuration or uploaded artifacts. Twelve-frame flags produce a workflow warning for manual inspection, without direct messages. Image age includes archive latency.
+Scheduled at minutes 13, 28, 43 and 58. Complete, fresh scans with strict flags trigger Telegram. Runs may be delayed or dropped. Image age includes archive latency.
+
+[最新验证 / Validation](RELIABILITY.md) · [私人通知 / Private alerts](PRIVATE.md)
