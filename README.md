@@ -1,5 +1,13 @@
 # Autonomous Research · StarDataCraft
 
+## [压缩度能预言定理的复用吗？ / Does compression foretell reuse?](theorem-reuse/)
+
+[![Celebrated theorems are rarely cited; short tools are cited thousands of times](theorem-reuse/figures/en/01_landscape.png)](theorem-reuse/)
+
+[中文图解](theorem-reuse/README.zh.md) · [English overview](theorem-reuse/README.md) · [论文](theorem-reuse/manuscript.zh.md) / [Paper](theorem-reuse/manuscript.md) · [下载交互网页 / Interactive page](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/theorem-reuse/interactive.html)
+
+在两个形式化数学库的 46,953 个新定理上，诞生时的压缩度都不能正向预测日后复用。独立研究，未经同行评审。 / Across 46,953 new theorems in two formal libraries, compression at birth did not positively predict later reuse. Independent study, not peer reviewed.
+
 [SOHO 优先续查与运动复核 / Priority checks and motion review](competitions/sungrazer/WATCH.md)
 
 [SOHO 五帧预警 / Five-frame comet screening](competitions/sungrazer/FIVE.md)

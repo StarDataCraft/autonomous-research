@@ -1,0 +1,5 @@
+proofs executed 37756 P mismatches 0
+citation-count mismatches 0 of 37756
+2018 AUC(I) pairs 0.483
+2021 AUC(I) pairs 0.3582
+beta 6-32 {'unnamed_inlined': [np.float64(1.3983760541130386), np.float64(1.1656212771591963), np.float64(2.5198789753305877)], 'named': [np.float64(1.4498444416840504), np.float64(1.0255679973398688), np.float64(1.6916229918718668)]}
