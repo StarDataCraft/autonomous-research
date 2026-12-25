@@ -1,5 +1,13 @@
 # Autonomous Research · StarDataCraft
 
+## [你能找出教科书里的错吗？ / Can you catch the textbook’s mistakes?](https://stardatacraft.github.io/autonomous-research/redpen/)
+
+[![红笔找错游戏：划掉多余的根号，再用 4000 个点的实时模拟验证 / The red-pen game: strike out a wrong formula, then test it in a live simulation](publishing-studio/figures/play_zh.png)](https://stardatacraft.github.io/autonomous-research/redpen/)
+
+**[打开就能玩](https://stardatacraft.github.io/autonomous-research/redpen/#zh)** · **[Play it now](https://stardatacraft.github.io/autonomous-research/redpen/#en)** · [中文说明](publishing-studio/README.zh.md) · [About the tool](publishing-studio/README.md)
+
+拿起红笔，在真实发布过的机器学习教程里找错，再用实时模拟亲手验证。背后是一套校对技术书稿的程序。更正由 AI 提出，未经专家审阅。 / Take a red pen to machine-learning tutorials that were really published, then test each mistake in a live simulation. Behind it is a program that proofreads technical books. Corrections proposed by an AI, not reviewed by an expert.
+
 ## [小生物会一直变聪明吗？ / Will they keep getting better?](emergence-lab/)
 
 [![A world living on gifts looks full until it suddenly dies](emergence-lab/figures/zh/collapse.gif)](emergence-lab/README.zh.md)

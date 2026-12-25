@@ -1,0 +1,8 @@
+Third-party material in sample/ (Apache License 2.0, copy in sample/manuscript/LICENSE-APACHE-2.0.txt)
+- 01-softmax.md, softmaxreg.svg, d2l.bib: d2l-ai/d2l-zh @ e6b18cce
+- 02-vae.ipynb: tensorflow/docs-l10n @ 9da1c78b, Copyright 2020 The TensorFlow Authors
+- cvae_latent_space.jpg: tensorflow/docs @ d7fe8643
+- 03-diffusion.ipynb: darcula1993/diffusion-models-class-CN @ 8b25c5a6 (Chinese version of Hugging Face's Diffusion Models Class)
+The source files are unmodified. The Japanese edition in sample/drafts and sample/project/output is a modified, translated version.
+The proofs (proof-zh.pdf, proof-zh.docx) are modified versions of the Chinese texts; every modification is marked.
+Evaluation texts are fetched by evaluation/fetch.sh and are not redistributed; d2l-ja and OpenIntro are CC BY-SA.

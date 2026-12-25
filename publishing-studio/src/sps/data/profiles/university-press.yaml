@@ -1,0 +1,14 @@
+description: Example of a stricter profile (A5, full-width comma and period, 600 dpi)
+register: dearu
+punctuation: "，．"
+max_sentence: 90
+min_dpi: 600
+figure_width_mm: 100
+formats: [docx, latex]
+page: {width_mm: 148, height_mm: 210, margin_mm: 18}
+fonts: {mincho: "ＭＳ 明朝", gothic: "ＭＳ ゴシック", latin: "Times New Roman", mono: "Courier New"}
+latex: {class: ltjsbook, options: "a5paper,9pt,oneside,openany"}
+equations: {docx: omml, number: right, mathtype_handoff: true}
+labels: {chapter: "第{n}章", section: "{n}節", figure: "図{n}", table: "表{n}", equation: "式（{n}）"}
+bibliography_title: 参考文献
+require_approval: true

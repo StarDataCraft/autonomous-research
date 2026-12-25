@@ -1,0 +1,12 @@
+title: 生成模型基础（公开资料样例）
+titles: {zh: 生成模型基础（公开资料样例）, ja: 生成モデル入門（公開資料による制作見本）}
+source_lang: zh
+target_lang: ja
+profile: jp-book
+bibliography: [assets/d2l.bib]
+code:
+  python: ""                # path of the execution environment; build.sh fills this in from SPS_CODE_PYTHON
+  cell_timeout: 300
+  fixtures:                 # replacements for inputs that need the network; results are marked accordingly
+    synthetic-mnist-tf: {chapter: ch02, applies_to: 'datasets\.mnist', file: fixtures/mnist_tf.py}
+    synthetic-mnist-torch: {chapter: ch03, applies_to: 'datasets\.MNIST', file: fixtures/mnist_torch.py}

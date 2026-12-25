@@ -1,0 +1,15 @@
+# Generic Japanese technical book. Copy to <project>/profiles/ and adapt to the publisher's guide.
+description: Generic Japanese technical book, B5, de-aru register
+register: dearu            # dearu | desumasu
+punctuation: "、。"         # "、。" | "，．" | "，。"
+max_sentence: 110
+min_dpi: 300
+figure_width_mm: 120
+formats: [docx, pdf, latex, md]
+page: {width_mm: 182, height_mm: 257, margin_mm: 22}
+fonts: {mincho: "游明朝", gothic: "游ゴシック", latin: "Times New Roman", mono: "Consolas"}
+latex: {class: ltjsbook, options: "b5paper,10pt,oneside,openany"}
+equations: {docx: omml, number: right, mathtype_handoff: true}
+labels: {chapter: "第{n}章", section: "{n}節", figure: "図{n}", table: "表{n}", equation: "式({n})"}
+bibliography_title: 参考文献
+require_approval: true     # a non-draft export needs every segment accepted by a person

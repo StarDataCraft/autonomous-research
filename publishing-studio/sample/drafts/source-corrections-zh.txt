@@ -1,0 +1,67 @@
+%% actor: Claude (AI proposal, not reviewed by a person)
+== ch01.para.0018
+为了更简洁地表达模型，我们仍然使用线性代数符号。通过向量形式表达为$\mathbf{o} = \mathbf{W} \mathbf{x} + \mathbf{b}$，这是一种更适合数学和编写代码的形式。由此，我们已经将所有权重放到一个$3 \times 4$矩阵中。对于给定数据样本的特征$\mathbf{x}$，我们的输出是由权重与输入特征进行矩阵-向量乘法再加上偏置$\mathbf{b}$得到的。
+!! query | 此处 W 是 3×4 矩阵，左乘列向量；后文小批量公式 O = XW + b 中 W 是 4×3（d×q）矩阵。两处互为转置，建议加一句说明，请作者决定 | 形状检查：ch01.para.0018 与 ch01.equation.0005
+== ch01.para.0019
+正如我们将在后续章节中看到的，在深度学习中，全连接层无处不在。然而，顾名思义，全连接层是“完全”连接的，可能有很多可学习的参数。具体来说，对于任何具有$d$个输入和$q$个输出的全连接层，参数开销为$\mathcal{O}(dq)$，这个数字在实践中可能高得令人望而却步。幸运的是，如果改用一种特殊的参数化方法，将$d$个输入转换为$q$个输出的成本可以减少到$\mathcal{O}(\frac{dq}{n})$，其中超参数$n$可以由我们灵活指定，以在实际应用中平衡参数节约和模型有效性 [@Zhang.Tay.Zhang.ea.2021]。
+!! correction | 原句读来像是对任何全连接层都成立；所引论文讨论的是一种特定的层构造 | https://arxiv.org/abs/2102.08597（仅读过摘要）
+== ch01.para.0021
+我们希望模型的输出$\hat{y}_j$可以视为属于类$j$的概率，然后选择具有最大输出值的类别$\operatorname*{argmax}_j \hat{y}_j$作为我们的预测。例如，如果$\hat{y}_1$、$\hat{y}_2$和$\hat{y}_3$分别为0.1、0.8和0.1，那么我们预测的类别是2，在我们的例子中代表“鸡”。
+!! correction | 取最大值的对象应是模型输出 ŷ_j；y_j 是标签 | 同一句中 ŷ_j 的定义
+== ch01.para.0024
+*softmax函数*正是这样做的，社会科学家邓肯·卢斯1959年的*选择模型*（choice model）是它的理论渊源之一： softmax函数能够将未规范化的预测变换为非负数并且总和为1，同时让模型保持可导的性质。为了完成这一目标，我们首先对每个未规范化的预测求幂，这样可以确保输出非负。为了确保最终输出的概率值总和为1，我们再让每个求幂后的结果除以它们的总和。如下式：
+!! correction | “发明”过强：同一形式更早见于统计物理的玻尔兹曼分布，卢斯是若干独立来源之一 | https://arxiv.org/abs/2607.11920 第 2.2 节（仅读过节选）
+== ch01.para.0031
+相对于一次处理一个样本，小批量样本的矢量化加快了$\mathbf{X}$和$\mathbf{W}$的矩阵-矩阵乘法。由于$\mathbf{X}$中的每一行代表一个数据样本，那么softmax运算可以*按行*（rowwise）执行：对于$\mathbf{O}$的每一行，我们先对所有项进行幂运算，然后通过求和对它们进行标准化。在[eq_minibatch_softmax_reg](#eq_minibatch_softmax_reg){.eqref}中， $\mathbf{X} \mathbf{W} + \mathbf{b}$的求和会使用广播机制，小批量的未规范化预测$\mathbf{O}$和输出概率$\hat{\mathbf{Y}}$ 都是形状为$n \times q$的矩阵。
+!! correction | X 与 W 都是矩阵，乘积是矩阵-矩阵乘法；“和”字误入数学模式，多数字体下会丢失 | 形状检查：X 为 n×d，W 为 d×q
+== ch02.para.0001
+此笔记本演示了如何基于 MNIST 数据集训练变分自编码器 (VAE) ([1](https://arxiv.org/abs/1312.6114), [2](https://arxiv.org/abs/1401.4082))。VAE 是自编码器的一种概率形式，该模型会获取高维输入数据并将其压缩为较小的表示。与将输入映射到隐向量的传统自编码器不同，VAE 会将输入数据映射到概率分布的参数中，例如高斯分布的均值和方差。这种方式可以生成一个连续、结构化的隐空间，对于图像生成而言十分适用。
+!! correction | VAE 是模型，不是“概率分布”；原句不成立 | https://arxiv.org/abs/1312.6114（仅读过摘要）
+== ch02.heading.0007
+推理网络（编码器）
+!! correction | 本节定义的是近似后验 q(z|x)，即推理网络；与下一节标题互换 | ch02.para.0004 的定义
+== ch02.para.0004
+这定义了近似后验分布 $q(z|x)$，它会将输入取作观测值并输出一组参数，用于指定隐变量表示 $z$ 的条件分布。在本例中，简单地将分布建模为对角高斯分布，网络会输出分解高斯分布的均值和对数方差参数。为了数值稳定性，网络输出对数方差，而不是直接输出方差。
+!! correction | 原句修饰关系错误：数值稳定性是输出对数方差的理由 | ch02.code.0008 中的 logvar
+== ch02.heading.0008
+生成网络（解码器）
+!! correction | 本节定义的是 p(x|z)，即生成网络；与上一节标题互换 | ch02.para.0005 的定义
+== ch02.para.0007
+要解决这个问题，请使用重参数化技巧。在我们的示例中，使用编码器输出的参数和另一个变量 $\epsilon$ 来表示 $z$，如下所示：
+!! correction | μ 和 σ 由编码器输出，不是解码器；z 由该式定义，不是近似 | ch02.para.0006 与 ch02.code.0008
+== ch02.para.0009
+其中 $\mu$ 和 $\sigma$ 分别代表高斯分布的均值和标准差。它们可通过编码器输出推导得出。$\epsilon$ 可被认为是用于保持 $z$ 的随机性的随机噪声。从标准正态分布生成 $\epsilon$。
+!! correction | μ 和 σ 来自编码器 | ch02.para.0006 与 ch02.code.0008
+== ch02.para.0028
+下一步，您可以尝试通过增大网络来改进模型输出。例如，您可以尝试将每个 `Conv2D` 和 `Conv2DTranspose` 层的 `filters` 参数设置为 512。请注意，为了生成最终的二维隐空间图像，您需要将 `latent_dim` 保持为 2。此外，训练时间会随网络的增大而延长。
+!! correction | 参数名是 filters | ch02.code.0008（filters=32 等）
+== ch03.para.0015
+在这里，我们将使用一个非常小的经典数据集mnist来进行测试。如果您想在不改变任何其他内容的情况下给模型一个稍微困难一点的挑战，请使用`torchvision.datasets.FashionMNIST`作为替代品。
+!! correction | 标识符被句号断开，模块名也应为 datasets | ch03.code.0003
+== ch03.caption.0001
+最小 UNet 的结构与各层输出通道数
+!! correction | 图题仍是文件名 | ch03.para.0026
+== ch03.para.0043
+如果一切顺利的话，以上过程重复几次以后我们就会得到一个新的图像！以下图例是迭代了五次以后的结果，左侧是每个阶段的模型输入的可视化，右侧则是预测的去噪图像。请注意，尽管模型在第1步就已预测出去噪图像，我们也只让x朝该方向移动一部分。重复几次以后，图像的结构开始逐渐出现并得到改善,直到获得我们的最终结果为止。
+!! correction | 一整句英文未翻译 | ch03.code.0013 的 mix_factor
+== ch03.para.0048
+模型以时间步(timesteps)为条件，在前向传播中时间步(t)是作为一个参数被传入的
+!! correction | “迭代周期”通常指 epoch；“前向传到”为错字；原句语义不通 | ch03.para.0053 与 ch03.para.0079
+== ch03.para.0070
+这就是说，我们取 $x_{t-1}$, 给他一个$\sqrt{1 - \beta_t}$ 的系数，然后加上方差为 $\beta_t$的噪声。 这里 $\beta$ 是根据一些调度器来为每一个t设定的，来决定每一个时间步中添加多少噪声。 现在，我们不想把这个推演进行500次来得到 $x_{500}$，所以我们用另一个公式来根据给出的 $x_0$ 计算得到任意t时刻的 $x_t$:
+!! correction | 按上一式，β_t 是方差；标准正态噪声的系数是 √β_t。“管理器”“迭代周期”统一为“调度器”“时间步” | ch03.para.0069 的公式；https://arxiv.org/abs/2102.09672 式 (2)
+== ch03.para.0071
+$\begin{aligned} q(\mathbf{x}_t \vert \mathbf{x}_0) &= \mathcal{N}(\mathbf{x}_t; \sqrt{\bar{\alpha}_t} \mathbf{x}_0, (1 - \bar{\alpha}_t) \mathbf{I}) \end{aligned}$，其中$\bar{\alpha}_t = \prod_{i=1}^t \alpha_i$，$\alpha_i = 1-\beta_i$
+!! correction | 协方差应为 (1−ᾱ_t) I：把上一式逐步复合即得此结果，√(1−ᾱ_t) 是标准差。连乘上限应为 t，否则右边与 t 无关 | SymPy 推导脚本 verification/ch03.para.0071_1-gaussian-chain.py；https://arxiv.org/abs/2102.09672 式 (8)
+== ch03.para.0074
+在运行中的另一个变化：在DDPM版本中，加入的噪声是取自一个高斯分布（来自均值0方差1的torch.randn），而不是在我们原始 `corrupt`函数中使用的 0-1之间的均匀分布（torch.rand），当然对训练数据做归一化也可以理解。在另一篇笔记中，你会看到 `Normalize(0.5, 0.5)`函数在变换列表中，它把图片数据从(0, 1) 区间映射到 (-1, 1)，对我们的目标来说也‘足够用了’。我们在此篇笔记中没使用这个方法，但在上面的可视化中为了更好的展示添加了这种做法。
+!! correction | “正则化”（regularization）应为“归一化”（normalization）；transforms 译为“变换” | 同段的 Normalize(0.5, 0.5)
+== ch03.para.0085
+你只使用模型当前步的预测结果来指导下一步的更新方向吗（像DDPM，DDIM或是其他的什么那样）？你是否要使用模型来多预测几次来估计一个更高阶的梯度来更新一步更大更准确的结果（更高阶的方法和一些离散ODE求解器）？或者保留历史预测值来尝试更好的指导当前步的更新（线性多步或祖先采样器）？
+!! correction | “ODE处理器”应为“ODE求解器”，“遗传取样器”应为“祖先采样器”（ancestral sampler）。另请作者确认：祖先采样通常不保留历史预测值，归在此类是否合适 | 术语对应；作者确认事项
+== ch03.para.0086
+你是否会在取样过程中额外再加一些随机噪声，或采用完全确定性（deterministic）的过程？许多取样器通过参数（如DDIM中的'eta'）来供用户选择。
+!! correction | 原句语义不通；确定性采样指不再加入噪声 | 同段 DDIM 的 eta
+== ch03.para.0088
+希望这可以从一些不同的角度来审视扩散模型提供一些帮助。这篇笔记是Jonathan Whitaker为Hugging Face 课程所写的，同时也有 [version included in his own course](https://johnowhitaker.github.io/tglcourse/dm1.html),“风景的生成”- 'The Generative Landscape'。如果你对从噪声和约束分类来生成样本的例子感兴趣。问题与bug可以通过GitHub issues 或 Discord来交流。 也同时欢迎通过Twitter联系 [\@johnowhitaker](https://twitter.com/johnowhitaker).
+!! query | “如果你对……感兴趣。”只有条件，没有结论，似有漏译。请作者补全 | 作者确认事项

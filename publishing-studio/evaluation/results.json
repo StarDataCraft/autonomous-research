@@ -1,0 +1,267 @@
+{
+ "structure_d2l_zh": {
+  "files": 136,
+  "files_identical": 135,
+  "preserved": {
+   "heading": "1068/1068",
+   "code": "2641/2641",
+   "figure": "183/183",
+   "xref": "799/799",
+   "citation": "207/208",
+   "label": "442/442"
+  },
+  "equations_reference": 4148,
+  "equation_recall": 1.0,
+  "equation_precision": 1.0,
+  "differences": [
+   [
+    "chapter_optimization__momentum.md",
+    {
+     "citation": [
+      6,
+      5
+     ]
+    }
+   ]
+  ]
+ },
+ "structure_tf_zh": {
+  "files": 5,
+  "files_identical": 5,
+  "preserved": {
+   "heading": "61/61",
+   "code": "154/154",
+   "figure": "14/14",
+   "xref": "0/0",
+   "citation": "0/0",
+   "label": "0/0"
+  },
+  "equations_reference": 21,
+  "equation_recall": 1.0,
+  "equation_precision": 1.0,
+  "differences": []
+ },
+ "structure_d2l_ja": {
+  "files": 1,
+  "files_identical": 1,
+  "preserved": {
+   "heading": "7/7",
+   "code": "24/24",
+   "figure": "1/1",
+   "xref": "1/1",
+   "citation": "1/1",
+   "label": "2/2"
+  },
+  "equations_reference": 33,
+  "equation_recall": 1.0,
+  "equation_precision": 1.0,
+  "differences": []
+ },
+ "roundtrip": {
+  "docx": {
+   "heading": "110/110",
+   "equation": "46/46",
+   "code": "203/203",
+   "table": "1/1",
+   "all_formulas": "340/340"
+  },
+  "latex": {
+   "heading": "110/110",
+   "equation": "46/46",
+   "code": "203/203",
+   "table": "1/1",
+   "all_formulas": "339/340"
+  }
+ },
+ "native_latex_openintro": {
+  "defining_probability.tex": {
+   "heading": "0/0",
+   "display_equations": "0/0"
+  },
+  "normal_distribution.tex": {
+   "heading": "0/0",
+   "display_equations": "0/1"
+  }
+ },
+ "planted": {
+  "text_and_code": {
+   "broken cross-reference": {
+    "detected": "8/8",
+    "missed_in": []
+   },
+   "wrong citation key": {
+    "detected": "8/8",
+    "missed_in": []
+   },
+   "caption removed": {
+    "detected": "8/8",
+    "missed_in": []
+   },
+   "unbalanced brace in formula": {
+    "detected": "8/8",
+    "missed_in": []
+   },
+   "Chinese text inside formula": {
+    "detected": "8/8",
+    "missed_in": []
+   },
+   "import removed": {
+    "detected": "5/8",
+    "missed_in": [
+     "chapter_convolutional-neural-networks__pooling.md",
+     "chapter_linear-networks__linear-regression.md",
+     "chapter_recurrent-neural-networks__language-models-and-dataset.md"
+    ]
+   },
+   "syntax error in listing": {
+    "detected": "8/8",
+    "missed_in": []
+   },
+   "heading level skipped": {
+    "detected": "7/8",
+    "missed_in": [
+     "chapter_multilayer-perceptrons__environment.md"
+    ]
+   },
+   "term variant (梯度→斜率)": {
+    "detected": "6/8",
+    "missed_in": [
+     "chapter_convolutional-modern__batch-norm.md",
+     "chapter_natural-language-processing-applications__natural-language-inference-bert.md"
+    ]
+   },
+   "English sentence left in text": {
+    "detected": "7/8",
+    "missed_in": [
+     "chapter_natural-language-processing-applications__finetuning-bert.md"
+    ]
+   }
+  },
+  "mathematics": {
+   "sign flipped in derivation": {
+    "error_detected": true,
+    "correct_version_flagged": false
+   },
+   "wrong log rule": {
+    "error_detected": true,
+    "correct_version_flagged": false
+   },
+   "wrong product limit": {
+    "error_detected": true,
+    "correct_version_flagged": false
+   },
+   "transposed weight matrix": {
+    "error_detected": true,
+    "correct_version_flagged": false
+   },
+   "bias with wrong shape": {
+    "error_detected": true,
+    "correct_version_flagged": false
+   },
+   "variance replaced by std. deviation": {
+    "error_detected": true,
+    "correct_version_flagged": false
+   },
+   "mean not under a square root": {
+    "error_detected": true,
+    "correct_version_flagged": false
+   },
+   "wrong rounded constant": {
+    "error_detected": true,
+    "correct_version_flagged": false
+   },
+   "wrong gradient factor": {
+    "error_detected": true,
+    "correct_version_flagged": false
+   },
+   "wrong Jensen-type equality": {
+    "error_detected": true,
+    "correct_version_flagged": false
+   },
+   "ELBO estimator sign": {
+    "error_detected": true,
+    "correct_version_flagged": false
+   },
+   "swapped derivative of log": {
+    "error_detected": true,
+    "correct_version_flagged": false
+   }
+  },
+  "mathematics_detected": "12/12",
+  "correct_formulas_flagged": "0/12"
+ },
+ "planted_translation": {
+  "formula altered": "14/15",
+  "number altered": "9/10",
+  "simplified character": "15/15",
+  "register changed": "15/15",
+  "discouraged term": "14/14",
+  "second half dropped": "15/15"
+ },
+ "code_d2l_ja_gan": {
+  "status": {
+   "passed_no_expected_output": 10
+  },
+  "listings": {
+   "c.code.0002": [
+    "passed_no_expected_output",
+    "no printed output in the manuscript",
+    ""
+   ],
+   "c.code.0004": [
+    "passed_no_expected_output",
+    "no printed output in the manuscript",
+    ""
+   ],
+   "c.code.0006": [
+    "passed_no_expected_output",
+    "no printed output in the manuscript",
+    "The covariance matrix is\ntensor([[1.0100, 1.9500],\n        [1.9500, 4.2500]])\n"
+   ],
+   "c.code.0008": [
+    "passed_no_expected_output",
+    "no printed output in the manuscript",
+    ""
+   ],
+   "c.code.0010": [
+    "passed_no_expected_output",
+    "no printed output in the manuscript",
+    ""
+   ],
+   "c.code.0013": [
+    "passed_no_expected_output",
+    "no printed output in the manuscript",
+    ""
+   ],
+   "c.code.0016": [
+    "passed_no_expected_output",
+    "no printed output in the manuscript",
+    ""
+   ],
+   "c.code.0019": [
+    "passed_no_expected_output",
+    "no printed output in the manuscript",
+    ""
+   ],
+   "c.code.0022": [
+    "passed_no_expected_output",
+    "no printed output in the manuscript",
+    ""
+   ],
+   "c.code.0024": [
+    "passed_no_expected_output",
+    "no printed output in the manuscript",
+    "x500 with 2 Axes>\n\u001b[2K\r\u001b[2K\r<Figure size 500x500 with 2 Axes>\n\u001b[2K\r\u001b[2K\rloss_D 0.693, loss_G 0.693, 3142.5 examples/sec\n"
+   ]
+  }
+ },
+ "unseen_chapter_findings": {
+  "missing-file": 17,
+  "unresolved-reference": 30,
+  "rights-unknown": 17,
+  "near-duplicate": 4,
+  "claim-needs-source": 3,
+  "unreferenced": 1
+ },
+ "seconds": 56
+}

@@ -1,0 +1,16 @@
+# Local files and rights for every image. `rights_status: cleared` may only be set by the person who checked.
+- src: ../img/softmaxreg.svg
+  file: assets/softmaxreg.svg
+  license: Apache-2.0 (d2l-ai/d2l-zh repository)
+  source: https://github.com/d2l-ai/d2l-zh/blob/master/img/softmaxreg.svg
+  rights_status: unreviewed
+- src: https://gitlocalize.com/repo/4592/zh-cn/site/en-snapshot/tutorials/generative/images/cvae_latent_space.jpg
+  file: assets/cvae_latent_space.jpg
+  license: Apache-2.0 (tensorflow/docs repository)
+  source: https://github.com/tensorflow/docs/blob/master/site/en/tutorials/generative/images/cvae_latent_space.jpg
+  rights_status: unreviewed
+- src: embedded-9197bd5982.png
+  file: assets/unet-redrawn.svg
+  languages: [ja]           # labels are Japanese; the Chinese edition keeps the original image
+  license: redrawn from ch03.code.0008 for this project (same licence as the text, Apache-2.0)
+  rights_status: unreviewed

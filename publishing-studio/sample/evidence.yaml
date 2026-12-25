@@ -1,0 +1,45 @@
+# What was actually read, how much of it, and what it says about specific sentences.
+# `match` is a substring of the manuscript sentence. verdict: supports | partial | contradicts
+- url: https://arxiv.org/abs/1505.04597
+  title: "U-Net: Convolutional Networks for Biomedical Image Segmentation"
+  year: 2015
+  read: abstract page only
+  retrieved: 2026-12-24
+  assessed_by: Claude (AI assessment, not an expert review)
+  assessments:
+    - {match: 最初被发明用于医学图像中的分割任务, verdict: supports, note: "Title and abstract state biomedical image segmentation and describe a contracting and an expanding path"}
+- url: https://arxiv.org/abs/2102.08597
+  bibkey: Zhang.Tay.Zhang.ea.2021
+  title: "Beyond Fully-Connected Layers with Quaternions: Parameterization of Hypercomplex Multiplications with 1/n Parameters"
+  year: 2021
+  read: abstract page only
+  retrieved: 2026-12-24
+  assessed_by: Claude (AI assessment, not an expert review)
+  assessments:
+    - {match: 参数开销为, verdict: partial, note: "d*q weights follow directly from the layer definition (biases add q, same order)"}
+    - {match: 的成本可以减少到, verdict: partial, note: "The abstract claims 1/n learnable parameters for a specific layer construction; the sentence reads as if it held for any fully connected layer", overstated: true}
+- url: https://arxiv.org/abs/1312.6114
+  title: Auto-Encoding Variational Bayes
+  year: 2013
+  read: abstract page only
+  retrieved: 2026-12-24
+  assessed_by: Claude (AI assessment, not an expert review)
+  assessments:
+    - {match: 通过最大化边际对数似然的证据下界, verdict: supports, note: "Abstract: the variational lower bound is reparameterized and optimised by stochastic gradient methods"}
+- url: https://arxiv.org/abs/2102.09672
+  title: Improved Denoising Diffusion Probabilistic Models
+  year: 2021
+  read: excerpt of section 2, equations (1), (2) and (8)
+  retrieved: 2026-12-24
+  assessed_by: Claude (AI assessment, not an expert review)
+  assessments:
+    - {match: 添加少量噪声的损坏过程, verdict: supports, note: "Section 2 restates the DDPM forward process of Ho et al. (2020) with the same one-step kernel"}
+    - {match: 系数的噪声, verdict: contradicts, note: "Eq. (2) has beta_t as the variance; the coefficient of standard normal noise is sqrt(beta_t)"}
+- url: https://arxiv.org/abs/2607.11920
+  title: "Sensitivity to Subjective Expected Utility Maximization: A Methodological Study, with an Illustrative Application to LLM Decision-Making"
+  year: 2026
+  read: excerpt of section 2.2
+  retrieved: 2026-12-24
+  assessed_by: Claude (AI assessment, not an expert review)
+  assessments:
+    - {match: 邓肯·卢斯于1959年, verdict: partial, note: "Lists Luce (1959) as one of several independent precedents, next to the Boltzmann distribution and McFadden (1974); 'invented' is too strong", overstated: true}

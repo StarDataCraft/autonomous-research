@@ -1,0 +1,650 @@
+[
+ {
+  "file": "chapter_natural-language-processing-pretraining__word2vec.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0001",
+  "message": "image not available locally: ../img/skip-gram.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_natural-language-processing-pretraining__word2vec.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0002",
+  "message": "image not available locally: ../img/cbow.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_natural-language-processing-pretraining__word2vec.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0002",
+  "message": "reference to sec_rnn_scratch, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_natural-language-processing-pretraining__word2vec.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0001",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_natural-language-processing-pretraining__word2vec.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0002",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_convolutional-neural-networks__pooling.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0001",
+  "message": "image not available locally: ../img/pooling.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_convolutional-neural-networks__pooling.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0003",
+  "message": "reference to sec_conv_layer, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_convolutional-neural-networks__pooling.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0011",
+  "message": "reference to sec_conv_layer, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_convolutional-neural-networks__pooling.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0001",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_convolutional-neural-networks__pooling.md",
+  "rule": "near-duplicate",
+  "severity": "medium",
+  "method": "heuristic",
+  "eid": "c.para.0026",
+  "message": "repeats c.para.0025 almost verbatim (90% similar)",
+  "evidence": "尝试将平均汇聚层作为卷积层的特殊情况实现。 ⟷ 尝试将最大汇聚层作为卷积层的特殊情况实现。"
+ },
+ {
+  "file": "chapter_convolutional-modern__vgg.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0001",
+  "message": "image not available locally: ../img/vgg.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_convolutional-modern__vgg.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0017",
+  "message": "reference to sec_alexnet, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_convolutional-modern__vgg.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0001",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_deep-learning-computation__read-write.md",
+  "rule": "claim-needs-source",
+  "severity": "medium",
+  "method": "heuristic",
+  "eid": "c.para.0001",
+  "message": "performance claim without a consulted source: 此外，当运行一个耗时较长的训练过程时，最佳的做法是定期保存中间结果，以确保在服务器电源被不小心断掉时，我们不会损失几天的计算结果。",
+  "evidence": "comparative measurement with stated conditions"
+ },
+ {
+  "file": "chapter_linear-networks__linear-regression-concise.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0001",
+  "message": "reference to sec_linear_scratch, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_linear-networks__linear-regression-concise.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0002",
+  "message": "reference to sec_linear_scratch, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_linear-networks__linear-regression-concise.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0003",
+  "message": "reference to sec_linear_scratch, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_linear-networks__linear-regression-concise.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0005",
+  "message": "reference to sec_linear_scratch, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_linear-networks__linear-regression-concise.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0006",
+  "message": "reference to sec_linear_scratch, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_linear-networks__linear-regression-concise.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0008",
+  "message": "reference to fig_single_neuron, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computer-vision__rcnn.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0001",
+  "message": "image not available locally: ../img/r-cnn.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computer-vision__rcnn.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0002",
+  "message": "image not available locally: ../img/fast-rcnn.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computer-vision__rcnn.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0003",
+  "message": "image not available locally: ../img/roi.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computer-vision__rcnn.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0004",
+  "message": "image not available locally: ../img/faster-rcnn.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computer-vision__rcnn.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0005",
+  "message": "image not available locally: ../img/mask-rcnn.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computer-vision__rcnn.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0001",
+  "message": "reference to sec_ssd, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computer-vision__rcnn.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0015",
+  "message": "reference to sec_pooling, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computer-vision__rcnn.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0001",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computer-vision__rcnn.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0002",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computer-vision__rcnn.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0003",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computer-vision__rcnn.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0004",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computer-vision__rcnn.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0005",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0001",
+  "message": "image not available locally: ../img/ps.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0002",
+  "message": "image not available locally: ../img/bw-hierarchy.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0003",
+  "message": "image not available locally: ../img/ps-distributed.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0004",
+  "message": "image not available locally: ../img/nvlink.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0005",
+  "message": "image not available locally: ../img/nvlink-twoloop.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0006",
+  "message": "image not available locally: ../img/ringsync.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0007",
+  "message": "image not available locally: ../img/ps-multimachine.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "missing-file",
+  "severity": "critical",
+  "method": "mechanical",
+  "eid": "c.figure.0008",
+  "message": "image not available locally: ../img/ps-multips.svg",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0003",
+  "message": "reference to sec_multi_gpu, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0005",
+  "message": "reference to sec_hardware, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0001",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0002",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0003",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0004",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0005",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0006",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0007",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "rights-unknown",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.figure.0008",
+  "message": "no licence or permission recorded for this image",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "unreferenced",
+  "severity": "medium",
+  "method": "mechanical",
+  "eid": "c.figure.0002",
+  "message": "figure fig_bw_hierarchy is never referred to in the text",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_computational-performance__parameterserver.md",
+  "rule": "claim-needs-source",
+  "severity": "medium",
+  "method": "heuristic",
+  "eid": "c.para.0032",
+  "message": "performance claim without a consulted source: 环同步对于p3和DGX-2服务器是最佳的，而对于其他服务器则未必。",
+  "evidence": "comparative measurement with stated conditions"
+ },
+ {
+  "file": "chapter_linear-networks__linear-regression-scratch.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0014",
+  "message": "reference to sec_autograd, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_linear-networks__linear-regression-scratch.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0015",
+  "message": "reference to subsec_broadcasting, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_linear-networks__linear-regression-scratch.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0016",
+  "message": "reference to sec_linear_regression, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_linear-networks__linear-regression-scratch.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0017",
+  "message": "reference to sec_linear_regression, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_linear-networks__linear-regression-scratch.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0025",
+  "message": "reference to chap_optimization, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_optimization__adadelta.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0001",
+  "message": "reference to sec_adagrad, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_optimization__adadelta.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0003",
+  "message": "reference to sec_rmsprop, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_optimization__adadelta.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0005",
+  "message": "reference to sec_rmsprop, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_recurrent-modern__machine-translation-and-dataset.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0001",
+  "message": "reference to chap_attention, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_recurrent-modern__machine-translation-and-dataset.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0003",
+  "message": "reference to sec_language_model, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_recurrent-modern__machine-translation-and-dataset.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0006",
+  "message": "reference to sec_language_model, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_recurrent-modern__machine-translation-and-dataset.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0009",
+  "message": "reference to sec_language_model, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_optimization__optimization-intro.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0002",
+  "message": "reference to sec_model_selection, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_optimization__optimization-intro.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0003",
+  "message": "reference to subsec_empirical-risk-and-risk, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_optimization__optimization-intro.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0005",
+  "message": "reference to sec_linear_regression, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_optimization__optimization-intro.md",
+  "rule": "unresolved-reference",
+  "severity": "high",
+  "method": "mechanical",
+  "eid": "c.para.0019",
+  "message": "reference to subsec_activation_functions, which is not in the imported manuscript",
+  "evidence": ""
+ },
+ {
+  "file": "chapter_optimization__optimization-intro.md",
+  "rule": "claim-needs-source",
+  "severity": "medium",
+  "method": "heuristic",
+  "eid": "c.para.0021",
+  "message": "performance claim without a consulted source: 最小化训练误差并不能保证我们找到最佳的参数集来最小化泛化误差。",
+  "evidence": "comparative measurement with stated conditions"
+ },
+ {
+  "file": "chapter_optimization__optimization-intro.md",
+  "rule": "near-duplicate",
+  "severity": "medium",
+  "method": "heuristic",
+  "eid": "c.para.0016",
+  "message": "repeats c.para.0015 almost verbatim (95% similar)",
+  "evidence": "当函数在零梯度位置处的Hessian矩阵的特征值全部为正值时，我们有该函数的局部最小值； ⟷ 当函数在零梯度位置处的Hessian矩阵的特征值全部为负值时，我们有该函数的局部最大值；"
+ },
+ {
+  "file": "chapter_optimization__optimization-intro.md",
+  "rule": "near-duplicate",
+  "severity": "medium",
+  "method": "heuristic",
+  "eid": "c.para.0017",
+  "message": "repeats c.para.0015 almost verbatim (82% similar)",
+  "evidence": "当函数在零梯度位置处的Hessian矩阵的特征值全部为正值时，我们有该函数的局部最小值； ⟷ 当函数在零梯度位置处的Hessian矩阵的特征值为负值和正值时，我们有该函数的一个鞍点。"
+ },
+ {
+  "file": "chapter_optimization__optimization-intro.md",
+  "rule": "near-duplicate",
+  "severity": "medium",
+  "method": "heuristic",
+  "eid": "c.para.0017",
+  "message": "repeats c.para.0016 almost verbatim (82% similar)",
+  "evidence": "当函数在零梯度位置处的Hessian矩阵的特征值全部为负值时，我们有该函数的局部最大值； ⟷ 当函数在零梯度位置处的Hessian矩阵的特征值为负值和正值时，我们有该函数的一个鞍点。"
+ }
+]

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "scientific-publishing-studio"
+version = "0.1.0"
+description = "Traceable verification, Japanese editing and export of technical books"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["sympy>=1.12", "numpy", "PyYAML", "lxml", "python-docx", "Pillow", "pypdf"]
+[project.optional-dependencies]
+ja = ["sudachipy", "sudachidict_core"]
+test = ["pytest"]
+[project.scripts]
+sps = "sps.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+sps = ["data/*", "data/profiles/*"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,703 @@
+# Seed terminology. Status `proposed` until a named person approves (sps terms approve ID --by NAME).
+- id: softmax-regression
+  zh: softmax回归
+  zh_alt: []
+  ja: ソフトマックス回帰
+  ja_alt: []
+  en: softmax regression
+  definition: ''
+  context: ''
+  source: zh-en pair in d2l-zh TERMINOLOGY.md (softmax regression); Japanese form occurs 0x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: cross-entropy
+  zh: 交叉熵
+  zh_alt: []
+  ja: 交差エントロピー
+  ja_alt:
+  - クロスエントロピー
+  en: cross-entropy
+  definition: ''
+  context: ''
+  source: 'zh-en pair in d2l-zh TERMINOLOGY.md (cross-entropy); Japanese form occurs 3x in 29 Japanese TensorFlow tutorials; alternatives: クロスエントロピー 1x'
+  status: proposed
+- id: entropy
+  zh: 熵
+  zh_alt: []
+  ja: エントロピー
+  ja_alt: []
+  en: entropy
+  definition: ''
+  context: ''
+  source: Japanese form occurs 11x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: information-theory
+  zh: 信息论
+  zh_alt: []
+  ja: 情報理論
+  ja_alt: []
+  en: information theory
+  definition: ''
+  context: ''
+  source: Japanese form occurs 0x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: one-hot
+  zh: 独热编码
+  zh_alt: []
+  ja: ワンホット符号化
+  ja_alt:
+  - one-hot符号化
+  en: one-hot encoding
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 0x in 29 Japanese TensorFlow tutorials; alternatives: one-hot符号化 0x'
+  status: proposed
+- id: mle
+  zh: 最大似然估计
+  zh_alt: []
+  ja: 最尤推定
+  ja_alt: []
+  en: maximum likelihood estimation
+  definition: ''
+  context: ''
+  source: Japanese form occurs 0x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: vectorization
+  zh: 矢量化
+  zh_alt: []
+  ja: ベクトル化
+  ja_alt: []
+  en: vectorization
+  definition: ''
+  context: ''
+  source: Japanese form occurs 11x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: gradient
+  zh: 梯度
+  zh_alt: []
+  ja: 勾配
+  ja_alt: []
+  en: gradient
+  definition: ''
+  context: ''
+  source: zh-en pair in d2l-zh TERMINOLOGY.md (gradient); Japanese form occurs 32x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: vae
+  zh: 变分自编码器
+  zh_alt:
+  - 变分自动编码器
+  ja: 変分オートエンコーダ
+  ja_alt:
+  - 変分自己符号化器
+  - 変分オートエンコーダー
+  en: variational autoencoder
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 7x in 29 Japanese TensorFlow tutorials; alternatives: 変分自己符号化器 0x, 変分オートエンコーダー 2x'
+  status: proposed
+- id: autoencoder
+  zh: 自编码器
+  zh_alt:
+  - 自动编码器
+  ja: オートエンコーダ
+  ja_alt:
+  - 自己符号化器
+  - オートエンコーダー
+  en: autoencoder
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 32x in 29 Japanese TensorFlow tutorials; alternatives: 自己符号化器 0x, オートエンコーダー 12x'
+  status: proposed
+- id: encoder
+  zh: 编码器
+  zh_alt: []
+  ja: エンコーダ
+  ja_alt:
+  - 符号化器
+  - エンコーダー
+  en: encoder
+  definition: ''
+  context: ''
+  source: 'zh-en pair in d2l-zh TERMINOLOGY.md (encoder); Japanese form occurs 88x in 29 Japanese TensorFlow tutorials; alternatives: 符号化器 0x, エンコーダー 47x'
+  status: proposed
+- id: decoder
+  zh: 解码器
+  zh_alt: []
+  ja: デコーダ
+  ja_alt:
+  - 復号器
+  - デコーダー
+  en: decoder
+  definition: ''
+  context: ''
+  source: 'zh-en pair in d2l-zh TERMINOLOGY.md (decoder); Japanese form occurs 73x in 29 Japanese TensorFlow tutorials; alternatives: 復号器 0x, デコーダー 41x'
+  status: proposed
+- id: latent-variable
+  zh: 隐变量
+  zh_alt:
+  - 潜变量
+  ja: 潜在変数
+  ja_alt:
+  - 隠れ変数
+  en: latent variable
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 7x in 29 Japanese TensorFlow tutorials; alternatives: 隠れ変数 0x'
+  status: proposed
+- id: latent-space
+  zh: 隐空间
+  zh_alt:
+  - 潜空间
+  ja: 潜在空間
+  ja_alt: []
+  en: latent space
+  definition: ''
+  context: ''
+  source: Japanese form occurs 11x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: latent-vector
+  zh: 隐向量
+  zh_alt:
+  - 潜向量
+  ja: 潜在ベクトル
+  ja_alt: []
+  en: latent vector
+  definition: ''
+  context: ''
+  source: Japanese form occurs 3x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: inference-network
+  zh: 推理网络
+  zh_alt:
+  - 推断网络
+  ja: 推論ネットワーク
+  ja_alt: []
+  en: inference network
+  definition: ''
+  context: ''
+  source: Japanese form occurs 0x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: generative-network
+  zh: 生成网络
+  zh_alt: []
+  ja: 生成ネットワーク
+  ja_alt: []
+  en: generative network
+  definition: ''
+  context: ''
+  source: Japanese form occurs 4x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: posterior-approx
+  zh: 近似后验分布
+  zh_alt: []
+  ja: 近似事後分布
+  ja_alt: []
+  en: approximate posterior
+  definition: ''
+  context: ''
+  source: Japanese form occurs 0x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: prior
+  zh: 先验分布
+  zh_alt: []
+  ja: 事前分布
+  ja_alt: []
+  en: prior distribution
+  definition: ''
+  context: ''
+  source: Japanese form occurs 2x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: reparameterization
+  zh: 重参数化技巧
+  zh_alt:
+  - 重参数技巧
+  ja: 再パラメータ化トリック
+  ja_alt:
+  - 再パラメータ化のトリック
+  - パラメータ再設定のコツ
+  en: reparameterization trick
+  definition: Writes a random variable as a deterministic function of its parameters and independent noise
+  context: VAE training
+  source: 'Japanese form occurs 0x in 29 Japanese TensorFlow tutorials; alternatives: 再パラメータ化のトリック 0x, パラメータ再設定のコツ 3x'
+  status: proposed
+- id: backprop
+  zh: 反向传播
+  zh_alt: []
+  ja: 逆伝播
+  ja_alt:
+  - バックプロパゲーション
+  en: backpropagation
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 1x in 29 Japanese TensorFlow tutorials; alternatives: バックプロパゲーション 3x'
+  status: proposed
+- id: fc-layer
+  zh: 全连接层
+  zh_alt: []
+  ja: 全結合層
+  ja_alt:
+  - 全結合レイヤー
+  en: fully connected layer
+  definition: ''
+  context: ''
+  source: 'zh-en pair in d2l-zh TERMINOLOGY.md (fully-connected layer); Japanese form occurs 1x in 29 Japanese TensorFlow tutorials; alternatives: 全結合レイヤー 3x'
+  status: proposed
+- id: conv-layer
+  zh: 卷积层
+  zh_alt: []
+  ja: 畳み込み層
+  ja_alt:
+  - 畳み込みレイヤー
+  en: convolutional layer
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 1x in 29 Japanese TensorFlow tutorials; alternatives: 畳み込みレイヤー 1x'
+  status: proposed
+- id: transposed-conv
+  zh: 卷积转置层
+  zh_alt:
+  - 转置卷积层
+  ja: 転置畳み込み層
+  ja_alt:
+  - 畳み込み転置レイヤー
+  en: transposed convolution layer
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 0x in 29 Japanese TensorFlow tutorials; alternatives: 畳み込み転置レイヤー 1x'
+  status: proposed
+- id: deconvolution
+  zh: 反卷积层
+  zh_alt: []
+  ja: 逆畳み込み層
+  ja_alt:
+  - デコンボリューションレイヤー
+  en: deconvolution layer
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 0x in 29 Japanese TensorFlow tutorials; alternatives: デコンボリューションレイヤー 1x'
+  status: proposed
+- id: batchnorm
+  zh: 批量归一化
+  zh_alt:
+  - 批量规范化
+  ja: バッチ正規化
+  ja_alt: []
+  en: batch normalization
+  definition: ''
+  context: ''
+  source: Japanese form occurs 5x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: minibatch
+  zh: 小批量
+  zh_alt:
+  - mini-batch
+  ja: ミニバッチ
+  ja_alt: []
+  en: minibatch
+  definition: ''
+  context: ''
+  source: zh-en pair in d2l-zh TERMINOLOGY.md (minibatch); Japanese form occurs 1x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: elbo
+  zh: 证据下界
+  zh_alt: []
+  ja: エビデンス下界
+  ja_alt:
+  - 証拠下界
+  - 証拠下限
+  en: evidence lower bound
+  definition: Lower bound of the marginal log-likelihood that a VAE maximises
+  context: Give the acronym ELBO at first mention
+  source: 'Japanese form occurs 0x in 29 Japanese TensorFlow tutorials; alternatives: 証拠下界 0x, 証拠下限 1x'
+  status: proposed
+- id: marginal-loglik
+  zh: 边际对数似然
+  zh_alt: []
+  ja: 周辺対数尤度
+  ja_alt:
+  - 限界対数尤度
+  en: marginal log-likelihood
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 0x in 29 Japanese TensorFlow tutorials; alternatives: 限界対数尤度 1x'
+  status: proposed
+- id: monte-carlo
+  zh: 蒙特卡罗
+  zh_alt:
+  - 蒙特卡洛
+  ja: モンテカルロ
+  ja_alt: []
+  en: Monte Carlo
+  definition: ''
+  context: ''
+  source: Japanese form occurs 2x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: bernoulli
+  zh: 伯努利分布
+  zh_alt: []
+  ja: ベルヌーイ分布
+  ja_alt: []
+  en: Bernoulli distribution
+  definition: ''
+  context: ''
+  source: Japanese form occurs 2x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: binarization
+  zh: 二值化
+  zh_alt: []
+  ja: 二値化
+  ja_alt:
+  - バイナリ化
+  en: binarization
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 0x in 29 Japanese TensorFlow tutorials; alternatives: バイナリ化 2x'
+  status: proposed
+- id: gaussian
+  zh: 高斯分布
+  zh_alt: []
+  ja: ガウス分布
+  ja_alt: []
+  en: Gaussian distribution
+  definition: ''
+  context: ''
+  source: Japanese form occurs 1x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: normal
+  zh: 标准正态分布
+  zh_alt: []
+  ja: 標準正規分布
+  ja_alt: []
+  en: standard normal distribution
+  definition: ''
+  context: ''
+  source: Japanese form occurs 2x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: log-variance
+  zh: 对数方差
+  zh_alt: []
+  ja: 対数分散
+  ja_alt: []
+  en: log-variance
+  definition: ''
+  context: ''
+  source: Japanese form occurs 3x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: variance
+  zh: 方差
+  zh_alt: []
+  ja: 分散
+  ja_alt: []
+  en: variance
+  definition: ''
+  context: ''
+  source: zh-en pair in d2l-zh TERMINOLOGY.md (variance); Japanese form occurs 11x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: mean
+  zh: 均值
+  zh_alt: []
+  ja: 平均
+  ja_alt: []
+  en: mean
+  definition: ''
+  context: ''
+  source: zh-en pair in d2l-zh TERMINOLOGY.md (mean); Japanese form occurs 29x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: std
+  zh: 标准差
+  zh_alt: []
+  ja: 標準偏差
+  ja_alt: []
+  en: standard deviation
+  definition: ''
+  context: ''
+  source: Japanese form occurs 4x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: manifold
+  zh: 流形
+  zh_alt: []
+  ja: 多様体
+  ja_alt: []
+  en: manifold
+  definition: ''
+  context: ''
+  source: Japanese form occurs 1x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: sampling
+  zh: 采样
+  zh_alt:
+  - 取样
+  - 抽样
+  ja: サンプリング
+  ja_alt:
+  - 抽出
+  - 標本化
+  en: sampling
+  definition: Drawing values from a distribution; also generating an image step by step
+  context: Three Chinese words are used in ch03
+  source: 'Japanese form occurs 44x in 29 Japanese TensorFlow tutorials; alternatives: 抽出 36x, 標本化 0x'
+  status: proposed
+- id: downsampling
+  zh: 下采样
+  zh_alt: []
+  ja: ダウンサンプリング
+  ja_alt: []
+  en: downsampling
+  definition: ''
+  context: ''
+  source: Japanese form occurs 1x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: upsampling
+  zh: 上采样
+  zh_alt: []
+  ja: アップサンプリング
+  ja_alt: []
+  en: upsampling
+  definition: ''
+  context: ''
+  source: zh-en pair in d2l-zh TERMINOLOGY.md (upsample); Japanese form occurs 3x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: diffusion-model
+  zh: 扩散模型
+  zh_alt: []
+  ja: 拡散モデル
+  ja_alt:
+  - ディフュージョンモデル
+  en: diffusion model
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 0x in 29 Japanese TensorFlow tutorials; alternatives: ディフュージョンモデル 0x'
+  status: proposed
+- id: corruption
+  zh: 损坏过程
+  zh_alt: []
+  ja: 劣化過程
+  ja_alt:
+  - 破損過程
+  - 破壊過程
+  en: corruption process
+  definition: Process that gradually mixes data with noise
+  context: Forward process in the DDPM literature
+  source: 'Japanese form occurs 0x in 29 Japanese TensorFlow tutorials; alternatives: 破損過程 0x, 破壊過程 0x'
+  status: proposed
+- id: noise-schedule
+  zh: 噪声计划
+  zh_alt:
+  - 噪声管理
+  ja: ノイズスケジュール
+  ja_alt: []
+  en: noise schedule
+  definition: ''
+  context: ''
+  source: Japanese form occurs 0x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: scheduler
+  zh: 调度器
+  zh_alt:
+  - 管理器
+  ja: スケジューラ
+  ja_alt:
+  - スケジューラー
+  en: scheduler
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 1x in 29 Japanese TensorFlow tutorials; alternatives: スケジューラー 1x'
+  status: proposed
+- id: timestep
+  zh: 时间步
+  zh_alt:
+  - timestep
+  - timesteps
+  - 迭代周期
+  ja: タイムステップ
+  ja_alt:
+  - 時間ステップ
+  en: timestep
+  definition: Index t of a step in the forward or reverse diffusion process
+  context: 迭代周期 normally means epoch in Chinese ML writing; the source uses it for timestep
+  source: 'Japanese form occurs 14x in 29 Japanese TensorFlow tutorials; alternatives: 時間ステップ 0x'
+  status: proposed
+- id: denoised-image
+  zh: 去噪图像
+  zh_alt: []
+  ja: ノイズ除去後の画像
+  ja_alt:
+  - デノイズ画像
+  en: denoised image
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 0x in 29 Japanese TensorFlow tutorials; alternatives: デノイズ画像 0x'
+  status: proposed
+- id: noise-level
+  zh: 噪声水平
+  zh_alt: []
+  ja: ノイズ水準
+  ja_alt:
+  - ノイズレベル
+  en: noise level
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 0x in 29 Japanese TensorFlow tutorials; alternatives: ノイズレベル 0x'
+  status: proposed
+- id: residual-connection
+  zh: 残差连接
+  zh_alt: []
+  ja: 残差接続
+  ja_alt:
+  - スキップ接続
+  en: residual connection
+  definition: Connection that adds an earlier activation to a later one
+  context: In the U-Net listing the encoder feature map is added, not concatenated
+  source: 'Japanese form occurs 3x in 29 Japanese TensorFlow tutorials; alternatives: スキップ接続 1x'
+  status: proposed
+- id: attention
+  zh: 注意力机制
+  zh_alt:
+  - 注意机制
+  ja: 注意機構
+  ja_alt:
+  - アテンション機構
+  en: attention mechanism
+  definition: ''
+  context: ''
+  source: 'zh-en pair in d2l-zh TERMINOLOGY.md (attention mechanism); Japanese form occurs 1x in 29 Japanese TensorFlow tutorials; alternatives: アテンション機構 2x'
+  status: proposed
+- id: groupnorm
+  zh: 组标准化
+  zh_alt:
+  - 组归一化
+  ja: グループ正規化
+  ja_alt: []
+  en: group normalization
+  definition: ''
+  context: ''
+  source: Japanese form occurs 0x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: embedding
+  zh: 嵌入
+  zh_alt: []
+  ja: 埋め込み
+  ja_alt:
+  - エンベディング
+  en: embedding
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 102x in 29 Japanese TensorFlow tutorials; alternatives: エンベディング 0x'
+  status: proposed
+- id: uniform
+  zh: 均匀分布
+  zh_alt: []
+  ja: 一様分布
+  ja_alt: []
+  en: uniform distribution
+  definition: ''
+  context: ''
+  source: Japanese form occurs 2x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: loss
+  zh: 损失
+  zh_alt:
+  - loss
+  ja: 損失
+  ja_alt:
+  - ロス
+  en: loss
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 107x in 29 Japanese TensorFlow tutorials; alternatives: ロス 5x'
+  status: proposed
+- id: loss-function
+  zh: 损失函数
+  zh_alt: []
+  ja: 損失関数
+  ja_alt: []
+  en: loss function
+  definition: ''
+  context: ''
+  source: zh-en pair in d2l-zh TERMINOLOGY.md (loss function); Japanese form occurs 22x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: objective
+  zh: 训练目标
+  zh_alt: []
+  ja: 学習目標
+  ja_alt:
+  - 訓練目標
+  en: training objective
+  definition: ''
+  context: ''
+  source: 'Japanese form occurs 0x in 29 Japanese TensorFlow tutorials; alternatives: 訓練目標 0x'
+  status: proposed
+- id: optimizer
+  zh: 优化器
+  zh_alt: []
+  ja: 最適化手法
+  ja_alt:
+  - オプティマイザ
+  - オプティマイザー
+  - 最適化アルゴリズム
+  en: optimizer
+  definition: ''
+  context: ''
+  source: 'zh-en pair in d2l-zh TERMINOLOGY.md (optimizer); Japanese form occurs 0x in 29 Japanese TensorFlow tutorials; alternatives: オプティマイザ 23x, オプティマイザー 4x, 最適化アルゴリズム 0x'
+  status: proposed
+- id: learning-rate
+  zh: 学习率
+  zh_alt: []
+  ja: 学習率
+  ja_alt: []
+  en: learning rate
+  definition: ''
+  context: ''
+  source: zh-en pair in d2l-zh TERMINOLOGY.md (learning rate); Japanese form occurs 2x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: mse
+  zh: 均方误差
+  zh_alt: []
+  ja: 平均二乗誤差
+  ja_alt: []
+  en: mean squared error
+  definition: ''
+  context: ''
+  source: zh-en pair in d2l-zh TERMINOLOGY.md (mean squared error); Japanese form occurs 1x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: broadcasting
+  zh: 广播
+  zh_alt: []
+  ja: ブロードキャスト
+  ja_alt: []
+  en: broadcasting
+  definition: ''
+  context: ''
+  source: zh-en pair in d2l-zh TERMINOLOGY.md (broadcast); Japanese form occurs 3x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: dataset
+  zh: 数据集
+  zh_alt: []
+  ja: データセット
+  ja_alt: []
+  en: dataset
+  definition: ''
+  context: ''
+  source: zh-en pair in d2l-zh TERMINOLOGY.md (dataset); Japanese form occurs 222x in 29 Japanese TensorFlow tutorials
+  status: proposed
+- id: parameter
+  zh: 参数
+  zh_alt: []
+  ja: パラメータ
+  ja_alt:
+  - パラメーター
+  en: parameter
+  definition: ''
+  context: ''
+  source: 'zh-en pair in d2l-zh TERMINOLOGY.md (parameter); Japanese form occurs 43x in 29 Japanese TensorFlow tutorials; alternatives: パラメーター 7x'
+  status: proposed
+- id: logit
+  zh: 未规范化的预测
+  zh_alt:
+  - logit
+  ja: ロジット
+  ja_alt: []
+  en: logit
+  definition: ''
+  context: ''
+  source: Japanese form occurs 17x in 29 Japanese TensorFlow tutorials
+  status: proposed
