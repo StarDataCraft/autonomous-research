@@ -1,0 +1,75 @@
+# Ratings are the assistant's judgements on 0-10 as [low, high]; higher is always better
+# (cheapness = low cost of verification). Replace them with your own.
+# Originality ratings are only as good as knowledge/entries.toml (type = literature).
+
+[[questions]]
+id = "blindspot"
+title = "When every rival hypothesis is wrong, does choosing experiments by information gain hide that fact?"
+[questions.ratings]
+significance = [6, 9]
+originality = [3, 6]
+feasibility = [9, 10]
+surprise = [5, 8]
+transfer = [7, 9]
+cheapness = [8, 10]
+information = [7, 9]
+
+[[questions]]
+id = "stopping"
+title = "Can uncertainty-aware agents learn when to stop investigating?"
+[questions.ratings]
+significance = [5, 8]
+originality = [1, 4]
+feasibility = [7, 9]
+surprise = [2, 5]
+transfer = [6, 8]
+cheapness = [6, 9]
+information = [4, 7]
+
+[[questions]]
+id = "novelty_search"
+title = "When does novelty-driven exploration find useful structure faster than objective-driven search?"
+[questions.ratings]
+significance = [5, 8]
+originality = [1, 3]
+feasibility = [7, 9]
+surprise = [3, 6]
+transfer = [5, 8]
+cheapness = [6, 8]
+information = [3, 6]
+
+[[questions]]
+id = "memory"
+title = "How does memory structure influence long-run research effectiveness?"
+[questions.ratings]
+significance = [5, 9]
+originality = [3, 7]
+feasibility = [3, 6]
+surprise = [3, 7]
+transfer = [5, 8]
+cheapness = [2, 5]
+information = [2, 6]
+
+[[questions]]
+id = "competing_llm"
+title = "Do competing hypotheses reduce hallucination in autonomous scientific reasoning?"
+[questions.ratings]
+significance = [7, 9]
+originality = [2, 5]
+feasibility = [1, 3]
+surprise = [3, 6]
+transfer = [4, 7]
+cheapness = [1, 3]
+information = [3, 6]
+
+[[questions]]
+id = "team"
+title = "When do specialised agents outperform a single agent on the same budget?"
+[questions.ratings]
+significance = [5, 8]
+originality = [2, 5]
+feasibility = [4, 7]
+surprise = [3, 6]
+transfer = [5, 8]
+cheapness = [3, 6]
+information = [3, 6]

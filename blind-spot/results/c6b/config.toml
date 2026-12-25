@@ -1,0 +1,79 @@
+id = "c6b"
+title = "Cycle 6b replication of the repair in a held-out domain"
+question = "Does a 25% coverage budget recover detection without losing accuracy in delay discounting?"
+notes = "Domain never simulated before this file was frozen, apart from the timing check of the kernel. Two-dimensional design (delay x amount ratio)."
+seed = 20261308
+domains = ["discounting"]
+T = 200
+checkpoints = [50, 100, 200]
+campaigns = 200
+null_campaigns = 10000
+worlds_per_kind = 24
+misfit_band = [0.025, 0.1]
+policies = [
+  { name = "balanced", base = "balanced" },
+  { name = "eig_model", base = "eig_model" },
+  { name = "yoked", base = "replay", yoke_to = "eig_model" },
+  { name = "mix25", base = "eig_model", eps = 0.25, override = "balanced" },
+]
+
+[[hypotheses]]
+id = "generalises"
+statement = "The detection deficit, the silent false confidence and the partial repair hold in an unseen domain."
+assumptions = ["Discounting shares the structure of few-parameter rivals over an ordered design space"]
+falsified_if = "Any primary prediction is refuted"
+confounders = ["One domain cannot establish generality"]
+
+[[hypotheses]]
+id = "domain_specific"
+statement = "The effects depend on one-dimensional monotone response curves."
+assumptions = ["Two design factors change what rivals can absorb"]
+falsified_if = "All primary predictions are supported"
+confounders = ["Same as generalises"]
+
+[[predictions]]
+id = "H1"
+hypothesis = "generalises"
+metric = "detect"
+a = "mix25"
+b = "eig_model"
+direction = "greater"
+sesoi = 0.05
+primary = true
+
+[[predictions]]
+id = "H2"
+hypothesis = "generalises"
+metric = "correct"
+a = "mix25"
+b = "eig_model"
+direction = "equivalent"
+sesoi = 0.02
+primary = true
+
+[[predictions]]
+id = "H3"
+hypothesis = "generalises"
+metric = "detect"
+a = "eig_model"
+b = "balanced"
+direction = "less"
+sesoi = 0.05
+
+[[predictions]]
+id = "H4"
+hypothesis = "generalises"
+metric = "silent_false_conf"
+a = "mix25"
+b = "eig_model"
+direction = "less"
+sesoi = 0.02
+
+[[predictions]]
+id = "H5"
+hypothesis = "generalises"
+metric = "correct"
+a = "mix25"
+b = "balanced"
+direction = "greater"
+sesoi = 0.02

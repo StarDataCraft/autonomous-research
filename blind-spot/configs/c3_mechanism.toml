@@ -1,0 +1,92 @@
+id = "c3"
+title = "Cycle 3 mechanism: location of the shared error versus adaptivity"
+question = "Is the detection loss caused by where trials go, or by letting past outcomes choose them, and does moving the same-sized error reverse it?"
+notes = "Matched pairs share a base curve, bump width, sign and uniform misfit; only location differs. The yoked policy replays the allocation of an independent eig_model campaign facing the same truth."
+seed = 20261303
+domains = ["retention", "psychometric", "dose_response"]
+T = 200
+checkpoints = [50, 100, 200]
+campaigns = 200
+null_campaigns = 5000
+placement = { pairs = 20, width = 0.1, target = 0.05 }
+policies = [
+  { name = "balanced", base = "balanced" },
+  { name = "eig_model", base = "eig_model" },
+  { name = "yoked", base = "replay", yoke_to = "eig_model" },
+]
+
+[[hypotheses]]
+id = "location"
+statement = "Detection depends on whether trials land where the shared error is, so moving an equally large error from blind to hot regions reverses the effect."
+assumptions = ["Bumps matched on uniform misfit are equally hard for a balanced design"]
+falsified_if = "Detection under eig_model is not higher than balanced for hot errors, or not lower for blind errors"
+confounders = ["Bumps near the edge of the design range are truncated"]
+
+[[hypotheses]]
+id = "adaptivity"
+statement = "Choosing trials from past outcomes itself damages the misfit test, beyond the allocation it produces."
+assumptions = ["Yoking preserves the marginal distribution of allocations"]
+falsified_if = "Yoked and adaptive detection are equivalent within 5 points"
+confounders = ["Yoked allocations are also not tuned to their own outcomes, so they are less efficient"]
+
+[[predictions]]
+id = "M1"
+hypothesis = "location"
+metric = "detect"
+a = "eig_model"
+b = "balanced"
+direction = "less"
+sesoi = 0.10
+kinds = ["blind"]
+primary = true
+
+[[predictions]]
+id = "M2"
+hypothesis = "location"
+metric = "detect"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.05
+kinds = ["hot"]
+primary = true
+
+[[predictions]]
+id = "M3"
+hypothesis = "adaptivity"
+metric = "detect"
+a = "eig_model"
+b = "yoked"
+direction = "less"
+sesoi = 0.05
+primary = true
+
+[[predictions]]
+id = "M4"
+hypothesis = "location"
+metric = "detect"
+a = "eig_model"
+b = "yoked"
+direction = "equivalent"
+sesoi = 0.05
+primary = true
+
+[[predictions]]
+id = "M5"
+hypothesis = "location"
+metric = "silent_false_conf"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.10
+kinds = ["blind"]
+
+[[predictions]]
+id = "M6"
+hypothesis = "location"
+metric = "silent_false_conf"
+a = "eig_model"
+b = "balanced"
+direction = "less"
+sesoi = 0.05
+kinds = ["hot"]

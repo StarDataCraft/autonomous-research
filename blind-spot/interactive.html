@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>实验盲区 Blind spot</title>
+<meta name="claude:search" content="A bilingual Chinese and English illustrated explainer of a simulation study: choosing experiments that best separate rival hypotheses can hide that all of them are wrong. Readers drag an error along a curve, switch sampling strategy and watch simulated research teams notice or miss it. Lilac and white science page with diagrams, bar charts and reproduction steps.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<style>
+/* Lilac field, aubergine ink, vermilion only ever means "the shared error" or what it costs. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#150b2b);--ink:light-dark(#1c0f3a,#f3eeff);--soft:light-dark(#5b4f78,#b9abd9);--field:light-dark(#cdbdff,#2f1e63);--red:light-dark(#d5310f,#ff8163);--line:light-dark(#d9d2ea,#43336f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Familjen Grotesk","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,ol,ul{margin:0}h1,h2{line-height:1.12;text-wrap:balance;font-weight:900}h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(26px,3.2vw,38px);max-width:22em}h3{font-size:19px;line-height:1.35}
+:lang(en) h1,:lang(en) h2{font-weight:700;letter-spacing:-.015em}
+p,li{max-width:68ch}a{color:inherit;text-underline-offset:3px}small,figcaption,.note{font-size:14px;line-height:1.55;color:var(--soft)}
+.band{padding:clamp(40px,5vw,72px) max(5vw,16px,calc(50vw - 620px));display:grid;gap:clamp(20px,2.6vw,34px)}.field{background:var(--field)}.field small,.field figcaption,.field .note{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(24px,4vw,56px)}.stackv{display:grid;gap:14px;align-content:start}
+html[data-l=zh] .en,html[data-l=en] .zh{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+pre{overflow-x:auto}code{font:14px/1.7 ui-monospace,Menlo,Consolas,monospace}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--field);display:flex;gap:18px;align-items:center;justify-content:space-between;padding:8px max(5vw,16px,calc(50vw - 620px))}
+.top b{white-space:nowrap}.top nav{display:flex;gap:18px;overflow-x:auto}.top nav a{white-space:nowrap;text-decoration:none;line-height:44px}.top nav a:hover{text-decoration:underline}
+.lang{display:flex;flex:none;border:2px solid var(--ink);border-radius:99px;overflow:hidden}.lang a{padding:0 14px;line-height:40px;text-decoration:none}
+html[data-l=zh] .lang a:first-child,html[data-l=en] .lang a:last-child{background:var(--ink);color:var(--field)}
+@media(max-width:760px){.top nav{display:none!important}}
+</style>
+<header class="top">
+<b class="zh">实验盲区</b><b class="en" lang="en">Blind spot</b>
+<nav class="zh"><a href="#zh-result">结果</a><a href="#zh-why">原因</a><a href="#zh-fix">对策</a><a href="#zh-lab">研究过程</a><a href="#zh-limits">局限</a><a href="#zh-run">复现</a></nav>
+<nav class="en" lang="en"><a href="#en-result">Result</a><a href="#en-why">Cause</a><a href="#en-fix">Remedy</a><a href="#en-lab">Process</a><a href="#en-limits">Limits</a><a href="#en-run">Reproduce</a></nav>
+<div class="lang"><a href="#zh">中文</a><a href="#en" lang="en">English</a></div>
+</header>
+
+<style>
+.hero{padding-top:clamp(24px,3vw,44px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.sim{background:var(--bg);border-radius:14px;padding:clamp(12px,1.6vw,20px);display:grid;gap:10px}.sim svg{width:100%;height:330px;display:block}
+.sim text{font-size:13px;fill:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{border:2px solid var(--ink);background:none;border-radius:99px;min-height:44px;padding:4px 16px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sim label{display:grid;gap:2px;font-size:15px}.sim input{width:100%;height:44px;margin:0;accent-color:var(--red)}
+.say{font-size:16px;line-height:1.5;min-height:6em}.say span{display:block}.say span+span{margin-top:6px}.sim .note{color:var(--soft)}
+</style>
+<section class="band field hero zh" id="zh">
+<div class="stackv">
+<h1>最能分出胜负的实验，可能让你看不见共同的错误</h1>
+<p>几个假设相互竞争时，人们常挑“最能区分它们”的实验来做。可如果它们全都错了呢？</p>
+<p>我们用计算机模拟检验了这个问题。这种选法更擅长选出对的假设，却更难发现“没有一个是对的”。</p>
+<p class="note">图中是在你的浏览器里实时运行的模拟。红线是真相，上面有两个假设都没料到的鼓包。移动它，再切换选实验的方式。</p>
+</div>
+<div class="sim" data-l="zh"></div>
+</section>
+<section class="band field hero en" id="en" lang="en">
+<div class="stackv">
+<h1>The experiment that best picks a winner can hide a shared mistake</h1>
+<p>When hypotheses compete, people often run whichever experiment separates them best. But what if all of them are wrong?</p>
+<p>We tested this in computer simulations. The strategy is better at picking the right hypothesis, and worse at noticing that none is right.</p>
+<p class="note">The figure is a live simulation in your browser. The red line is the truth, with a bump neither hypothesis expects. Move the bump, then switch how experiments are chosen.</p>
+</div>
+<div class="sim" data-l="en"></div>
+</section>
+
+<style>
+.pair{display:grid;gap:14px;align-content:start}.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;font-size:15px;line-height:1.25}
+.bar i{display:flex;align-items:center;gap:10px;font-style:normal;font-weight:700;font-size:20px}.bar i::before{content:"";flex:none;height:26px;width:calc((100% - 62px)*var(--w)/100);background:var(--c,var(--ink));border-radius:0 4px 4px 0}
+.even{--c:light-dark(#a894ea,#8b74d6)}
+</style>
+<section class="band zh" id="zh-result">
+<h2>更会选冠军，更不会拉警报</h2>
+<p>我们比较两种花掉 200 次试验的办法。<b>均匀分配</b>：每个条件都测一点。<b>按信息增益</b>（EIG）：每次都选预计最能区分各假设的条件。</p>
+<div class="two"><div class="pair" data-pair="zh0"></div><div class="pair" data-pair="zh1"></div><div class="pair" data-pair="zh2"></div></div>
+<p class="note">前两组来自 c2c，共 144 个模拟世界，差值为 −8.8 点（区间 −13.0 至 −4.8）和 +16.2 点（+12.1 至 +20.4）。第三组来自 c1，差值 +5.2 点。换到开发时没用过的领域（延迟折扣，c6c），方向相同：检出率 40%→30%，沉默的误判 19%→44%，选对率 75%→84%。</p>
+</section>
+<section class="band en" id="en-result" lang="en">
+<h2>Better at naming a winner, worse at raising the alarm</h2>
+<p>We compared two ways to spend 200 trials. <b>Evenly spread</b>: test every condition a little. <b>Information gain</b> (EIG): each time, test the condition expected to separate the hypotheses most.</p>
+<div class="two"><div class="pair" data-pair="en0"></div><div class="pair" data-pair="en1"></div><div class="pair" data-pair="en2"></div></div>
+<p class="note">The first two come from run c2c with 144 simulated worlds; the differences are −8.8 points (interval −13.0 to −4.8) and +16.2 points (+12.1 to +20.4). The third is from c1, +5.2 points. In a domain not used during development (delay discounting, c6c) the directions were the same: detection 40% to 30%, silent errors 19% to 44%, correct choice 75% to 84%.</p>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;list-style:none;padding:0}.steps li{display:grid;gap:8px;align-content:start}.steps svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px}.steps text{font-size:13px;fill:var(--ink)}
+.div{display:grid;gap:10px}.div h3{margin-top:8px}.dv{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;align-items:center;font-size:15px;line-height:1.3}
+.tr{position:relative;height:34px}.tr::before{content:"";position:absolute;left:80%;top:-5px;bottom:-5px;width:2px;background:var(--ink)}.tr u{position:absolute;top:4px;height:26px;background:var(--ink)}.tr u.neg{background:var(--red)}.tr em{position:absolute;top:4px;line-height:26px;font-style:normal;font-weight:700}
+</style>
+<section class="band field zh" id="zh-why">
+<h2>错误没有消失，是假设重新调参把它吸收了</h2>
+<ol class="steps" data-steps="zh"></ol>
+<div class="two">
+<div class="stackv">
+<p>我们把同样大小的错误放在两个地方：EIG 很少测的地方，和它最常测的地方。原本预计后者会对 EIG 有利，<b>结果预测错了</b>。</p>
+<p>于是提出新解释：试验堆在少数条件上时，假设只要微调参数就能贴合这几个点。为了检验，我们锁住参数再做一遍，优势果然出现了。</p>
+<p>“边做边调整”本身不是主因：照搬另一次实验的分配、完全不调整，检出率只差约 1 点。</p>
+<p class="note">保留意见：锁住参数也会改变 EIG 选择的条件，所以两组实验的差别不只是“能否调参”。</p>
+</div>
+<figure class="stackv"><div class="div" data-div="zh"></div><figcaption>检出率之差，EIG 减去均匀分配，单位为百分点。红色表示 EIG 更容易漏掉错误。前两行来自 c3，后两行来自 c5。三步图为示意。</figcaption></figure>
+</div>
+</section>
+<section class="band field en" id="en-why" lang="en">
+<h2>The error is still there. The hypotheses refit and absorb it</h2>
+<ol class="steps" data-steps="en"></ol>
+<div class="two">
+<div class="stackv">
+<p>We placed errors of equal size in two spots: where EIG rarely tests, and where it tests most. We expected the second to favour EIG. <b>That prediction was wrong.</b></p>
+<p>That suggested a new explanation: when trials pile up on a few conditions, a hypothesis only has to adjust its parameters to match those points. To test it, we locked the parameters and repeated the experiment. The advantage appeared.</p>
+<p>Adapting along the way was not the main cause. Replaying another experiment's allocation, with no adaptation, changed detection by only about 1 point.</p>
+<p class="note">A reservation: locking parameters also changes which conditions EIG picks, so the two experiments differ in more than the freedom to refit.</p>
+</div>
+<figure class="stackv"><div class="div" data-div="en"></div><figcaption>Detection rate, EIG minus evenly spread, in percentage points. Red means EIG misses the error more often. First two rows from c3, last two from c5. The three-step drawing is schematic.</figcaption></figure>
+</div>
+</section>
+
+<style>
+.strip{display:grid;grid-template-columns:3fr 1fr;gap:4px;font-weight:700}.strip span{background:var(--ink);color:var(--bg);padding:14px;border-radius:6px 0 0 6px;line-height:1.3}.strip span+span{background:var(--field);color:var(--ink);border-radius:0 6px 6px 0}
+</style>
+<section class="band zh" id="zh-fix">
+<h2>留出四分之一做覆盖，是便宜但不完整的保险</h2>
+<div class="strip"><span>150 次：专门区分假设</span><span>50 次：补测最少测的条件</span></div>
+<div class="two"><div class="pair" data-pair="zh3"></div><div class="pair" data-pair="zh4"></div></div>
+<p>检出率回升约 9 点，但没有补回全部差距。选对率在这里几乎没变；在保留领域低了 1.4 点（区间 −2.6 至 −0.3），所以还不能断言代价小于 2 点。</p>
+<p class="note">数据来自 c4 和 c6b。这组世界经过筛选，均匀分配时较容易查出错误，因此检出率整体比上面的高。</p>
+</section>
+<section class="band en" id="en-fix" lang="en">
+<h2>Reserving a quarter for coverage is cheap, partial insurance</h2>
+<div class="strip"><span>150 trials: separate the hypotheses</span><span>50 trials: fill the least-tested conditions</span></div>
+<div class="two"><div class="pair" data-pair="en3"></div><div class="pair" data-pair="en4"></div></div>
+<p>Detection recovered by about 9 points, not the whole gap. Correct choices barely changed here. In the held-out domain they fell by 1.4 points (interval −2.6 to −0.3), so we cannot claim the cost is below 2 points.</p>
+<p class="note">From c4 and c6b. These worlds were selected to be fairly detectable with evenly spread trials, so detection is higher than in the first charts.</p>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px 34px;list-style:none;padding:0}.flow li{border-top:4px solid var(--ink);padding-top:10px;font-size:15.5px;line-height:1.5}.flow b{display:block;font-size:19px}.flow li:not(:last-child) b::after{content:" →"}
+.runs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.runs div{border:2px solid var(--ink);border-radius:8px;padding:10px 12px;font-size:14.5px;line-height:1.4}.runs .r{border:2px dashed var(--red)}.runs b{font-size:19px;display:block}.runs span{display:block;margin-top:4px;font-weight:700}
+</style>
+<section class="band field zh" id="zh-lab">
+<h2>先写下预测，再让程序来挑错</h2>
+<ol class="flow"><li><b>提问</b>查文献，写出互相竞争的假设</li><li><b>冻结</b>预测和判断标准先存档，之后不能改</li><li><b>计算</b>真实运行模拟，以“世界”为统计单位</li><li><b>挑错</b>批评程序重算数字、攻击结论</li><li><b>入库</b>结论连同证据和失败一起保存</li></ol>
+<p>共 11 次正式实验、64 条预先写下的预测：46 条得到支持，14 条被推翻，4 条没有定论。</p>
+<div class="runs" data-runs="zh"></div>
+<div class="two">
+<div class="stackv"><h3>第一次的数字偏大</h3><p>最初测得 −21.5 点。原因之一是我们只挑了均匀分配容易查出错误的世界。去掉这层筛选后约为 −9 点，请以后者为准。</p></div>
+<div class="stackv"><h3>自己设计的检验没有用</h3><p>我们以为一种平滑扫描检验能更好利用覆盖试验，结果没有改善（−2.6 点）。</p></div>
+<div class="stackv"><h3>有一次修订仍未过关</h3><p>c5b 是对 c5 的重做，批评程序仍要求修订：120 个校准单元里有 2 个误报率过低。事后剔除它们，结论不变。</p></div>
+</div>
+</section>
+<section class="band field en" id="en-lab" lang="en">
+<h2>Write the prediction first, then let a program attack it</h2>
+<ol class="flow"><li><b>Ask</b>Read the literature and write competing hypotheses</li><li><b>Freeze</b>File predictions and criteria first; no edits afterwards</li><li><b>Compute</b>Run real simulations, counting worlds as the sample</li><li><b>Attack</b>A critic program recomputes the numbers and challenges the claims</li><li><b>Record</b>Store conclusions with their evidence and failures</li></ol>
+<p>In all, 11 formal runs and 64 predictions written in advance: 46 supported, 14 refuted, 4 inconclusive.</p>
+<div class="runs" data-runs="en"></div>
+<div class="two">
+<div class="stackv"><h3>Our first number was too large</h3><p>The first estimate was −21.5 points, partly because we had chosen worlds where evenly spread trials detect errors easily. Without that selection it is about −9. Use the later figure.</p></div>
+<div class="stackv"><h3>Our own test did not help</h3><p>We expected a smoothed scan test to make better use of the coverage trials. It brought no improvement (−2.6 points).</p></div>
+<div class="stackv"><h3>One revision still did not pass</h3><p>c5b repeated c5, and the critic asked for revision again: 2 of 120 calibration cells had false-alarm rates that were too low. Dropping them afterwards left the result unchanged.</p></div>
+</div>
+</section>
+
+<section class="band zh" id="zh-limits">
+<h2>能相信到什么程度</h2>
+<div class="two">
+<div class="stackv"><h3>有支持，仅限模拟</h3><p>平均而言，EIG 更难发现共同的错误，也带来更多“自信、错误、没有警报”的结论。三种世界筛选方式下方向一致。</p></div>
+<div class="stackv"><h3>仍不确定</h3><p>真实领域里影响有多大。某些类型的错误下差距消失，甚至略微反转。这里只测了“是或否”的结果和每个假设两个参数的情形，没有真人数据。</p></div>
+<div class="stackv"><h3>不是全新的想法</h3><p>已有研究指出，<a href="https://arxiv.org/abs/2611.07529">自适应实验可能掩盖模型误差</a>，<a href="https://www.pnas.org/content/115/8/1854">几个错误模型比较时后验概率也会过度自信</a>。我们没有检索到同样的对照组合，但检索有限，新颖性评估并不完整。</p></div>
+<div class="stackv"><h3>没有独立评审</h3><p>实验、批评程序和本页由同一个 AI（Claude）完成，尚无独立研究者审阅。</p></div>
+</div>
+<h2>接下来值得问的三个问题</h2>
+<div class="two">
+<div class="stackv"><h3>加入“以上都不对”</h3><p>把一个灵活的备选假设放进 EIG，能否比盲目覆盖更有效？</p></div>
+<div class="stackv"><h3>吸收有没有规律</h3><p>自由参数越多、测的条件越少，漏掉的错误是否按可预测的方式增加？</p></div>
+<div class="stackv"><h3>真实数据里有多大</h3><p>用公开的逐次试验数据重放 EIG，会不会掩盖完整数据能看出的问题？</p></div>
+</div>
+</section>
+<section class="band en" id="en-limits" lang="en">
+<h2>How far to trust this</h2>
+<div class="two">
+<div class="stackv"><h3>Supported, in simulation only</h3><p>On average, EIG is worse at noticing a shared error and yields more conclusions that are confident, wrong and unflagged. The direction held under three ways of selecting worlds.</p></div>
+<div class="stackv"><h3>Still uncertain</h3><p>How large this is in real fields. For some kinds of error the gap vanished or slightly reversed. We tested only yes/no outcomes and hypotheses with two parameters each, with no human data.</p></div>
+<div class="stackv"><h3>Not an entirely new idea</h3><p>Earlier work shows that <a href="https://arxiv.org/abs/2611.07529">adaptive experiments can hide model error</a> and that <a href="https://www.pnas.org/content/115/8/1854">comparing several wrong models can produce overconfident probabilities</a>. We did not find the same combination of controls, but our search was limited and the novelty assessment is incomplete.</p></div>
+<div class="stackv"><h3>No independent review</h3><p>One AI (Claude) produced the experiments, the critic program and this page. No independent researcher has reviewed them.</p></div>
+</div>
+<h2>Three questions worth asking next</h2>
+<div class="two">
+<div class="stackv"><h3>Add "none of the above"</h3><p>Would a flexible extra hypothesis inside EIG beat blind coverage?</p></div>
+<div class="stackv"><h3>Is there a law of absorption?</h3><p>With more free parameters and fewer tested conditions, do missed errors grow in a predictable way?</p></div>
+<div class="stackv"><h3>How big is it in real data?</h3><p>If EIG is replayed on public trial-by-trial data, does it hide problems the full data reveal?</p></div>
+</div>
+</section>
+
+<style>
+.run pre{background:var(--bg);border-radius:10px;padding:18px;margin:0}.run button{justify-self:start;border:2px solid var(--ink);background:none;border-radius:99px;min-height:44px;padding:4px 18px}
+</style>
+<section class="band field run" id="run">
+<h2 class="zh" id="zh-run">自己跑一遍</h2><h2 class="en" id="en-run" lang="en">Run it yourself</h2>
+<p class="zh">需要 Python 3.11 以上和 C 编译器，不需要付费接口。代码、数据和记录都在 <a href="https://github.com/StarDataCraft/autonomous-research/tree/main/blind-spot">GitHub 的 blind-spot 文件夹</a>。</p><p class="en" lang="en">You need Python 3.11 or later and a C compiler. No paid services are involved. Code, data and records are in the <a href="https://github.com/StarDataCraft/autonomous-research/tree/main/blind-spot">blind-spot folder on GitHub</a>.</p>
+<pre><code id="cmd">git clone --depth 1 https://github.com/StarDataCraft/autonomous-research
+cd autonomous-research/blind-spot
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.lock && pip install -e '.[test]'
+pytest && prl verify
+prl demo
+prl reproduce c5b</code></pre>
+<button id="copy" type="button"><span class="zh">复制命令</span><span class="en" lang="en">Copy commands</span></button>
+<p class="note zh">在同一台机器的全新环境中重跑了 c3、c5b 和 c6b，数据逐字节一致。其他机器上末位小数可能不同。</p><p class="note en" lang="en">Runs c3, c5b and c6b were repeated in a fresh environment on the same machine and matched byte for byte. Last digits may differ on other machines.</p>
+</section>
+
+<script>
+{
+const $$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement,mounted={};
+/* ---- text for drawn parts ---- */
+const L={zh:{even:'均匀分配',eig:'按信息增益',mix:'信息增益＋25% 覆盖',move:'移动鼓包的位置',again:'换一个团队重做',truth:'真相',rival:'最贴合的假设',trials:'每个条件测了几次',short:'间隔短',long:'间隔长',
+ one:(k,c,a)=>`这个团队八成的试验集中在 <b>${k}</b> 个条件上，对领先假设的把握是 <b>${c}%</b>，检验${a?'<b>发出了警报</b>':'<b>没有警报</b>'}。`,
+ all:(h,s,n)=>`${n} 个团队里，<b>${h}</b> 个发现两个假设都错；<b>${s}</b> 个自信地选了错误假设，且没有警报。`,wait:'正在模拟更多团队……',note:'这是特意挑选的示例世界，差距比平均情况大。平均结果见下一节。',aria:'回忆比例随间隔变化的曲线、最贴合的假设和每个条件的试验次数'},
+en:{even:'Evenly spread',eig:'Information gain',mix:'Gain + 25% coverage',move:'Move the bump',again:'Run another team',truth:'Truth',rival:'Best-fitting hypothesis',trials:'Trials per condition',short:'Short delay',long:'Long delay',
+ one:(k,c,a)=>`This team put 80% of its trials on <b>${k}</b> conditions, is <b>${c}%</b> sure of its leading hypothesis, and the test <b>${a?'raised an alarm':'raised no alarm'}</b>.`,
+ all:(h,s,n)=>`Of ${n} teams, <b>${h}</b> noticed that both hypotheses are wrong; <b>${s}</b> confidently chose a wrong one with no alarm.`,wait:'Simulating more teams…',note:'A hand-picked example world with a larger gap than average. Average results are in the next section.',aria:'Curve of share remembered by delay, the best-fitting hypothesis, and trials per condition'}};
+
+/* ---- charts from recorded results (checked against results/ by tests/test_page.py) ---- */
+const PAIR={zh:[['假设全错时，发现了这一点',31,23],['假设全错时，自信地选了一个，且没有警报',20,36],['有一个假设正确时，选对了它',72,77],['假设全错时，发现了这一点',64,43,52],['有一个假设正确时，选对了它',72,78,77]],
+en:[['All wrong: the team noticed',31,23],['All wrong: confident in one, with no alarm',20,36],['One is right: the team chose it',72,77],['All wrong: the team noticed',64,43,52],['One is right: the team chose it',72,78,77]]};
+$$('[data-pair]').forEach(e=>{const l=e.dataset.pair.slice(0,2),[t,...v]=PAIR[l][e.dataset.pair[2]],n=[L[l].even,L[l].eig,L[l].mix];
+ e.innerHTML=`<h3>${t}</h3>`+v.map((x,i)=>`<div class="bar ${i?'':'even'}"><span>${n[i]}</span><i style="--w:${x}">${x}%</i></div>`).join('')});
+const DIV={zh:['假设可以调参','错误在 EIG 很少测的地方','错误在 EIG 最常测的地方','锁住假设的参数'],en:['Hypotheses can refit','Error where EIG rarely tests','Error where EIG tests most','Parameters locked']};
+$$('[data-div]').forEach(e=>{const t=DIV[e.dataset.div],row=(n,v)=>{const w=Math.abs(v)*.9,a=v<0?80-w:80,s=(v<0?'−':'+')+Math.abs(v);
+  return `<div class="dv"><span>${n}</span><div class="tr"><u class="${v<0?'neg':''}" style="left:${a}%;width:${w}%"></u><em style="${v<-30?`left:calc(${a}% + 8px);color:var(--bg)`:v<0?`right:calc(${100-a}% + 8px)`:`right:calc(20% + 10px)`}">${s}</em></div></div>`};
+ e.innerHTML=`<h3>${t[0]}</h3>${row(t[1],-67.8)}${row(t[2],-10.5)}<h3>${t[3]}</h3>${row(t[1],-73.2)}${row(t[2],13.8)}`});
+const RUNS=[['c1',1,'首次测量','First measurement'],['c2a',0,'去掉筛选','No selection'],['c2b',1,'筛选偏向 EIG','Selection favours EIG'],['c2c',1,'加密网格重做 c2a','c2a, denser grid'],['c3',1,'错误放在哪里','Where the error sits'],['c4',1,'预留覆盖','Coverage reserve'],['c5',0,'锁住参数','Locked parameters'],['c5b',0,'更小误差重做 c5','c5, smaller error'],['c6a',0,'全新领域','New domain'],['c6b',1,'新领域测对策','Remedy, new domain'],['c6c',1,'加密网格重做 c6a','c6a, denser grid']];
+$$('[data-runs]').forEach(e=>{const z=e.dataset.runs=='zh';e.innerHTML=RUNS.map(r=>`<div class="${r[1]?'':'r'}"><b>${r[0]}</b>${z?r[2]:r[3]}<span>${r[1]?(z?'通过':'Accepted'):(z?'要求修订':'Revision required')}</span></div>`).join('')});
+
+/* ---- three-step schematic ---- */
+const ST={zh:[['真相里有个共同的错误','两个假设都是平滑下降的曲线，都没有料到中间的鼓包。','真相','假设'],['试验堆在少数条件上','EIG 反复测它认为最能区分假设的几个点。','','每个点代表多次试验'],['假设微调参数，贴合这些点','在测过的地方几乎看不出偏差，没测的地方错得很远。','没有测，也就看不见']],
+en:[['The truth contains a shared error','Both hypotheses are smooth declines. Neither expects the bump in the middle.','Truth','Hypothesis'],['Trials pile up on a few conditions','EIG keeps testing the points it expects to separate the hypotheses.','','Each dot is many trials'],['The hypothesis refits to those points','Where it was tested, almost no misfit shows. Elsewhere it is far off.','Untested, so unseen']]};
+const T='M20 40 C50 70 62 84 84 86 S140 50 170 58 S230 134 300 146',H1='M20 30 C80 80 160 112 300 130',H2='M20 41 C44 66 62 78 84 86 C130 112 210 138 300 146';
+const dots=[[20,40],[84,86],[300,146]].map(([x,y])=>[0,1,2].map(i=>`<circle cx="${x+(x>200?-1:1)*i*3}" cy="${y-i*3}" r="6" fill="var(--ink)" stroke="var(--bg)"/>`).join('')).join('');
+$$('[data-steps]').forEach(e=>{e.innerHTML=ST[e.dataset.steps].map((s,i)=>`<li><svg viewBox="0 0 320 180" role="img" aria-label="${s[0]}">
+<path d="M12 164H308" stroke="var(--line)" stroke-width="2"/>${i==2?`<path d="M104 40H270V156H104Z" fill="var(--red)" opacity=".16"/>`:''}
+<path d="${T}" fill="none" stroke="var(--red)" stroke-width="3.5"/><path d="${i==2?H2:H1}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 5"/>${i?dots:''}
+${i==0?`<text x="172" y="44" text-anchor="middle">${s[2]}</text><text x="130" y="124" text-anchor="middle">${s[3]}</text>`:i==1?`<text x="306" y="28" text-anchor="end">${s[3]}</text>`:`<text x="187" y="32" text-anchor="middle">${s[2]}</text>`}</svg><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')});
+
+/* ---- live simulation: two rivals on a parameter grid, exact Bayes, 200 yes/no trials ---- */
+const D=20,K=14,tt=[0],P=[],M=[],cl=v=>Math.min(.99,Math.max(.01,v)),geo=(a,b,i)=>a*Math.pow(b/a,i/(K-1));
+for(let i=0;i<19;i++)tt.push(.5*Math.pow(120,i/18));
+for(let m=0;m<2;m++)for(let i=0;i<K;i++)for(let j=0;j<K;j++){const a=.5+.48*i/(K-1),b=m?geo(.003,1,j):geo(.03,1.5,j);P.push(tt.map(t=>cl(m?a*Math.exp(-b*t):a*Math.pow(1+t,-b))));M.push(m)}
+const ent=p=>p<=0||p>=1?0:-(p*Math.log(p)+(1-p)*Math.log(1-p));
+const truthAt=c=>tt.map((t,d)=>{const p=.93*Math.pow(1+t,-.22);return cl(1/(1+Math.exp(-(Math.log(p/(1-p))+2*Math.exp(-(((d-c)/19)**2)/.02)))))});
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+/* alarm = likelihood-ratio misfit above the 95% point of simulated teams for which a hypothesis was right (about 1000 each for even and eig, 500 for mix) */
+const EPS={even:1,eig:0,mix:.25},THR={even:15.15,eig:8.45,mix:16.39};
+function campaign(truth,mode,rnd){const G=P.length,w=new Float64Array(G).fill(1/G),n=Array(D).fill(0),k=Array(D).fill(0);
+ for(let s=0;s<200;s++){let d=0;
+  if(rnd()<EPS[mode]){const lo=Math.min(...n),c=n.map((v,i)=>v===lo?i:-1).filter(i=>i>=0);d=c[Math.floor(rnd()*c.length)]}
+  else{const q=[new Float64Array(D),new Float64Array(D)],W=[0,0];for(let g=0;g<G;g++){const x=w[g],r=P[g],z=q[M[g]];W[M[g]]+=x;for(let j=0;j<D;j++)z[j]+=x*r[j]}
+   let best=-1;for(let j=0;j<D;j++){const u=ent(q[0][j]+q[1][j])-(W[0]?W[0]*ent(q[0][j]/W[0]):0)-(W[1]?W[1]*ent(q[1][j]/W[1]):0);if(u>best){best=u;d=j}}}
+  const y=rnd()<truth[d]?1:0;let z=0;n[d]++;k[d]+=y;for(let g=0;g<G;g++){w[g]*=y?P[g][d]:1-P[g][d];z+=w[g]}for(let g=0;g<G;g++)w[g]/=z}
+ let bl=-1e9,fit=0,pw=0,sat=0;for(let g=0;g<G;g++){let l=0;for(let j=0;j<D;j++)l+=k[j]*Math.log(P[g][j])+(n[j]-k[j])*Math.log(1-P[g][j]);if(l>bl){bl=l;fit=g}if(!M[g])pw+=w[g]}
+ for(let j=0;j<D;j++){const f=n[j]-k[j];if(k[j])sat+=k[j]*Math.log(k[j]/n[j]);if(f)sat+=f*Math.log(f/n[j])}
+ return{n,k,fit,conf:Math.max(pw,1-pw),alarm:sat-bl>THR[mode]}}
+const state={pos:10,mode:'eig',seed:7};let job=0;
+function mount(l){const e=$$(`.sim[data-l=${l}]`)[0],t=L[l];
+ e.innerHTML=`<div class="seg">${['even','eig','mix'].map(m=>`<button type="button" data-m="${m}">${t[m]}</button>`).join('')}</div><svg role="img" aria-label="${t.aria}"></svg><label for="pos-${l}">${t.move}<input id="pos-${l}" type="range" min="2" max="17" step="1"></label><p class="say" aria-live="polite"><span></span><span></span></p><div class="seg"><button type="button" class="again">${t.again}</button></div><small class="note">${t.note}</small>`;
+ const svg=$$('svg',e)[0],inp=$$('input',e)[0],say=$$('.say span',e);
+ function draw(){const W=svg.clientWidth;if(!W)return;const tr=truthAt(state.pos),r=campaign(tr,state.mode,rng(state.seed)),x=i=>48+(W-64)*i/19,y=p=>206-186*p,line=a=>a.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p).toFixed(1)).join('');
+  const mx=Math.max(...r.n,40),bw=Math.max(5,(W-64)/19*.62),fit=P[r.fit],pk=state.pos;
+  svg.innerHTML=[0,.5,1].map(p=>`<path d="M48 ${y(p)}H${W-8}" stroke="var(--line)"/><text x="42" y="${y(p)+4}" text-anchor="end">${p*100}%</text>`).join('')
+  +`<path d="${line(tr)}" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linejoin="round"/><path d="${line(fit)}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 5"/>`
+  +r.n.map((v,i)=>v?`<circle cx="${x(i)}" cy="${y(r.k[i]/v)}" r="${(2+Math.sqrt(v)*.75).toFixed(1)}" fill="var(--ink)" fill-opacity=".75" stroke="var(--bg)"/><rect x="${x(i)-bw/2}" y="${304-64*v/mx}" width="${bw}" height="${64*v/mx}" fill="var(--ink)"/>`:`<circle cx="${x(i)}" cy="301" r="2" fill="var(--soft)"/>`).join('')
+  +`<text x="${x(pk)}" y="${Math.max(13,y(tr[pk])-14)}" text-anchor="middle" style="fill:var(--red);font-weight:700">${t.truth}</text><text x="${W-10}" y="${y(.08)}" text-anchor="end">- - ${t.rival}</text><text x="48" y="230">${t.trials}</text><text x="48" y="324">${t.short}</text><text x="${W-10}" y="324" text-anchor="end">${t.long}</text>`;
+  let c=0,kk=0;for(const v of [...r.n].sort((a,b)=>b-a)){if(c>=160)break;c+=v;kk++}
+  say[0].innerHTML=t.one(kk,Math.min(99,Math.floor(r.conf*100)),r.alarm)}
+ function teams(){const me=++job,N=40,tr=truthAt(state.pos),mode=state.mode;let i=0,h=0,s=0;say[1].textContent=t.wait;
+  const go=()=>{if(me!==job)return;const t0=performance.now();while(i<N&&performance.now()-t0<14){const r=campaign(tr,mode,rng(5000+i*97));h+=r.alarm;s+=!r.alarm&&r.conf>=.95;i++}
+   if(i<N)setTimeout(go,0);else say[1].innerHTML=t.all(h,s,N)};setTimeout(go,120)}
+ function all(){inp.value=state.pos;$$('[data-m]',e).forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===state.mode));draw();teams()}
+ $$('[data-m]',e).forEach(b=>b.addEventListener('click',()=>{state.mode=b.dataset.m;all()}));
+ inp.addEventListener('input',()=>{state.pos=+inp.value;all()});
+ $$('.again',e)[0].addEventListener('click',()=>{state.seed+=1;draw()});
+ const ro=new ResizeObserver(draw);ro.observe(svg);mounted[l]=all;all()}
+
+/* ---- language: #zh / #en, or a section such as #en-why ---- */
+function route(first){const h=location.hash.slice(1),m=/^(zh|en)(-|$)/.exec(h);let l=m?m[1]:root.dataset.l;
+ if(!l){l='zh';try{l=localStorage.getItem('lang')||(/^zh/i.test(navigator.language)?'zh':'en')}catch{}}
+ if(l!=='en')l='zh';root.dataset.l=l;root.lang=l=='zh'?'zh-CN':'en';try{localStorage.setItem('lang',l)}catch{}
+ mounted[l]?first||mounted[l]():mount(l);
+ if(m)(m[2]?document.getElementById(h):document.body)?.scrollIntoView()}
+addEventListener('hashchange',()=>route());route(true);
+document.getElementById('copy').addEventListener('click',async ev=>{const b=ev.currentTarget,o=b.innerHTML;try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent=root.dataset.l=='zh'?'已复制':'Copied'}catch{b.textContent=root.dataset.l=='zh'?'请手动选择复制':'Select the text to copy'}setTimeout(()=>b.innerHTML=o,1800)});
+}
+</script>
+</body>
+</html>

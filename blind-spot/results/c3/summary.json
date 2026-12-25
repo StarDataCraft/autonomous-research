@@ -1,0 +1,145 @@
+{
+ "id": "c3",
+ "predictions": [
+  {
+   "id": "M1",
+   "hypothesis": "location",
+   "metric": "detect",
+   "a": "eig_model",
+   "b": "balanced",
+   "kinds": [
+    "blind"
+   ],
+   "direction": "less",
+   "sesoi": 0.1,
+   "primary": true,
+   "T": 200,
+   "level": 0.9875,
+   "est": -0.6775,
+   "lo": -0.7161666666666666,
+   "hi": -0.6355411458333333,
+   "mean_a": 0.13766666666666666,
+   "mean_b": 0.8151666666666666,
+   "n_worlds": 60,
+   "verdict": "supported"
+  },
+  {
+   "id": "M2",
+   "hypothesis": "location",
+   "metric": "detect",
+   "a": "eig_model",
+   "b": "balanced",
+   "kinds": [
+    "hot"
+   ],
+   "direction": "greater",
+   "sesoi": 0.05,
+   "primary": true,
+   "T": 200,
+   "level": 0.9875,
+   "est": -0.10525000000000001,
+   "lo": -0.19475000000000003,
+   "hi": -0.022205729166666518,
+   "mean_a": 0.7215833333333332,
+   "mean_b": 0.8268333333333334,
+   "n_worlds": 60,
+   "verdict": "refuted"
+  },
+  {
+   "id": "M3",
+   "hypothesis": "adaptivity",
+   "metric": "detect",
+   "a": "eig_model",
+   "b": "yoked",
+   "kinds": null,
+   "direction": "less",
+   "sesoi": 0.05,
+   "primary": true,
+   "T": 200,
+   "level": 0.9875,
+   "est": -0.011250000000000003,
+   "lo": -0.02152109375000001,
+   "hi": -0.0016249999999999995,
+   "mean_a": 0.429625,
+   "mean_b": 0.440875,
+   "n_worlds": 120,
+   "verdict": "refuted"
+  },
+  {
+   "id": "M4",
+   "hypothesis": "location",
+   "metric": "detect",
+   "a": "eig_model",
+   "b": "yoked",
+   "kinds": null,
+   "direction": "equivalent",
+   "sesoi": 0.05,
+   "primary": true,
+   "T": 200,
+   "level": 0.9875,
+   "est": -0.011250000000000003,
+   "lo": -0.02152109375000001,
+   "hi": -0.0016249999999999995,
+   "mean_a": 0.429625,
+   "mean_b": 0.440875,
+   "n_worlds": 120,
+   "verdict": "supported"
+  },
+  {
+   "id": "M5",
+   "hypothesis": "location",
+   "metric": "silent_false_conf",
+   "a": "eig_model",
+   "b": "balanced",
+   "kinds": [
+    "blind"
+   ],
+   "direction": "greater",
+   "sesoi": 0.1,
+   "primary": false,
+   "T": 200,
+   "level": 0.95,
+   "est": 0.27166666666666667,
+   "lo": 0.21333125000000003,
+   "hi": 0.32975000000000004,
+   "mean_a": 0.34091666666666665,
+   "mean_b": 0.06925000000000002,
+   "n_worlds": 60,
+   "verdict": "supported"
+  },
+  {
+   "id": "M6",
+   "hypothesis": "location",
+   "metric": "silent_false_conf",
+   "a": "eig_model",
+   "b": "balanced",
+   "kinds": [
+    "hot"
+   ],
+   "direction": "less",
+   "sesoi": 0.05,
+   "primary": false,
+   "T": 200,
+   "level": 0.95,
+   "est": 0.08083333333333333,
+   "lo": 0.02708125000000002,
+   "hi": 0.1415,
+   "mean_a": 0.15875,
+   "mean_b": 0.07791666666666666,
+   "n_worlds": 60,
+   "verdict": "refuted"
+  }
+ ],
+ "mechanism": {
+  "exposure": {
+   "rho": 0.8832324862827218,
+   "lo": 0.8366053841717626,
+   "hi": 0.9168077602429783
+  },
+  "designs_used": {
+   "rho": 0.5008130205036856,
+   "lo": 0.3464615707369953,
+   "hi": 0.6339965122151829
+  }
+ }
+}

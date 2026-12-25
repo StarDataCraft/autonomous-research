@@ -1,0 +1,78 @@
+id = "c6c"
+title = "Cycle 6c revision of 6a with a denser rival grid"
+question = "Do the deficit and silent false confidence replicate in delay discounting without selecting detectable worlds?"
+notes = "Written after c6a, in answer to the critic's major grid objection. New seed and worlds, 48x48 grid. Predictions unchanged except that the yoked comparison is dropped to save compute. The domain is therefore no longer untouched, but c6a supplied the first look."
+seed = 20261309
+grid = 48
+domains = ["discounting"]
+T = 200
+checkpoints = [50, 100, 200]
+campaigns = 200
+null_campaigns = 10000
+worlds_per_kind = 24
+misfit_band = [0.005, 0.7]
+policies = [
+  { name = "balanced", base = "balanced" },
+  { name = "eig_model", base = "eig_model" },
+]
+
+[[hypotheses]]
+id = "generalises"
+statement = "The detection deficit, the silent false confidence and the partial repair hold in an unseen domain."
+assumptions = ["Discounting shares the structure of few-parameter rivals over an ordered design space"]
+falsified_if = "Any primary prediction is refuted"
+confounders = ["One domain cannot establish generality"]
+
+[[hypotheses]]
+id = "domain_specific"
+statement = "The effects depend on one-dimensional monotone response curves."
+assumptions = ["Two design factors change what rivals can absorb"]
+falsified_if = "All primary predictions are supported"
+confounders = ["Same as generalises"]
+
+[[predictions]]
+id = "G1"
+hypothesis = "generalises"
+metric = "detect"
+a = "eig_model"
+b = "balanced"
+direction = "less"
+sesoi = 0.05
+primary = true
+
+[[predictions]]
+id = "G2"
+hypothesis = "generalises"
+metric = "silent_false_conf"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.05
+primary = true
+
+[[predictions]]
+id = "G4"
+hypothesis = "generalises"
+metric = "detect_oracle"
+a = "eig_model"
+b = "balanced"
+direction = "less"
+sesoi = 0.05
+
+[[predictions]]
+id = "G5"
+hypothesis = "generalises"
+metric = "false_conf"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.05
+
+[[predictions]]
+id = "G6"
+hypothesis = "generalises"
+metric = "correct"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.02

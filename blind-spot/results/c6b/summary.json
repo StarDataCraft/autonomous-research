@@ -1,0 +1,122 @@
+{
+ "id": "c6b",
+ "predictions": [
+  {
+   "id": "H1",
+   "hypothesis": "generalises",
+   "metric": "detect",
+   "a": "mix25",
+   "b": "eig_model",
+   "kinds": null,
+   "direction": "greater",
+   "sesoi": 0.05,
+   "primary": true,
+   "T": 200,
+   "level": 0.975,
+   "est": 0.09263888888888888,
+   "lo": 0.035483506944444465,
+   "hi": 0.14909809027777782,
+   "mean_a": 0.4217361111111111,
+   "mean_b": 0.3290972222222222,
+   "n_worlds": 72,
+   "verdict": "supported"
+  },
+  {
+   "id": "H2",
+   "hypothesis": "generalises",
+   "metric": "correct",
+   "a": "mix25",
+   "b": "eig_model",
+   "kinds": null,
+   "direction": "equivalent",
+   "sesoi": 0.02,
+   "primary": true,
+   "T": 200,
+   "level": 0.975,
+   "est": -0.014499999999999957,
+   "lo": -0.026034029110513147,
+   "hi": -0.0029659708894867673,
+   "mean_a": 0.8356,
+   "mean_b": 0.8501,
+   "n_worlds": null,
+   "verdict": "inconclusive"
+  },
+  {
+   "id": "H3",
+   "hypothesis": "generalises",
+   "metric": "detect",
+   "a": "eig_model",
+   "b": "balanced",
+   "kinds": null,
+   "direction": "less",
+   "sesoi": 0.05,
+   "primary": false,
+   "T": 200,
+   "level": 0.95,
+   "est": -0.3502777777777778,
+   "lo": -0.4136840277777777,
+   "hi": -0.2838194444444444,
+   "mean_a": 0.3290972222222222,
+   "mean_b": 0.6793749999999998,
+   "n_worlds": 72,
+   "verdict": "supported"
+  },
+  {
+   "id": "H4",
+   "hypothesis": "generalises",
+   "metric": "silent_false_conf",
+   "a": "mix25",
+   "b": "eig_model",
+   "kinds": null,
+   "direction": "less",
+   "sesoi": 0.02,
+   "primary": false,
+   "T": 200,
+   "level": 0.95,
+   "est": -0.09020833333333333,
+   "lo": -0.13166666666666668,
+   "hi": -0.048609375000000024,
+   "mean_a": 0.3526388888888889,
+   "mean_b": 0.44284722222222217,
+   "n_worlds": 72,
+   "verdict": "supported"
+  },
+  {
+   "id": "H5",
+   "hypothesis": "generalises",
+   "metric": "correct",
+   "a": "mix25",
+   "b": "balanced",
+   "kinds": null,
+   "direction": "greater",
+   "sesoi": 0.02,
+   "primary": false,
+   "T": 200,
+   "level": 0.95,
+   "est": 0.08210000000000006,
+   "lo": 0.07095901594237114,
+   "hi": 0.09324098405762898,
+   "mean_a": 0.8356,
+   "mean_b": 0.7535,
+   "n_worlds": null,
+   "verdict": "supported"
+  }
+ ],
+ "mechanism": {
+  "exposure": {
+   "rho": 0.7821045621074563,
+   "lo": 0.7069914875960007,
+   "hi": 0.8414104767107767
+  },
+  "misfit_uniform": {
+   "rho": 0.29412658010965176,
+   "lo": 0.13974193292254045,
+   "hi": 0.4319680485765922
+  },
+  "designs_used": {
+   "rho": 0.48600320638058625,
+   "lo": 0.39367163838726377,
+   "hi": 0.5771610361656316
+  }
+ }
+}

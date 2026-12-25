@@ -1,0 +1,89 @@
+id = "c2c"
+title = "Cycle 2 revision: selection-free audit with a denser rival grid"
+question = "Is the detection deficit of rival-discriminating EIG an artefact of having selected worlds that are detectable under uniform sampling?"
+notes = "Written after c2a, in answer to the critic's major objection that some c2a worlds sat in gaps of the 20x20 rival grid. New seed and worlds; 32x32 grid; minimum misfit raised from 0.002 to 0.005. Predictions unchanged from c2a."
+seed = 20261305
+grid = 32
+domains = ["retention", "psychometric", "dose_response"]
+T = 200
+checkpoints = [50, 100, 200]
+campaigns = 200
+null_campaigns = 5000
+worlds_per_kind = 16
+misfit_band = [0.005, 0.7]
+selection = "uniform"
+policies = [
+  { name = "balanced", base = "balanced" },
+  { name = "eig_model", base = "eig_model" },
+]
+
+[[hypotheses]]
+id = "general"
+statement = "The deficit is a property of the design policy and persists without the selection used in cycle 1."
+assumptions = ["World generator covers relevant departures"]
+falsified_if = "The deficit is smaller than 5 points without selection"
+confounders = ["Unselected worlds include trivially easy and impossible ones, which dilute any difference"]
+
+[[hypotheses]]
+id = "artefact"
+statement = "Selecting worlds by uniform misfit manufactured the deficit."
+assumptions = ["Regression to the mean after selection explains the gap"]
+falsified_if = "The deficit is at least 5 points without selection"
+confounders = ["Selection on EIG exposure has the mirror-image bias"]
+
+[[predictions]]
+id = "A1"
+hypothesis = "general"
+metric = "detect"
+a = "eig_model"
+b = "balanced"
+direction = "less"
+sesoi = 0.05
+primary = true
+
+[[predictions]]
+id = "A2"
+hypothesis = "artefact"
+metric = "detect"
+a = "eig_model"
+b = "balanced"
+direction = "equivalent"
+sesoi = 0.05
+primary = true
+
+[[predictions]]
+id = "A3"
+hypothesis = "general"
+metric = "silent_false_conf"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.05
+primary = true
+
+[[predictions]]
+id = "A4"
+hypothesis = "artefact"
+metric = "detect"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.05
+
+[[predictions]]
+id = "A5"
+hypothesis = "general"
+metric = "detect_oracle"
+a = "eig_model"
+b = "balanced"
+direction = "less"
+sesoi = 0.05
+
+[[predictions]]
+id = "A6"
+hypothesis = "general"
+metric = "false_conf"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.05

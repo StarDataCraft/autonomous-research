@@ -1,0 +1,142 @@
+{
+ "run": "c4",
+ "verdict": "ACCEPT",
+ "n_checks": 19,
+ "n_failed": 1,
+ "checks": [
+  {
+   "check": "preregistration",
+   "challenge": "Were predictions changed after seeing data?",
+   "severity": "critical",
+   "passed": true,
+   "detail": "config hash matches a preregistration logged before the result"
+  },
+  {
+   "check": "seed_reuse",
+   "challenge": "Is this 'new' data actually old data?",
+   "severity": "major",
+   "passed": true,
+   "detail": "seed is unique"
+  },
+  {
+   "check": "literature",
+   "challenge": "Is novelty claimed without looking?",
+   "severity": "major",
+   "passed": true,
+   "detail": "literature records exist; see each finding for its novelty statement"
+  },
+  {
+   "check": "recomputation",
+   "challenge": "Do the reported numbers follow from the stored data?",
+   "severity": "critical",
+   "passed": true,
+   "detail": "largest discrepancy 0"
+  },
+  {
+   "check": "independent_implementation",
+   "challenge": "Is the result a bug in the simulator?",
+   "severity": "critical",
+   "passed": true,
+   "detail": "36 campaigns re-derived in log space: max error 3e-13, wrong design choices 0"
+  },
+  {
+   "check": "test_size",
+   "challenge": "Is a high detection rate just a leaky test?",
+   "severity": "major",
+   "passed": true,
+   "detail": "false-alarm rate on fresh in-class data spans 0.039-0.064 (nominal 0.05; highest psychometric/mix10/size)"
+  },
+  {
+   "check": "conditional_size",
+   "challenge": "Does the test leak in some corner of the null?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "worst null cell 0.132 (psychometric/mix25); average-case, not worst-case, calibration"
+  },
+  {
+   "check": "grid_artefact",
+   "challenge": "Would a finer parameter grid contain the truth after all?",
+   "severity": "major",
+   "passed": true,
+   "detail": "misfit retained with a 9x denser grid: median 1.00, minimum 0.97"
+  },
+  {
+   "check": "sample_unit",
+   "challenge": "Is the sample size inflated by counting campaigns?",
+   "severity": "major",
+   "passed": true,
+   "detail": "inference is over 144 worlds, not campaigns"
+  },
+  {
+   "check": "R1:split_half",
+   "challenge": "Does it replicate in disjoint halves of the worlds?",
+   "severity": "major",
+   "passed": true,
+   "detail": "halves +0.079, +0.102"
+  },
+  {
+   "check": "R1:heterogeneity",
+   "challenge": "Is an average hiding a reversal in some subgroup?",
+   "severity": "minor",
+   "passed": false,
+   "detail": "dose_response +0.051, psychometric +0.160, retention +0.062, bump +0.159, foreign -0.053, smooth +0.167"
+  },
+  {
+   "check": "R1:prevalence",
+   "challenge": "Do a few extreme worlds drive the mean?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "direction holds in 60% of worlds"
+  },
+  {
+   "check": "R1:detector_dependence",
+   "challenge": "Is this about the design, or about one particular test?",
+   "severity": "major",
+   "passed": true,
+   "detail": "detect_bf +0.057, detect_oracle +0.166"
+  },
+  {
+   "check": "R1:floor_ceiling",
+   "challenge": "Could a floor or ceiling fake or mask the effect?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "comparison policy at 0.432"
+  },
+  {
+   "check": "R1:budget_sensitivity",
+   "challenge": "Does it depend on the chosen number of trials?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "T=50 +0.018, T=100 +0.066"
+  },
+  {
+   "check": "R4:split_half",
+   "challenge": "Does it replicate in disjoint halves of the worlds?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "halves +0.148, +0.184"
+  },
+  {
+   "check": "R4:heterogeneity",
+   "challenge": "Is an average hiding a reversal in some subgroup?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "dose_response +0.072, psychometric +0.180, retention +0.246, bump +0.223, foreign +0.051, smooth +0.225"
+  },
+  {
+   "check": "R4:prevalence",
+   "challenge": "Do a few extreme worlds drive the mean?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "direction holds in 83% of worlds"
+  },
+  {
+   "check": "R4:budget_sensitivity",
+   "challenge": "Does it depend on the chosen number of trials?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "T=50 +0.024, T=100 +0.074"
+  }
+ ],
+ "kind": "rule-based critic; same author as the experiment, separate code path"
+}

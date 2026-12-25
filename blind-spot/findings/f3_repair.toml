@@ -1,0 +1,12 @@
+title = "Reserving a quarter of trials for even coverage is useful but only partial insurance"
+epistemic = "simulation"
+runs = ["c4", "c6b"]
+novelty = "Low. Mixing exploration into adaptive designs, including balanced coverage, is established; arXiv 2611.07529 found random mixing less effective than targeted falsification in its setting."
+discovered = "Giving 25% of trials to the least-sampled conditions raised detection by {{c4.R1.est:+.1fpp}} points over pure EIG ({{c4.R1.mean_b:.0fpp}}% to {{c4.R1.mean_a:.0fpp}}%) in development domains and by {{c6b.H1.est:+.1fpp}} points in the held-out domain. Evenly spread trials remained clearly better at detection ({{c6b.H3.mean_b:.0fpp}}% in the held-out domain)."
+why_it_matters = "Most of the advantage at picking the right rival was kept: {{c4.R3.est:+.1fpp}} points over even sampling in development and {{c6b.H5.est:+.1fpp}} in the held-out domain."
+strongest_evidence = "The detection gain was pre-registered and replicated with new worlds in an unseen domain."
+strongest_counterargument = "It is not free or complete. In the held-out domain accuracy changed by {{c6b.H2.est:+.1fpp}} points [{{c6b.H2.lo:+.1fpp}}, {{c6b.H2.hi:+.1fpp}}] relative to pure EIG, so we could not establish a loss below 2 points. A focused scan test that we expected to improve on this showed no benefit ({{c4.R2.est:+.1fpp}} points)."
+uncertain = "The best reserve size, and whether reserving trials for a deliberately different kind of hypothesis would work better than blind coverage."
+demo = "prl critique c4"
+scope_limits = ["the reserve is aimed by a nonparametric rival instead of even coverage"]
+questions = ["Why can extra coverage add information yet help an ordinary goodness-of-fit test only modestly?", "What does 'inconclusive' mean for prediction H2, and what data would settle it?", "When would you choose evenly spread trials over EIG with a reserve?"]

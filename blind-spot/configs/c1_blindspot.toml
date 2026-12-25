@@ -1,0 +1,114 @@
+id = "c1"
+title = "Cycle 1: does rival-discriminating information gain hide that all rivals are wrong?"
+question = "When every rival hypothesis is wrong, does choosing experiments by expected information gain about which rival is right make that error harder or easier to detect?"
+notes = "An engineering pilot (retention only, seed 1, 24 worlds x 100 campaigns) was seen before this file was frozen; it showed lower detection for eig_model. Pilot data are not used as evidence. All worlds, nulls and campaigns here use a new seed."
+seed = 20261224
+domains = ["retention", "psychometric", "dose_response"]
+T = 200
+checkpoints = [50, 100, 200]
+campaigns = 200
+null_campaigns = 5000
+worlds_per_kind = 16
+misfit_band = [0.025, 0.1]
+policies = [
+  { name = "balanced", base = "balanced" },
+  { name = "random", base = "random" },
+  { name = "eig_model", base = "eig_model" },
+  { name = "eig_total", base = "eig_total" },
+]
+
+[[hypotheses]]
+id = "blinding"
+statement = "Discriminating rivals samples where rivals disagree, so shared errors stay unobserved and misfit detection falls."
+assumptions = ["Errors shared by all rivals are not concentrated where rivals disagree", "Trial budget is fixed"]
+falsified_if = "Detection under eig_model is not at least 5 points below balanced sampling"
+confounders = ["Fewer sampled conditions change the degrees of freedom of the misfit test", "Misfit band is defined under uniform sampling, which favours balanced designs"]
+
+[[hypotheses]]
+id = "spotlight"
+statement = "Where rivals disagree is where at least one is wrong, so concentrating there exposes the misfit of all and detection rises."
+assumptions = ["Replication at diagnostic conditions raises power more than lost coverage lowers it"]
+falsified_if = "Detection under eig_model is not at least 5 points above balanced sampling"
+confounders = ["Same as blinding"]
+
+[[hypotheses]]
+id = "neutral"
+statement = "Lost coverage and gained replication roughly cancel."
+assumptions = ["Misfit location is unrelated to rival disagreement"]
+falsified_if = "The interval for the detection difference lies outside +/- 5 points"
+confounders = ["Heterogeneous effects can average to zero"]
+
+[[predictions]]
+id = "P1"
+hypothesis = "blinding"
+metric = "detect"
+a = "eig_model"
+b = "balanced"
+direction = "less"
+sesoi = 0.05
+primary = true
+
+[[predictions]]
+id = "P2"
+hypothesis = "spotlight"
+metric = "detect"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.05
+primary = true
+
+[[predictions]]
+id = "P3"
+hypothesis = "blinding"
+metric = "silent_false_conf"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.05
+primary = true
+
+[[predictions]]
+id = "S1"
+hypothesis = "blinding"
+metric = "detect_oracle"
+a = "eig_model"
+b = "balanced"
+direction = "less"
+sesoi = 0.05
+
+[[predictions]]
+id = "S2"
+hypothesis = "blinding"
+metric = "detect"
+a = "eig_total"
+b = "balanced"
+direction = "less"
+sesoi = 0.05
+
+[[predictions]]
+id = "S3"
+hypothesis = "blinding"
+metric = "rmse"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.01
+
+[[predictions]]
+id = "S4"
+hypothesis = "blinding"
+metric = "false_conf"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.05
+
+[[predictions]]
+id = "C1"
+hypothesis = "spotlight"
+metric = "correct"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.02

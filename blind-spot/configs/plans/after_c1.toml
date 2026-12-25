@@ -1,0 +1,47 @@
+# Priors and outcome likelihoods are the assistant's judgements after cycle 1.
+# Cost unit: about one run of compute plus one unit of implementation effort.
+[prior]
+blinding_is_general = 0.45
+selection_artefact = 0.30
+adaptivity_artefact = 0.10
+none_of_the_above = 0.15
+
+[[experiments]]
+id = "selection_audit"
+title = "Repeat cycle 1 with worlds not selected for uniform detectability, and with selection favouring EIG"
+cost = 1.0
+outcomes = ["deficit persists", "deficit vanishes", "sign reverses"]
+[experiments.likelihood]
+blinding_is_general = [0.85, 0.10, 0.05]
+selection_artefact = [0.10, 0.50, 0.40]
+adaptivity_artefact = [0.70, 0.20, 0.10]
+
+[[experiments]]
+id = "mechanism"
+title = "Yoked allocations plus matched-misfit bumps placed in hot versus blind regions"
+cost = 1.5
+outcomes = ["location decides", "adaptivity decides", "neither"]
+[experiments.likelihood]
+blinding_is_general = [0.80, 0.05, 0.15]
+selection_artefact = [0.60, 0.10, 0.30]
+adaptivity_artefact = [0.10, 0.80, 0.10]
+
+[[experiments]]
+id = "repair"
+title = "Reserve a coverage budget and test for misfit with a focused statistic"
+cost = 1.5
+outcomes = ["repairs", "partial", "fails"]
+[experiments.likelihood]
+blinding_is_general = [0.45, 0.40, 0.15]
+selection_artefact = [0.20, 0.40, 0.40]
+adaptivity_artefact = [0.30, 0.40, 0.30]
+
+[[experiments]]
+id = "more_seeds"
+title = "Repeat cycle 1 unchanged with new seeds"
+cost = 0.5
+outcomes = ["same", "different"]
+[experiments.likelihood]
+blinding_is_general = [0.98, 0.02]
+selection_artefact = [0.97, 0.03]
+adaptivity_artefact = [0.97, 0.03]

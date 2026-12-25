@@ -1,0 +1,32 @@
+# After c4 the average deficit is established in simulation; the open question is why hot errors stay hidden.
+[prior]
+refit_absorption = 0.55
+coverage_only = 0.25
+none_of_the_above = 0.20
+
+[[experiments]]
+id = "locked_rivals"
+title = "Lock rival parameters and repeat the hot/blind placement"
+cost = 0.5
+outcomes = ["hot advantage appears", "no hot advantage"]
+[experiments.likelihood]
+refit_absorption = [0.85, 0.15]
+coverage_only = [0.15, 0.85]
+
+[[experiments]]
+id = "held_out_domain"
+title = "Replicate deficit and repair in an unseen two-dimensional domain"
+cost = 0.5
+outcomes = ["replicates", "partly", "fails"]
+[experiments.likelihood]
+refit_absorption = [0.60, 0.30, 0.10]
+coverage_only = [0.55, 0.30, 0.15]
+
+[[experiments]]
+id = "tune_scan"
+title = "Tune the scan statistic until it beats the omnibus test"
+cost = 1.0
+outcomes = ["improves", "does not"]
+[experiments.likelihood]
+refit_absorption = [0.5, 0.5]
+coverage_only = [0.5, 0.5]

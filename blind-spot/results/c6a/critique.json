@@ -1,0 +1,205 @@
+{
+ "run": "c6a",
+ "verdict": "REVISE",
+ "n_checks": 28,
+ "n_failed": 1,
+ "checks": [
+  {
+   "check": "preregistration",
+   "challenge": "Were predictions changed after seeing data?",
+   "severity": "critical",
+   "passed": true,
+   "detail": "config hash matches a preregistration logged before the result"
+  },
+  {
+   "check": "seed_reuse",
+   "challenge": "Is this 'new' data actually old data?",
+   "severity": "major",
+   "passed": true,
+   "detail": "seed is unique"
+  },
+  {
+   "check": "literature",
+   "challenge": "Is novelty claimed without looking?",
+   "severity": "major",
+   "passed": true,
+   "detail": "literature records exist; see each finding for its novelty statement"
+  },
+  {
+   "check": "recomputation",
+   "challenge": "Do the reported numbers follow from the stored data?",
+   "severity": "critical",
+   "passed": true,
+   "detail": "largest discrepancy 0"
+  },
+  {
+   "check": "independent_implementation",
+   "challenge": "Is the result a bug in the simulator?",
+   "severity": "critical",
+   "passed": true,
+   "detail": "24 campaigns re-derived in log space: max error 3e-13, wrong design choices 0"
+  },
+  {
+   "check": "test_size",
+   "challenge": "Is a high detection rate just a leaky test?",
+   "severity": "major",
+   "passed": true,
+   "detail": "false-alarm rate on fresh in-class data spans 0.045-0.051 (nominal 0.05; highest discounting/mix25/size)"
+  },
+  {
+   "check": "conditional_size",
+   "challenge": "Does the test leak in some corner of the null?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "worst null cell 0.107 (discounting/yoked); average-case, not worst-case, calibration"
+  },
+  {
+   "check": "grid_artefact",
+   "challenge": "Would a finer parameter grid contain the truth after all?",
+   "severity": "major",
+   "passed": false,
+   "detail": "misfit retained with a 9x denser grid: median 0.99, minimum 0.30"
+  },
+  {
+   "check": "sample_unit",
+   "challenge": "Is the sample size inflated by counting campaigns?",
+   "severity": "major",
+   "passed": true,
+   "detail": "inference is over 72 worlds, not campaigns"
+  },
+  {
+   "check": "G1:split_half",
+   "challenge": "Does it replicate in disjoint halves of the worlds?",
+   "severity": "major",
+   "passed": true,
+   "detail": "halves -0.104, -0.235"
+  },
+  {
+   "check": "G1:heterogeneity",
+   "challenge": "Is an average hiding a reversal in some subgroup?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "discounting -0.170, bump -0.054, foreign -0.340, smooth -0.115"
+  },
+  {
+   "check": "G1:prevalence",
+   "challenge": "Do a few extreme worlds drive the mean?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "direction holds in 79% of worlds"
+  },
+  {
+   "check": "G1:detector_dependence",
+   "challenge": "Is this about the design, or about one particular test?",
+   "severity": "major",
+   "passed": true,
+   "detail": "detect_bf -0.164, detect_oracle -0.257"
+  },
+  {
+   "check": "G1:floor_ceiling",
+   "challenge": "Could a floor or ceiling fake or mask the effect?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "comparison policy at 0.442"
+  },
+  {
+   "check": "G1:budget_sensitivity",
+   "challenge": "Does it depend on the chosen number of trials?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "T=50 -0.034, T=100 -0.097"
+  },
+  {
+   "check": "G2:split_half",
+   "challenge": "Does it replicate in disjoint halves of the worlds?",
+   "severity": "major",
+   "passed": true,
+   "detail": "halves +0.147, +0.259"
+  },
+  {
+   "check": "G2:heterogeneity",
+   "challenge": "Is an average hiding a reversal in some subgroup?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "discounting +0.203, bump +0.060, foreign +0.439, smooth +0.110"
+  },
+  {
+   "check": "G2:prevalence",
+   "challenge": "Do a few extreme worlds drive the mean?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "direction holds in 85% of worlds"
+  },
+  {
+   "check": "G2:floor_ceiling",
+   "challenge": "Could a floor or ceiling fake or mask the effect?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "comparison policy at 0.147"
+  },
+  {
+   "check": "G2:budget_sensitivity",
+   "challenge": "Does it depend on the chosen number of trials?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "T=50 +0.254, T=100 +0.241"
+  },
+  {
+   "check": "G4:split_half",
+   "challenge": "Does it replicate in disjoint halves of the worlds?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "halves -0.237, -0.277"
+  },
+  {
+   "check": "G4:heterogeneity",
+   "challenge": "Is an average hiding a reversal in some subgroup?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "discounting -0.257, bump -0.150, foreign -0.385, smooth -0.237"
+  },
+  {
+   "check": "G4:prevalence",
+   "challenge": "Do a few extreme worlds drive the mean?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "direction holds in 82% of worlds"
+  },
+  {
+   "check": "G4:budget_sensitivity",
+   "challenge": "Does it depend on the chosen number of trials?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "T=50 -0.143, T=100 -0.219"
+  },
+  {
+   "check": "G5:split_half",
+   "challenge": "Does it replicate in disjoint halves of the worlds?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "halves +0.237, +0.243"
+  },
+  {
+   "check": "G5:heterogeneity",
+   "challenge": "Is an average hiding a reversal in some subgroup?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "discounting +0.240, bump +0.162, foreign +0.324, smooth +0.234"
+  },
+  {
+   "check": "G5:prevalence",
+   "challenge": "Do a few extreme worlds drive the mean?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "direction holds in 93% of worlds"
+  },
+  {
+   "check": "G5:budget_sensitivity",
+   "challenge": "Does it depend on the chosen number of trials?",
+   "severity": "minor",
+   "passed": true,
+   "detail": "T=50 +0.272, T=100 +0.269"
+  }
+ ],
+ "kind": "rule-based critic; same author as the experiment, separate code path"
+}

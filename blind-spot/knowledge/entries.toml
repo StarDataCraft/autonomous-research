@@ -1,0 +1,153 @@
+[[record]]
+id = "literature:hide-model-error-2026"
+type = "literature"
+title = "Adaptive Experimentation Can Hide Model Error: Detection Limits and Falsification Budget (arXiv 2611.07529, preprint)"
+epistemic = "fact"
+[record.body]
+url = "https://arxiv.org/abs/2611.07529"
+read = "Full text through a summarising reader, not line by line"
+summary = "Power to detect misfit is bounded by the KL misfit along the designs a policy samples. Greedy parameter-EIG detected almost nothing, while designs that discriminate the working model from an expansion containing the truth detected well."
+overlap = "Exposure bound, estimation-EIG blinding, random mixing versus targeted falsification, and balanced coverage as an override are prior art. Its class-discrimination arm mostly has the truth inside the alternative; no yoked control was located."
+
+[[record]]
+id = "literature:sloman-2022"
+type = "literature"
+title = "Characterizing the robustness of Bayesian adaptive experimental designs to active learning bias (arXiv 2205.13698)"
+epistemic = "fact"
+[record.body]
+url = "https://arxiv.org/abs/2205.13698"
+read = "Summary of full text"
+summary = "Misspecification makes adaptively collected data generalise worse; severity grows with misspecification. One model class at a time; misfit detection not measured."
+
+[[record]]
+id = "literature:yang-zhu-2018"
+type = "literature"
+title = "Bayesian selection of misspecified models is overconfident (PNAS 115:1854)"
+epistemic = "fact"
+[record.body]
+url = "https://www.pnas.org/content/115/8/1854"
+read = "Abstract and excerpts"
+summary = "When all compared models are wrong, posterior model probabilities can polarise toward one of them. Experimental design is not varied."
+
+[[record]]
+id = "literature:atkinson-1978"
+type = "literature"
+title = "Atkinson (1978) on posterior model probabilities in discrimination designs, as cited in Chem. Eng. Sci. 63 (2008) 2408"
+epistemic = "fact"
+[record.body]
+url = "https://www.sciencedirect.com/science/article/abs/pii/S0009250908000584"
+read = "Secondary citation only"
+summary = "Model probabilities may select one model even when all models are bad. The basic warning is almost fifty years old."
+
+[[record]]
+id = "literature:edi-2023"
+type = "literature"
+title = "Metrics for Bayesian Optimal Experiment Design under Model Misspecification (arXiv 2304.07949)"
+epistemic = "fact"
+[record.body]
+url = "https://arxiv.org/abs/2304.07949"
+read = "Abstract and excerpts"
+summary = "Defines Expected Discriminatory Information, a criterion for how well a design can reveal model discrepancy."
+
+[[record]]
+id = "literature:saturated-designs"
+type = "literature"
+title = "Minimally supported optimal designs cannot test lack of fit (e.g. Li and Raghavarao, JSM 2012; Li et al., Commun. Stat.)"
+epistemic = "fact"
+[record.body]
+url = "https://core.ac.uk/download/155271781.pdf"
+read = "Excerpts"
+summary = "Optimal designs often use as many distinct conditions as model parameters, leaving nothing to test lack of fit; at least one extra condition is needed."
+
+[[record]]
+id = "failed:hot-reversal"
+type = "failed_approach"
+title = "Errors in heavily sampled regions were expected to favour EIG"
+epistemic = "simulation"
+refs = ["result:c3"]
+[record.body]
+summary = "Prediction M2 (at least +5 points) was refuted: the difference was about -10 points. It led to the refitting hypothesis tested in c5."
+
+[[record]]
+id = "failed:scan-test"
+type = "failed_approach"
+title = "A smoothed scan statistic did not rescue the coverage reserve"
+epistemic = "simulation"
+refs = ["result:c4"]
+[record.body]
+summary = "Predictions R2, R5, R9 and R10 were refuted. The pilot impression that ordinary tests waste the added information was also wrong on average. Tuning the scan until it wins was rejected by the planner as uninformative."
+
+[[record]]
+id = "failed:selection"
+type = "failed_approach"
+title = "Selecting worlds by misfit under even sampling exaggerated the first estimate"
+epistemic = "simulation"
+refs = ["result:c1", "result:c2c"]
+[record.body]
+summary = "The deficit was about 21 points with this selection and about 7 to 9 without it. Use c2c and c6c, not c1, for effect size."
+
+[[record]]
+id = "method:response-c5"
+type = "method"
+title = "Deviations and responses to the critic"
+epistemic = "judgement"
+refs = ["critique:c2a", "critique:c5", "critique:c5b", "critique:c6a"]
+[record.body]
+summary = "c2a and c6a (worlds in gaps of the rival grid) were redone with denser grids as c2c and c6c. c5 (oracle ceiling) was redone as c5b. c5 first aborted before any result because some locked rival sets admit no matched pair; infeasible sets are now skipped, judged on analytic curves only. In c5b two of 120 calibration cells had false-alarm rates below 0.03, both under eig_model, which is conservative for the hot-region claim; excluding them post hoc gives +57.8 and -29.2 points."
+
+[[record]]
+id = "method:yoked-control"
+type = "method"
+title = "Yoked replay control for adaptive designs"
+epistemic = "judgement"
+refs = ["result:c3"]
+[record.body]
+summary = "Replay the design sequence of an independent campaign facing the same truth. Separates the effect of an allocation from the effect of adapting to one's own data."
+
+[[record]]
+id = "open:catch-all-rival"
+type = "open_problem"
+title = "Does adding an explicit 'none of the above' rival to EIG remove the blind spot?"
+epistemic = "hypothesis"
+[record.body]
+as_question = "If a flexible nonparametric rival joins the candidate set, does EIG aim trials at shared errors better than a coverage reserve of the same size?"
+summary = "Coverage is blind; a flexible rival could aim the reserve. It could also be absorbed or dominate the design."
+first_step = "Add a Gaussian-process or independent-Beta rival to kernel.c and compare with mix25 using c6-style worlds."
+
+[[record]]
+id = "open:absorption-law"
+type = "open_problem"
+title = "Is there a simple law for how much error refitting absorbs?"
+epistemic = "hypothesis"
+[record.body]
+as_question = "Does the ratio of free parameters to effectively sampled conditions predict the detection loss across domains?"
+summary = "c3 and c5 compare only two free parameters with none. A dose-response over parameter count would test the mechanism properly."
+first_step = "Nested rivals with 0, 1, 2, 3 and 4 free parameters on matched hot errors."
+
+[[record]]
+id = "open:real-data"
+type = "open_problem"
+title = "How large is the blind spot for errors that real theories share?"
+epistemic = "hypothesis"
+[record.body]
+as_question = "In public trial-level datasets with dense conditions, does replaying EIG hide lack of fit that the full data reveal?"
+summary = "All effect sizes here depend on invented worlds. Real response curves would replace the largest assumption."
+first_step = "Find an openly licensed delay-discounting or psychophysics dataset and resample it as the truth."
+
+[[record]]
+id = "connection:active-learning"
+type = "connection"
+title = "Active learning and red-teaming budgets"
+epistemic = "speculation"
+[record.body]
+target_field = "active learning"
+summary = "Choosing labels where a model committee disagrees resembles EIG between rivals, so errors shared by the committee may stay invisible in the same way. Not tested here."
+
+[[record]]
+id = "connection:adversarial-collaboration"
+type = "connection"
+title = "Adversarial collaborations in psychology"
+epistemic = "speculation"
+[record.body]
+target_field = "adversarial collaboration"
+summary = "Two camps that agree on a decisive experiment may both be blind to assumptions they share. A reserve of conditions neither side finds diagnostic is the analogue of coverage. Not tested here."

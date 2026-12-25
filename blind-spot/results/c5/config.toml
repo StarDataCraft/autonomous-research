@@ -1,0 +1,62 @@
+id = "c5"
+title = "Cycle 5 refit absorption: lock rival parameters and repeat the placement experiment"
+question = "Do rivals hide a shared error by re-tuning their parameters to the few conditions that information gain selects?"
+notes = "Suggested by a post-hoc look at c3: in hot regions EIG amplified the misfit of a rival frozen at its uniform best fit, but refitting removed the gain. Here each rival has one fixed parameter vector (20 random rival sets per domain, one matched hot/blind pair each)."
+seed = 20261306
+domains = ["retention", "psychometric", "dose_response"]
+locks = 20
+T = 200
+checkpoints = [50, 100, 200]
+campaigns = 200
+null_campaigns = 4000
+placement = { pairs = 1, width = 0.1, target = 0.05 }
+policies = [
+  { name = "balanced", base = "balanced" },
+  { name = "eig_model", base = "eig_model" },
+]
+
+[[hypotheses]]
+id = "absorption"
+statement = "Rivals absorb misfit by refitting; without refitting, EIG detects hot errors better than balanced sampling."
+assumptions = ["Locked rivals remain comparable competitors"]
+falsified_if = "Detection of hot errors under eig_model is not at least 5 points above balanced when rivals are locked"
+confounders = ["Locking also changes which designs EIG selects and how concentrated they are"]
+
+[[hypotheses]]
+id = "coverage_only"
+statement = "The loss is purely lost coverage, so it persists for hot errors even with locked rivals."
+assumptions = ["Hot regions are sampled only partly by eig_model"]
+falsified_if = "Detection of hot errors under eig_model is above balanced"
+confounders = ["Same as absorption"]
+
+[[predictions]]
+id = "L1"
+hypothesis = "absorption"
+metric = "detect"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.05
+kinds = ["hot"]
+primary = true
+
+[[predictions]]
+id = "L2"
+hypothesis = "absorption"
+metric = "detect"
+a = "eig_model"
+b = "balanced"
+direction = "less"
+sesoi = 0.10
+kinds = ["blind"]
+primary = true
+
+[[predictions]]
+id = "L3"
+hypothesis = "absorption"
+metric = "detect_oracle"
+a = "eig_model"
+b = "balanced"
+direction = "greater"
+sesoi = 0.05
+kinds = ["hot"]

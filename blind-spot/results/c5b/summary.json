@@ -1,0 +1,83 @@
+{
+ "id": "c5b",
+ "predictions": [
+  {
+   "id": "L1",
+   "hypothesis": "absorption",
+   "metric": "detect",
+   "a": "eig_model",
+   "b": "balanced",
+   "kinds": [
+    "hot"
+   ],
+   "direction": "greater",
+   "sesoi": 0.05,
+   "primary": true,
+   "T": 200,
+   "level": 0.975,
+   "est": 0.5764166666666666,
+   "lo": 0.5299156249999999,
+   "hi": 0.6184177083333334,
+   "mean_a": 0.9198333333333333,
+   "mean_b": 0.34341666666666665,
+   "n_worlds": 60,
+   "verdict": "supported"
+  },
+  {
+   "id": "L2",
+   "hypothesis": "absorption",
+   "metric": "detect",
+   "a": "eig_model",
+   "b": "balanced",
+   "kinds": [
+    "blind"
+   ],
+   "direction": "less",
+   "sesoi": 0.1,
+   "primary": true,
+   "T": 200,
+   "level": 0.975,
+   "est": -0.2964166666666667,
+   "lo": -0.32516770833333336,
+   "hi": -0.26966562499999996,
+   "mean_a": 0.054000000000000006,
+   "mean_b": 0.35041666666666665,
+   "n_worlds": 60,
+   "verdict": "supported"
+  },
+  {
+   "id": "L3",
+   "hypothesis": "absorption",
+   "metric": "detect_oracle",
+   "a": "eig_model",
+   "b": "balanced",
+   "kinds": [
+    "hot"
+   ],
+   "direction": "greater",
+   "sesoi": 0.05,
+   "primary": false,
+   "T": 200,
+   "level": 0.95,
+   "est": 0.25716666666666665,
+   "lo": 0.20433125000000002,
+   "hi": 0.3015,
+   "mean_a": 0.8928333333333334,
+   "mean_b": 0.6356666666666667,
+   "n_worlds": 60,
+   "verdict": "supported"
+  }
+ ],
+ "mechanism": {
+  "exposure": {
+   "rho": 0.8482807370352664,
+   "lo": 0.8131258614415598,
+   "hi": 0.8794334667896582
+  },
+  "designs_used": {
+   "rho": 0.1467496079975071,
+   "lo": -0.015458432010044588,
+   "hi": 0.3100123901100286
+  }
+ }
+}

@@ -1,0 +1,3 @@
+# Evidence files are hashed: never convert line endings
+results/** -text
+knowledge/** -text

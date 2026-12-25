@@ -1,0 +1,135 @@
+id = "c4"
+title = "Cycle 4 repair: reserve a coverage budget, with an omnibus or a focused misfit test"
+question = "Can a small coverage budget restore the ability to notice that all rivals are wrong while keeping the advantage at picking the right rival when one is right?"
+notes = "The engineering pilot suggested that mixing restores information (oracle) but not omnibus-test power. That pilot is the source of the 'needs_focus' hypothesis and is not evidence for it. Scan widths were fixed before any run."
+seed = 20261304
+domains = ["retention", "psychometric", "dose_response"]
+T = 200
+checkpoints = [50, 100, 200]
+campaigns = 200
+null_campaigns = 5000
+worlds_per_kind = 16
+misfit_band = [0.025, 0.1]
+detectors = ["scan"]
+policies = [
+  { name = "balanced", base = "balanced" },
+  { name = "eig_model", base = "eig_model" },
+  { name = "mix10", base = "eig_model", eps = 0.10, override = "balanced" },
+  { name = "mix25", base = "eig_model", eps = 0.25, override = "balanced" },
+  { name = "mix25_random", base = "eig_model", eps = 0.25, override = "random" },
+  { name = "mix50", base = "eig_model", eps = 0.50, override = "balanced" },
+]
+
+[[hypotheses]]
+id = "mixing_suffices"
+statement = "Reserving a quarter of trials for coverage restores misfit detection with an ordinary goodness-of-fit test."
+assumptions = ["Information gained is usable by the test"]
+falsified_if = "Omnibus detection under mix25 is not at least 5 points above eig_model"
+confounders = ["Extra conditions raise the omnibus threshold"]
+
+[[hypotheses]]
+id = "needs_focus"
+statement = "Coverage restores the information, but an omnibus test spreads it over too many degrees of freedom; a smoothed scan test recovers it."
+assumptions = ["Shared errors are smooth or local across neighbouring conditions"]
+falsified_if = "Scan detection under mix25 is not at least 5 points above eig_model"
+confounders = ["The generated worlds are mostly smooth, which favours a smoothing test"]
+
+[[hypotheses]]
+id = "no_free_lunch"
+statement = "Coverage trials cost as much discrimination as they gain in detection."
+assumptions = ["Budget is the binding constraint"]
+falsified_if = "mix25 keeps at least 2 points of the accuracy advantage over balanced"
+confounders = ["Accuracy is measured only when a rival is true"]
+
+[[predictions]]
+id = "R1"
+hypothesis = "mixing_suffices"
+metric = "detect"
+a = "mix25"
+b = "eig_model"
+direction = "greater"
+sesoi = 0.05
+primary = true
+
+[[predictions]]
+id = "R2"
+hypothesis = "needs_focus"
+metric = "detect_scan"
+a = "mix25"
+b = "eig_model"
+direction = "greater"
+sesoi = 0.05
+primary = true
+
+[[predictions]]
+id = "R3"
+hypothesis = "needs_focus"
+metric = "correct"
+a = "mix25"
+b = "balanced"
+direction = "greater"
+sesoi = 0.02
+primary = true
+
+[[predictions]]
+id = "R4"
+hypothesis = "needs_focus"
+metric = "detect_oracle"
+a = "mix25"
+b = "eig_model"
+direction = "greater"
+sesoi = 0.05
+
+[[predictions]]
+id = "R5"
+hypothesis = "needs_focus"
+metric = "silent_scan"
+a = "mix25"
+b = "eig_model"
+direction = "less"
+sesoi = 0.05
+
+[[predictions]]
+id = "R6"
+hypothesis = "no_free_lunch"
+metric = "correct"
+a = "mix25"
+b = "eig_model"
+direction = "less"
+sesoi = 0.02
+
+[[predictions]]
+id = "R7"
+hypothesis = "needs_focus"
+metric = "detect_scan"
+a = "mix25"
+b = "balanced"
+direction = "equivalent"
+sesoi = 0.05
+
+[[predictions]]
+id = "R8"
+hypothesis = "needs_focus"
+metric = "detect_scan"
+a = "mix25"
+b = "mix25_random"
+direction = "equivalent"
+sesoi = 0.05
+
+[[predictions]]
+id = "R9"
+hypothesis = "needs_focus"
+metric = "detect_scan"
+a = "mix50"
+b = "eig_model"
+direction = "greater"
+sesoi = 0.05
+
+[[predictions]]
+id = "R10"
+hypothesis = "needs_focus"
+metric = "detect_scan"
+a = "mix10"
+b = "eig_model"
+direction = "greater"
+sesoi = 0.05
