@@ -28,9 +28,9 @@
 
 ## [压缩度能预言定理的复用吗？ / Does compression foretell reuse?](theorem-reuse/)
 
-[![短片《洗牌》：把相关系数变成音高 / The Shuffle: a correlation you can hear](theorem-reuse/figures/zh/film.png)](theorem-reuse/film/)
+[![短片《洗牌》：把相关系数变成音高 / The Shuffle: a correlation you can hear](theorem-reuse/figures/zh/film.png)](https://stardatacraft.github.io/autonomous-research/shuffle/)
 
-**[短片《洗牌》/ Film: The Shuffle](theorem-reuse/film/)**（1:32）· **[检查你自己的数据 / Check your own data](theorem-reuse/shuffle-check/)** · [中文图解](theorem-reuse/README.zh.md) · [English overview](theorem-reuse/README.md) · [论文](theorem-reuse/manuscript.zh.md) / [Paper](theorem-reuse/manuscript.md) · [下载交互网页 / Interactive page](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/theorem-reuse/interactive.html)
+**短片《洗牌》/ Film: The Shuffle**（1:32，请开声音 / sound on）：[中文](https://stardatacraft.github.io/autonomous-research/shuffle/#zh) · [English](https://stardatacraft.github.io/autonomous-research/shuffle/#en)· **[检查你自己的数据 / Check your own data](theorem-reuse/shuffle-check/)** · [中文图解](theorem-reuse/README.zh.md) · [English overview](theorem-reuse/README.md) · [论文](theorem-reuse/manuscript.zh.md) / [Paper](theorem-reuse/manuscript.md) · [交互网页 / Interactive page](https://stardatacraft.github.io/autonomous-research/shuffle/explore.html)
 
 在两个形式化数学库的 46,953 个新定理上，诞生时的压缩度都不能正向预测日后复用。独立研究，未经同行评审。 / Across 46,953 new theorems in two formal libraries, compression at birth did not positively predict later reuse. Independent study, not peer reviewed.
 

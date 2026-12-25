@@ -1,6 +1,6 @@
 # 洗牌 / The Shuffle
 
-[中文版](the_shuffle.zh.mp4) · [English version](the_shuffle.en.mp4) · 1 min 32 s · 1080p · 请打开声音 / sound on
+**在线观看 / Watch online**：[中文](https://stardatacraft.github.io/autonomous-research/shuffle/#zh) · [English](https://stardatacraft.github.io/autonomous-research/shuffle/#en) · 文件 / files: [zh](the_shuffle.zh.mp4), [en](the_shuffle.en.mp4) · 1 min 32 s · 1080p · 请打开声音 / sound on
 
 相关系数就是音高。把上万个定理的引用数洗牌，音几乎不变；拿掉两边共有的证明长度，音掉下去。 / The correlation is a pitch. Shuffle the citations and the note hardly moves; remove the proof length shared by both sides and it falls.
 

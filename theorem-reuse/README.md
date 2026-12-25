@@ -1,10 +1,10 @@
 # Does compression foretell reuse?
 
-**English** · [中文](README.zh.md) · [Paper](manuscript.md) · [Interactive page](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/theorem-reuse/interactive.html) (save the file, then open it in a browser)
+**English** · [中文](README.zh.md) · [Paper](manuscript.md) · [Interactive page](https://stardatacraft.github.io/autonomous-research/shuffle/explore.html)
 
-[![Film: The Shuffle](figures/en/film.png)](film/the_shuffle.en.mp4)
+[![Film: The Shuffle](figures/en/film.png)](https://stardatacraft.github.io/autonomous-research/shuffle/#en)
 
-**[Watch The Shuffle](film/the_shuffle.en.mp4)** (1:32, sound on): the correlation is a pitch, so you can hear whether it changes. · **[Check your own data](shuffle-check/)**: one command tells you whether a correlation is real or built into the formula.
+**[Watch The Shuffle](https://stardatacraft.github.io/autonomous-research/shuffle/#en)** (1:32, sound on): the correlation is a pitch, so you can hear whether it changes. · **[Check your own data](shuffle-check/)**: one command tells you whether a correlation is real or built into the formula.
 
 Recent work proposes scoring theorems by *compression*: a long proof behind a short statement. We tested whether that score tells you which theorems people will go on to use. **It does not, in either library we tested.**
 

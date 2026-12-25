@@ -1,10 +1,10 @@
 # 压缩度能预言复用吗？
 
-[English](README.md) · **中文** · [论文](manuscript.zh.md) · [交互网页](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/theorem-reuse/interactive.html)（保存文件后用浏览器打开）
+[English](README.md) · **中文** · [论文](manuscript.zh.md) · [交互网页](https://stardatacraft.github.io/autonomous-research/shuffle/explore.html)
 
-[![短片《洗牌》](figures/zh/film.png)](film/the_shuffle.zh.mp4)
+[![短片《洗牌》](figures/zh/film.png)](https://stardatacraft.github.io/autonomous-research/shuffle/#zh)
 
-**[看短片《洗牌》](film/the_shuffle.zh.mp4)**（1:32，请打开声音）：相关系数变成了音高，你能听见它有没有变。 · **[检查你自己的数据](shuffle-check/)**：一条命令，看相关是真的，还是公式自带的。
+**[看短片《洗牌》](https://stardatacraft.github.io/autonomous-research/shuffle/#zh)**（1:32，请打开声音）：相关系数变成了音高，你能听见它有没有变。 · **[检查你自己的数据](shuffle-check/)**：一条命令，看相关是真的，还是公式自带的。
 
 近来有研究主张用“压缩度”给定理打分：陈述很短、证明很长，得分就高。我们检验了这个分数能否指出哪些定理日后会被人使用。**在检验的两个数学库中，都不能。**
 
