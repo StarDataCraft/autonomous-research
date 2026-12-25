@@ -2,6 +2,10 @@
 
 [English](README.md) · **中文** · [论文](manuscript.zh.md) · [交互网页](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/theorem-reuse/interactive.html)（保存文件后用浏览器打开）
 
+[![短片《洗牌》](figures/zh/film.png)](film/the_shuffle.zh.mp4)
+
+**[看短片《洗牌》](film/the_shuffle.zh.mp4)**（1:32，请打开声音）：相关系数变成了音高，你能听见它有没有变。 · **[检查你自己的数据](shuffle-check/)**：一条命令，看相关是真的，还是公式自带的。
+
 近来有研究主张用“压缩度”给定理打分：陈述很短、证明很长，得分就高。我们检验了这个分数能否指出哪些定理日后会被人使用。**在检验的两个数学库中，都不能。**
 
 ![43,600 个定理的散点图：左侧是被大量引用的工具，右下是著名定理](figures/zh/01_landscape.png)
@@ -55,6 +59,7 @@
 | 路径 | 内容 |
 |---|---|
 | [`manuscript.zh.md`](manuscript.zh.md) · [`manuscript.md`](manuscript.md) | 中文、英文论文 |
+| [`film/`](film/) · [`shuffle-check/`](shuffle-check/) | 短片及其源码；可用于任何 CSV 的检查工具 |
 | [`notes/`](notes/) | 分析方案、12 个候选问题、文献图谱、研究笔记、批判性审查、后续问题（英文） |
 | [`code/`](code/) | 全部代码；`snapshots_*.txt` 列出所用的确切提交 |
 | [`results/`](results/) | 数据表、日志和逐定理数据 |

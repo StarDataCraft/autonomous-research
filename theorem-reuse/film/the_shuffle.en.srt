@@ -1,0 +1,68 @@
+1
+00:00:00,600 --> 00:00:05,600
+The Prime Number Theorem, one of the most famous in mathematics.
+
+2
+00:00:06,200 --> 00:00:12,900
+This humble little rule is used by 15,366 proofs.
+
+3
+00:00:14,400 --> 00:00:19,600
+43,600 theorems in one proof library. Higher means more proofs use it.
+
+4
+00:00:20,000 --> 00:00:26,200
+Orange: 83 celebrated theorems. None is in the 2% most cited.
+
+5
+00:00:27,200 --> 00:00:32,200
+So can we recognise an important theorem at birth?
+
+6
+00:00:32,600 --> 00:00:37,400
+One recent proposal: compression. A short statement with a long proof scores high.
+
+7
+00:00:37,800 --> 00:00:41,000
+A paper reports a 0.756 correlation with "utility". That looks strong.
+
+8
+00:00:41,400 --> 00:00:44,300
+We recomputed it for 77,405 Mathlib theorems. Remember this note.
+
+9
+00:00:44,600 --> 00:00:49,400
+Now shuffle the citations. Every theorem gets someone else's count.
+
+10
+00:00:49,800 --> 00:00:54,000
+The data are scrambled. The note has hardly moved.
+
+11
+00:00:54,300 --> 00:00:57,900
+Shuffle again.
+
+12
+00:00:58,400 --> 00:01:04,800
+The reason is simple: proof length is on both sides.
+
+13
+00:01:05,200 --> 00:01:11,000
+Remove it and restore the real citations. The note falls.
+
+14
+00:01:12,000 --> 00:01:17,900
+A fair test: sort newborn theorems by compression, wait 2–3 years, see who gets used.
+
+15
+00:01:18,200 --> 00:01:21,000
+First library: the more compressed, the less often others use it.
+
+16
+00:01:21,200 --> 00:01:24,600
+Second library: almost no difference.
+
+17
+00:01:25,400 --> 00:01:31,600
+Being admired and being used are two kinds of importance.
+
