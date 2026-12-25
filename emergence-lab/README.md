@@ -6,6 +6,16 @@ We built a small world, dropped in 1,500 randomly made creatures and let them fe
 
 Simulation only, done by an AI (Claude), not peer reviewed.
 
+## Start with the film: Full House
+
+[![The film Full House, 2 min 9 s](figures/en/film.png)](film/full_house.en.mp4)
+
+2 min 9 s, with sound on: more bells mean more gifts, a louder bass means more creatures alive. While the picture still looks full, you will already hear it thinning. [Watch](film/full_house.en.mp4) · [Download](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/emergence-lab/film/full_house.en.mp4)
+
+The world, bells and bass are generated step by step from one recorded simulation ([source](film/)). The explanatory animation near the start and the closing music are not.
+
+## The story in pictures
+
 ![The life of a creature: see, think, act, breed](figures/en/01_life.png)
 
 There is no score, and no rule says that anything is good. So whenever a behavior looks clever, we have to ask whether it helps or just happened.
@@ -88,6 +98,7 @@ With 7 actions, 3 foods and a genome of fixed length, the possibilities were lim
 | [`emlab/`](emlab/) | Python binding, recording, metrics, contests, search algorithms |
 | [`experiments/`](experiments/) | Every condition (`conditions.py`), resumable runner, assays, analysis, figures |
 | [`results/`](results/) | Summaries, contest results, and `runs.csv` with the final state hash of all 356 runs |
+| [`film/`](film/) | The film, subtitles, and the code that records and draws it |
 | [`web/`](web/) · [`tests/`](tests/) | Page source (TypeScript) and automated tests |
 
 Needs a C compiler and Python 3.11+. Run from this folder:

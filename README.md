@@ -4,7 +4,7 @@
 
 [![A world living on gifts looks full until it suddenly dies](emergence-lab/figures/zh/collapse.gif)](emergence-lab/README.zh.md)
 
-[中文图解](emergence-lab/README.zh.md) · [English overview](emergence-lab/README.md) · [技术报告 / Report](emergence-lab/docs/REPORT.md) · [下载交互网页 / Interactive page](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/emergence-lab/interactive.html)
+**[短片《满员》/ Film: Full House](emergence-lab/film/)**（2:09）· [中文图解](emergence-lab/README.zh.md) · [English overview](emergence-lab/README.md) · [技术报告 / Report](emergence-lab/docs/REPORT.md) · [下载交互网页 / Interactive page](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/emergence-lab/interactive.html)
 
 让 1,500 个随机小生物自行演化，最长一百万步：行为一直在翻新，竞争力却很快停住。动图是其中一个靠互相送礼（黄线）为生的世界，看似满员，随后突然灭绝。仅为模拟，未经同行评审。 / Creatures evolved for up to a million steps kept changing but stopped getting better. The animation shows a world living on gifts (yellow) that looks full until it dies. Simulation only, not peer reviewed.
 

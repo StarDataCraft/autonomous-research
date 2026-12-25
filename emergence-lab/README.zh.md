@@ -6,6 +6,16 @@
 
 结果仅来自模拟，由 AI（Claude）完成，未经同行评审。
 
+## 先看短片：《满员》
+
+[![短片《满员》，2 分 09 秒](figures/zh/film.png)](film/full_house.zh.mp4)
+
+2 分 09 秒，请打开声音：铃声越密，送礼越多；低音越响，活着的越多。画面还满员时，你会先听见它变稀。[在线播放](film/full_house.zh.mp4) · [下载](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/emergence-lab/film/full_house.zh.mp4)
+
+画面和铃声、低音都由同一次模拟的逐步记录生成（[制作代码](film/)）。开头的规则演示和结尾音乐除外。
+
+## 图解
+
 ![生物的一生：看、想、做、生](figures/zh/01_life.png)
 
 规则里没有打分，也没有“这样做是好的”。所以，凡是看起来聪明的行为，都要追问一句：它真的有用，还是碰巧出现？
@@ -86,6 +96,7 @@
 | [`docs/`](docs/) | 技术报告、参考文献和路线图（英文） |
 | [`engine/`](engine/) · [`emlab/`](emlab/) | 模拟引擎，以及测量与分析代码 |
 | [`experiments/`](experiments/) · [`results/`](results/) | 全部实验条件、结果汇总，以及 356 次运行的校验清单 |
+| [`film/`](film/) | 短片、字幕和制作代码 |
 | [`web/`](web/) · [`tests/`](tests/) | 网页源码与自动测试 |
 
 需要 C 编译器和 Python 3.11 以上。在本文件夹中运行：

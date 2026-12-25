@@ -1,0 +1,84 @@
+1
+00:00:00,600 --> 00:00:02,399
+This world is full.
+
+2
+00:00:02,500 --> 00:00:04,500
+Everything looks fine.
+
+3
+00:00:04,599 --> 00:00:08,000
+It is already dying.
+
+4
+00:00:08,199 --> 00:00:12,799
+They can do only small things:
+move, eat, have children.
+
+5
+00:00:12,799 --> 00:00:18,600
+Or give energy away.
+Give 1, and the other gets 8.
+
+6
+00:00:18,600 --> 00:00:24,199
+Children inherit generosity,
+with an occasional mistake.
+
+7
+00:00:24,199 --> 00:00:30,199
+More bells, more gifts.
+A louder bass, more alive.
+
+8
+00:00:30,799 --> 00:00:37,600
+Soon the world is full.
+
+9
+00:00:38,399 --> 00:00:45,200
+Some children are born
+giving a little less.
+
+10
+00:00:45,799 --> 00:00:53,599
+They still receive gifts,
+and leave more children.
+
+11
+00:00:54,200 --> 00:01:02,599
+Gold slowly turns blue.
+Gifts grow rare.
+
+12
+00:01:03,200 --> 00:01:12,200
+Count them, though:
+still full.
+
+13
+00:01:27,900 --> 00:01:31,600
+Step 10,324.
+No one is left.
+
+14
+00:01:31,800 --> 00:01:38,800
+Same rules, 24 random starts.
+7 of the worlds died out.
+
+15
+00:01:39,200 --> 00:01:48,000
+Rewind to step 7,000.
+Change nothing / Keep the most generous quarter
+
+16
+00:01:48,200 --> 00:01:54,200
+We tried this in 14 worlds. Unchanged, 8 broke down. With only the generous, 1 did.
+
+17
+00:01:54,400 --> 00:01:57,000
+The count kept saying: full.
+
+18
+00:01:57,000 --> 00:02:02,600
+What faded first
+was the giving.
+
