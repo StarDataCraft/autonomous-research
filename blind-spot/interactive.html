@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>实验盲区 Blind spot</title>
-<meta name="claude:search" content="A bilingual Chinese and English illustrated explainer told as a detective story: checking only the clues that separate two suspects can hide that neither did it. Readers follow a four-panel comic, play with simulated research teams, and compare results as groups of 100 dots. Lilac and white science page with drawings and plain-language advice.">
+<meta name="claude:search" content="A bilingual Chinese and English illustrated explainer told as a detective story: checking only the clues that separate two suspects can hide that neither did it. Readers play a short clue-picking game, follow four illustrated steps, run simulated research teams, and compare results as groups of 100 dots. Lilac and white science page with drawings and plain-language advice.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700;900&display=swap">
 <style>
@@ -34,8 +34,8 @@ html[data-l=zh] .lang a:first-child,html[data-l=en] .lang a:last-child{backgroun
 </style>
 <header class="top">
 <b class="zh">实验盲区</b><b class="en">Blind spot</b>
-<nav class="zh"><a href="#zh-story">故事</a><a href="#zh-try">动手试</a><a href="#zh-result">结果</a><a href="#zh-why">原因</a><a href="#zh-fix">怎么办</a><a href="#zh-trust">可信吗</a></nav>
-<nav class="en"><a href="#en-story">Story</a><a href="#en-try">Try it</a><a href="#en-result">Results</a><a href="#en-why">Why</a><a href="#en-fix">What to do</a><a href="#en-trust">Trust</a></nav>
+<nav class="zh"><a href="#zh-story">查案</a><a href="#zh-why">四步想透</a><a href="#zh-try">动手试</a><a href="#zh-result">结果</a><a href="#zh-fix">怎么办</a><a href="#zh-trust">可信吗</a></nav>
+<nav class="en"><a href="#en-story">The case</a><a href="#en-why">Four steps</a><a href="#en-try">Try it</a><a href="#en-result">Results</a><a href="#en-fix">What to do</a><a href="#en-trust">Trust</a></nav>
 <div class="lang"><a href="#zh">中文</a><a href="#en" lang="en">English</a></div>
 </header>
 
@@ -57,11 +57,41 @@ svg text{font-size:15px;fill:var(--ink)}
 .comic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;padding:0}@media(max-width:1100px){.comic{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.comic{grid-template-columns:minmax(0,1fr)}}.comic li{display:grid;gap:10px;align-content:start}.comic svg{width:100%;height:auto;display:block;background:var(--field);border-radius:12px}
 .map{display:grid;gap:8px}.map div{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.2fr);align-items:center;gap:10px;font-size:17px;line-height:1.35}.map b,.map span{padding:12px 16px;border-radius:8px}.map b{background:var(--field)}.map span{border:2px solid var(--ink)}.map i{font-style:normal;text-align:center}
 </style>
-<section class="band  zh" id="zh-story">
-<h2>一个案子，四格讲完</h2><ol class="comic" data-comic="zh"></ol><h2>把故事换成研究</h2><p>研究者的处境和侦探一样，只是换了名字。</p><div class="map"><div><b>嫌疑人</b><i>→</i><span>几个互相竞争的理论</span></div><div><b>查一条线索</b><i>→</i><span>做一次试验</span></div><div><b>两人都穿 42 码</b><i>→</i><span>几个理论共有的错误</span></div><div><b>现场是 44 码的脚印</b><i>→</i><span>真实世界的样子</span></div></div>
+<style>
+.game{display:grid;gap:16px}.clues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:640px){.clues{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.clue.clue{padding:10px;font-size:15px}}
+.clue{text-align:start;border:2px solid var(--ink);border-radius:12px;background:var(--bg);padding:14px 16px;display:grid;gap:6px;line-height:1.35}.clue b{font-size:19px}.clue span{display:flex;justify-content:space-between;gap:10px}.clue em{font-style:normal;border-top:2px solid var(--line);padding-top:8px;min-height:36px}.clue:enabled:hover{background:var(--field)}
+.clue:disabled{cursor:default;color:var(--ink);opacity:1}.clue.picked{background:var(--field)}.clue.odd em{color:var(--red);font-weight:700}
+.field .map b{background:var(--bg)}.verdict{border-radius:12px;background:var(--field);padding:16px 20px;display:grid;gap:10px;font-size:18px;min-height:5.5em}.verdict p{max-width:60ch}.again{justify-self:start;border:2px solid var(--ink);background:none;border-radius:99px;min-height:44px;padding:4px 18px;font-size:16px}
+</style>
+<section class="band zh" id="zh-story">
+<h2>先玩一局：你来当侦探</h2><p>凶手不是甲就是乙。至少你是这么以为的。六条线索里，你只来得及查三条。每张卡片写着甲、乙各自的情况，点一下，看看现场留下了什么。</p><div class="game" data-game="zh"></div><h2>这个案子是怎么查错的</h2><ol class="comic" data-comic="zh"></ol>
 </section>
-<section class="band  en" id="en-story" lang="en">
-<h2>The whole case in four pictures</h2><ol class="comic" data-comic="en"></ol><h2>Now swap the story for research</h2><p>A researcher is in the same position as the detective. Only the names change.</p><div class="map"><div><b>Suspects</b><i>→</i><span>Competing theories</span></div><div><b>Checking a clue</b><i>→</i><span>Running a trial</span></div><div><b>Both wear size 42</b><i>→</i><span>A mistake the theories share</span></div><div><b>A size 44 footprint</b><i>→</i><span>What the world is really like</span></div></div>
+<section class="band en" id="en-story" lang="en">
+<h2>First, play a round: you are the detective</h2><p>It was either A or B. At least, that is what you think. There are six clues and time to check only three. Each card shows what A and B are like. Press one to see what was found at the scene.</p><div class="game" data-game="en"></div><h2>How the case went wrong</h2><ol class="comic" data-comic="en"></ol>
+</section>
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;list-style:none;padding:0}.steps li{display:grid;gap:8px;align-content:start}.steps svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px}.steps text{font-size:13px;fill:var(--ink)}
+.div{display:grid;gap:10px}.div h3{margin-top:8px}.dv{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;align-items:center;font-size:15px;line-height:1.3}
+.tr{position:relative;height:34px}.tr::before{content:"";position:absolute;left:80%;top:-5px;bottom:-5px;width:2px;background:var(--ink)}.tr u{position:absolute;top:4px;height:26px;background:var(--ink)}.tr u.neg{background:var(--red)}.tr em{position:absolute;top:4px;line-height:26px;font-style:normal;font-weight:700}
+</style>
+<style>
+.ideas{list-style:none;padding:0;display:grid;gap:clamp(40px,5vw,64px)}.ideas>li{max-width:none;display:grid;gap:18px;border-top:4px solid var(--ink);padding-top:18px}.ideas>li>.stackv>h3{font-size:clamp(22px,2.4vw,28px)}.ideas p{font-size:17px}
+.ideas .key{background:var(--field);border-radius:10px;padding:14px 18px;max-width:72ch}.steps svg{border:2px solid var(--line)}
+.ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px}.ask .q{display:grid;gap:8px;align-content:start}.ask .b{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;align-items:center}.ask i{height:26px;border-radius:0 4px 4px 0;background:var(--ink);color:var(--bg);font-style:normal;font-weight:700;font-size:15px;line-height:26px;padding-left:10px;width:calc(var(--w)*1%)}.ask .t i{background:var(--red)}
+.odds{display:grid;gap:10px;max-width:720px}.odds label{display:grid}.odds input{width:100%;height:44px;margin:0;accent-color:var(--ink)}.odds .bar2{height:44px;background:var(--line);border-radius:6px;overflow:hidden}.odds .bar2 i{display:block;height:100%;background:var(--ink)}.odds output{font-size:20px;font-weight:700}
+[data-ruler] svg{width:100%;max-width:760px;height:auto;display:block}
+</style>
+<section class="band field zh" id="zh-map">
+<h2>研究也常常这样</h2><p>研究者的处境和侦探一样，只是换了名字。</p><div class="map"><div><b>嫌疑人</b><i>→</i><span>几个互相竞争的理论</span></div><div><b>查一条线索</b><i>→</i><span>做一次试验</span></div><div><b>两人都穿 42 码</b><i>→</i><span>几个理论共有的错误</span></div><div><b>现场是 44 码的脚印</b><i>→</i><span>真实世界的样子</span></div></div>
+</section>
+<section class="band zh" id="zh-why">
+<h2>把道理想透，只要四步</h2><p>用一个真实的研究问题来想：人学会一样东西后，会怎样忘掉它？有两个理论，甲说忘得先快后慢，乙说一直匀着忘。</p><ol class="ideas"><li><div class="stackv"><h3>为什么会跳过那条线索？</h3><p>因为它分不出胜负。如果两个理论预测一样，试了也不知道谁对，看起来就是浪费。于是大家都去查预测差得最远的地方。</p></div><div data-ask="zh"></div><p class="key">注意这里的盲点：两个理论<b>预测一样</b>，不等于它们<b>预测得对</b>。它们可能一起错。</p></li><li><div class="stackv"><h3>为什么会越来越有把握？</h3><p>假设每条线索都让甲看起来比乙可信一倍。拖动下面的滑块，看几条线索就能让你“几乎确定”。</p></div><div data-odds="zh"></div><p class="key">这个 99% 只回答了“<b>甲和乙比，谁更像</b>”，没有回答“甲像不像真相”。把一个很差的和一个更差的放在一起比，也能比出 99%。</p></li><li><div class="stackv"><h3>错误为什么没有露馅？</h3><p>理论有点像会改口供的嫌疑人。只问三件事，他把这三件圆过去就行；问二十件，就很难都圆得住。</p></div><ol class="steps" data-steps="zh"></ol><details><summary>看实验数据</summary><div class="stackv"><div class="div" data-div="zh"></div><p>数字是发现率之差：“只挑能分胜负的”减去“平均分配”，单位为百分点。红色表示更容易漏掉。前两行来自 c3，后两行来自 c5。保留意见：不许调整也会改变团队挑选的试验，所以两组的差别不只这一点。</p></div></details><p class="key">我们原以为，错误只要落在常查的地方就会被发现。结果没有：理论稍微调整自己，又对上了。后来不许理论调整，错误才更容易露馅。</p></li><li><div class="stackv"><h3>那该怎么发现？</h3><p>换一把尺子。第一把尺子量“谁离真相更近”，它永远会选出一个赢家。第二把尺子量“赢家离真相还有多远”，它才会拉响警报。</p></div><div data-ruler="zh"></div><p class="key">第二把尺子要在<b>很多不同的地方</b>量才准。只在三个地方量，理论能凑得刚刚好；量的地方越多，越凑不出来。所以要留一些试验，去查“看起来没用”的地方。</p></li></ol>
+</section>
+<section class="band field en" id="en-map" lang="en">
+<h2>Research often works the same way</h2><p>A researcher is in the same position as the detective. Only the names change.</p><div class="map"><div><b>Suspects</b><i>→</i><span>Competing theories</span></div><div><b>Checking a clue</b><i>→</i><span>Running a trial</span></div><div><b>Both wear size 42</b><i>→</i><span>A mistake the theories share</span></div><div><b>A size 44 footprint</b><i>→</i><span>What the world is really like</span></div></div>
+</section>
+<section class="band en" id="en-why" lang="en">
+<h2>Four small steps to the whole idea</h2><p>Take a real research question: after people learn something, how do they forget it? Theory A says fast at first, then slowly. Theory B says at a steady rate.</p><ol class="ideas"><li><div class="stackv"><h3>Why skip that clue?</h3><p>Because it cannot pick a winner. If both theories predict the same thing, testing it will not show who is right, so it looks like a waste. Everyone goes where the predictions differ most.</p></div><div data-ask="en"></div><p class="key">Here is the blind spot: two theories that <b>predict the same</b> do not necessarily <b>predict correctly</b>. They can be wrong together.</p></li><li><div class="stackv"><h3>Why do we grow so sure?</h3><p>Suppose each clue makes A look twice as believable as B. Move the slider to see how few clues make you "almost certain".</p></div><div data-odds="en"></div><p class="key">That 99% answers only "<b>compared with B, how good is A?</b>" It does not say whether A is close to the truth. Compare something poor with something worse and you can still reach 99%.</p></li><li><div class="stackv"><h3>Why does the mistake stay hidden?</h3><p>A theory is a little like a suspect who can change his story. Asked about three things, he only has to explain those three. Asked about twenty, he can hardly keep them all straight.</p></div><ol class="steps" data-steps="en"></ol><details><summary>See the experiment</summary><div class="stackv"><div class="div" data-div="en"></div><p>Numbers are the difference in how often teams notice: "only what separates them" minus "spread evenly", in percentage points. Red means it is missed more often. First two rows from c3, last two from c5. A reservation: stopping the theories from adjusting also changes which trials the teams choose, so the two experiments differ in more than that.</p></div></details><p class="key">We expected a mistake to be caught if it sat where teams look most. It was not: the theory adjusted itself slightly and fitted again. Only when we stopped the theories from adjusting did it become easier to spot.</p></li><li><div class="stackv"><h3>So how do you catch it?</h3><p>Use a different ruler. The first ruler asks "who is closer to the truth?" It always names a winner. The second asks "how far is the winner from the truth?" That is the one that can raise an alarm.</p></div><div data-ruler="en"></div><p class="key">The second ruler works only if you measure in <b>many different places</b>. A theory can be bent to fit three points, but hardly twenty. That is why some trials should go to places that look pointless.</p></li></ol>
 </section>
 <style>
 .try{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}@media(max-width:900px){.try{grid-template-columns:minmax(0,1fr)}}.try ol{padding-left:1.3em;display:grid;gap:10px}
@@ -72,11 +102,11 @@ svg text{font-size:15px;fill:var(--ink)}
 .say{font-size:16px;line-height:1.5;min-height:6em}.say span{display:block}.say span+span{margin-top:6px}.sim .note{color:var(--soft)}
 </style>
 <section class="band field try zh" id="zh-try">
-<div class="stackv"><h2>自己试一次</h2><p>假设有两个理论，都说“学过的东西只会越忘越多”。可真相里（红线），中途有一段反而记得更牢。两个理论都没料到。你能让研究团队发现吗？</p><ol><li>先看现在的样子：试验（黑柱）挤在几个时间点上，虚线从这些点穿过去，看起来很合理。</li><li>点“每样都查一点”，看最后一行里发现问题的团队变多了多少。</li><li>再移动红线上的鼓包，看它躲在哪里最难被发现。</li></ol></div>
+<div class="stackv"><h2>现在轮到真的模拟</h2><p>下面把四步合在一起。两个理论都说记忆只会越来越少，可真相里（红线）中途有一段反而记得更牢。黑柱是试验，虚线是调整过的理论，“警报”就是第二把尺子。</p><ol><li>先看现在的样子：试验（黑柱）挤在几个时间点上，虚线从这些点穿过去，看起来很合理。</li><li>点“每样都查一点”，看最后一行里发现问题的团队变多了多少。</li><li>再移动红线上的鼓包，看它躲在哪里最难被发现。</li></ol></div>
 <div class="sim" data-l="zh"></div>
 </section>
 <section class="band field try en" id="en-try" lang="en">
-<div class="stackv"><h2>Try it yourself</h2><p>Suppose two theories both say that memories only ever fade. In truth (the red line), there is a stretch in the middle where people remember better. Neither theory expects it. Can you get the research teams to notice?</p><ol><li>Look at the starting picture. Trials (dark bars) crowd onto a few moments, and the dashed line passes neatly through them. It looks convincing.</li><li>Press "Check a bit of everything". In the last line, see how many more teams notice the problem.</li><li>Now move the bump in the red line. Where is it hardest to find?</li></ol></div>
+<div class="stackv"><h2>Now the real simulation</h2><p>This puts the four steps together. Both theories say memories only fade, but in truth (the red line) there is a stretch in the middle where people remember better. Dark bars are trials, the dashed line is a theory after adjusting, and the "alarm" is the second ruler.</p><ol><li>Look at the starting picture. Trials (dark bars) crowd onto a few moments, and the dashed line passes neatly through them. It looks convincing.</li><li>Press "Check a bit of everything". In the last line, see how many more teams notice the problem.</li><li>Now move the bump in the red line. Where is it hardest to find?</li></ol></div>
 <div class="sim" data-l="en"></div>
 </section>
 <style>
@@ -90,17 +120,6 @@ details{border-top:2px solid var(--ink);padding-top:4px}summary{min-height:44px;
 </section>
 <section class="band  en" id="en-result" lang="en">
 <h2>Picture 100 teams</h2><p>Each dot is one team, and every team can run 200 trials. On the left they spread the trials over every situation. On the right they run only the ones that best separate the theories.</p><div class="crowds" data-crowds="en"><div class="crowd"><div class="stackv"><h3>Both theories are wrong. How many teams notice?</h3><p>Fewer notice on the right</p></div><div class="pairs"></div></div><div class="crowd"><div class="stackv"><h3>Both theories are wrong. How many confidently pick one and suspect nothing?</h3><p>More are fooled on the right</p></div><div class="pairs"></div></div><div class="crowd"><div class="stackv"><h3>One theory is right. How many teams pick it?</h3><p>The right has a strength too: it picks winners better</p></div><div class="pairs"></div></div></div><p><b>Checking only what separates the candidates is not a bad method.</b> It works better when the right answer is on the list. The danger is that it will not tell you when the answer is missing from the list.</p><details><summary>Where these numbers come from</summary><div class="stackv"><p>The first two come from run c2c with 144 simulated worlds: differences of −8.8 percentage points (interval −13.0 to −4.8) and +16.2 points (+12.1 to +20.4). The third is from c1, +5.2 points. In a field not used during development (c6c) the directions were the same: 40% to 30%, 19% to 44%, 75% to 84%. "100 teams" is a way of showing average rates as people. The technical name for the right-hand strategy is expected information gain (EIG).</p></div></details>
-</section>
-<style>
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;list-style:none;padding:0}.steps li{display:grid;gap:8px;align-content:start}.steps svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px}.steps text{font-size:13px;fill:var(--ink)}
-.div{display:grid;gap:10px}.div h3{margin-top:8px}.dv{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;align-items:center;font-size:15px;line-height:1.3}
-.tr{position:relative;height:34px}.tr::before{content:"";position:absolute;left:80%;top:-5px;bottom:-5px;width:2px;background:var(--ink)}.tr u{position:absolute;top:4px;height:26px;background:var(--ink)}.tr u.neg{background:var(--red)}.tr em{position:absolute;top:4px;line-height:26px;font-style:normal;font-weight:700}
-</style>
-<section class="band field zh" id="zh-why">
-<h2>为什么会看不见</h2><p>理论有点像会改口供的嫌疑人。只问三件事，他把这三件圆过去就行；问二十件，就很难都圆得住。</p><ol class="steps" data-steps="zh"></ol><p>我们原以为，只要错误正好落在常查的地方，就一定会被发现。结果不是：理论稍微调整自己，又对上了。后来我们不许理论调整，错误果然更容易露馅。</p><details><summary>看实验数据</summary><div class="stackv"><div class="div" data-div="zh"></div><p>数字是发现率之差：“只挑能分胜负的”减去“平均分配”，单位为百分点。红色表示更容易漏掉。前两行来自 c3，后两行来自 c5。保留意见：不许调整也会改变团队挑选的试验，所以两组的差别不只这一点。</p></div></details>
-</section>
-<section class="band field en" id="en-why" lang="en">
-<h2>Why nobody sees it</h2><p>A theory is a little like a suspect who can change his story. Asked about three things, he only has to explain those three. Asked about twenty, he can hardly keep them all straight.</p><ol class="steps" data-steps="en"></ol><p>We expected that a mistake sitting right where teams look most would surely be caught. It was not: the theory adjusted itself slightly and fitted again. When we stopped the theories from adjusting, the mistake did become easier to spot.</p><details><summary>See the experiment</summary><div class="stackv"><div class="div" data-div="en"></div><p>Numbers are the difference in how often teams notice: "only what separates them" minus "spread evenly", in percentage points. Red means it is missed more often. First two rows from c3, last two from c5. A reservation: stopping the theories from adjusting also changes which trials the teams choose, so the two experiments differ in more than that.</p></div></details>
 </section>
 <style>
 .strip{display:grid;grid-template-columns:3fr 1fr;gap:4px;font-weight:700}.strip span{background:var(--ink);color:var(--bg);padding:14px;border-radius:6px 0 0 6px;line-height:1.3}.strip span+span{background:var(--field);color:var(--ink);border-radius:0 6px 6px 0}
@@ -171,6 +190,29 @@ $$('[data-comic]').forEach(e=>{const p=C[e.dataset.comic].p,two=(f='')=>face(82,
  shoe(82,112,.9,'var(--ink)')+shoe(200,112,.9,'var(--ink)')+tag(82,p[2][2])+tag(200,p[2][3])+'<path d="M36 168L246 60M36 60L246 168" stroke="var(--soft)" stroke-width="4" stroke-linecap="round" opacity=".7"/>',
  shoe(82,117,1.02,'var(--red)')+face(200,70,2,.77)+tag(82,p[3][2])];
  e.innerHTML=p.map((x,i)=>`<li><svg viewBox="0 0 282 184" role="img" aria-label="${x[0]}">${pic[i]}</svg><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')});
+
+/* ---- the game: three clues separate A from B, three do not; the culprit differs from both on those three ---- */
+const G={zh:{c:[['惯用手','左手','右手','左手'],['鞋码','42 码','42 码','44 码'],['身高','高个子','矮个子','高个子'],['口音','本地','本地','外地'],['头发','短发','长发','短发'],['怎么来的','坐车','坐车','走路']],a:'甲',b:'乙',hid:'点一下，查看现场',scene:'现场：',left:n=>`还能查 <b>${n}</b> 条。想想看，哪几条最能帮你破案？`,
+ fool:'<p><b>三条线索全都指向甲。你抓了甲，可他不是凶手。</b></p><p>你挑的是最能分出甲、乙的线索，这很合理。现在看看没查的三条（红字）：现场和两个人都对不上。</p>',some:n=>`<p><b>你发现了不对劲：两个人都不是凶手。</b></p><p>有 ${n} 条线索，甲和乙一样，现场却和他们都不同。它分不出甲乙，却能告诉你“两个都错”。很容易被当成“没用”跳过。</p>`,re:'再玩一局'},
+en:{c:[['Writes with','Left hand','Right hand','Left hand'],['Shoe size','42','42','44'],['Height','Tall','Short','Tall'],['Accent','Local','Local','From elsewhere'],['Hair','Short','Long','Short'],['Arrived','By bus','By bus','On foot']],a:'A',b:'B',hid:'Press to check the scene',scene:'At the scene: ',left:n=>`You can check <b>${n}</b> more. Which clues would help most?`,
+ fool:'<p><b>All three clues point to A. You arrest A, and he did not do it.</b></p><p>You chose the clues that best separate A from B, which is reasonable. Now look at the three you skipped (in red): the scene matches neither of them.</p>',some:n=>`<p><b>Something is off, and you noticed: neither of them did it.</b></p><p>Clues where A and B are the same but the scene is different: ${n}. Such a clue cannot separate A from B, yet it can tell you both are wrong. It is easy to dismiss as useless.</p>`,re:'Play again'}};
+$$('[data-game]').forEach(e=>{const t=G[e.dataset.game];let got=[];
+ const show=()=>{const end=got.length==3,odd=got.filter(i=>t.c[i][1]==t.c[i][2]).length;
+  e.innerHTML=`<div class="clues">${t.c.map((c,i)=>{const on=got.includes(i)||end;return `<button type="button" class="clue ${got.includes(i)?'picked':''} ${on&&c[1]==c[2]?'odd':''}" data-i="${i}" ${on?'disabled':''}><b>${c[0]}</b><span><small>${t.a}</small>${c[1]}</span><span><small>${t.b}</small>${c[2]}</span><em>${on?t.scene+c[3]:t.hid}</em></button>`}).join('')}</div><div class="verdict" aria-live="polite">${end?(odd?t.some(odd):t.fool)+`<button type="button" class="again">${t.re}</button>`:`<p>${t.left(3-got.length)}</p>`}</div>`;
+  $$('.clue:enabled',e).forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;got.push(i);show();const next=$$(got.length==3?'.again':'.clue:enabled',e)[0];next&&next.focus({preventScroll:true})}));
+  $$('.again',e).forEach(b=>b.addEventListener('click',()=>{got=[];show()}))};show()});
+
+/* ---- four ideas (made-up numbers, labelled as such on the page) ---- */
+const A={zh:{q:[['过 30 天还记得多少？','两个理论差很多，一试就知道谁更对。大家都来查这里。'],['过 1 天还记得多少？','两个理论一样，查了也分不出胜负。没人来，也就没人看到真相是另一个数。']],n:['甲','乙','真相'],note:'数字只为说明道理，并非实验结果。',
+ o:'找到了几条线索？',f:(n,r,p)=>`${n} 条线索：甲比乙可信 ${r} 倍，把握 ${p}%`,z:'还没有线索：甲乙各 50%',ru:['乙','甲','真相','第一把尺子：甲比乙近，甲赢','第二把尺子：可甲离真相还很远']},
+en:{q:[['How much is left after 30 days?','The theories differ a lot, so one test shows who is closer. Everyone comes here.'],['How much is left after 1 day?','The theories agree, so testing cannot pick a winner. Nobody comes, and nobody sees that the truth is a different number.']],n:['A','B','Truth'],note:'Numbers made up to explain the idea, not results.',
+ o:'How many clues have you found?',f:(n,r,p)=>`${n} clue${n>1?'s':''}: A is ${r} times as believable as B, so you are ${p}% sure`,z:'No clues yet: A and B at 50% each',ru:['B','A','Truth','First ruler: A is closer than B, so A wins','Second ruler: but A is still far from the truth']}};
+const AV=[[50,20,45],[80,80,55]];
+$$('[data-ask]').forEach(e=>{const t=A[e.dataset.ask];e.innerHTML=`<div class="ask">${t.q.map((q,i)=>`<div class="q"><h3>${q[0]}</h3>${t.n.map((n,j)=>`<div class="b ${j==2?'t':''}"><span>${n}</span><i style="--w:${AV[i][j]}">${AV[i][j]}%</i></div>`).join('')}<p>${q[1]}</p></div>`).join('')}</div><small>${t.note}</small>`});
+$$('[data-odds]').forEach(e=>{const l=e.dataset.odds,t=A[l];e.innerHTML=`<div class="odds"><label for="odds-${l}">${t.o}<input id="odds-${l}" type="range" min="0" max="10" value="7"></label><output for="odds-${l}"></output><div class="bar2"><i></i></div></div>`;
+ const inp=$$('input',e)[0],go=()=>{const n=+inp.value,r=2**n,p=100*r/(r+1);$$('output',e)[0].textContent=n?t.f(n,r,p>99.5?p.toFixed(1):Math.round(p)):t.z;$$('.bar2 i',e)[0].style.width=p+'%'};inp.addEventListener('input',go);go()});
+$$('[data-ruler]').forEach(e=>{const r=A[e.dataset.ruler].ru,dot=(x,s,c)=>`<circle cx="${x}" cy="104" r="13" fill="${c}"/><text x="${x}" y="144" text-anchor="middle" style="font-size:22px;font-weight:700">${s}</text>`,br=(a,b,y,c)=>`<path d="M${a} ${y-7}V${y+7}M${b} ${y-7}V${y+7}M${a} ${y}H${b}" stroke="${c}" stroke-width="3.5" fill="none"/>`;
+ e.innerHTML=`<svg viewBox="0 0 640 170" role="img" aria-label="${r[3]}. ${r[4]}"><path d="M20 104H620" stroke="var(--line)" stroke-width="4"/>${br(60,146,62,'var(--ink)')}${br(150,570,62,'var(--red)')}<text x="105" y="44" text-anchor="middle" style="font-size:22px;font-weight:700">1</text><text x="360" y="44" text-anchor="middle" style="font-size:22px;font-weight:700;fill:var(--red)">2</text>${dot(60,r[0],'var(--soft)')}${dot(150,r[1],'var(--ink)')}${dot(570,r[2],'var(--red)')}</svg><p><b>1</b> ${r[3]}<br><b style="color:var(--red)">2</b> ${r[4]}</p>`});
 
 /* ---- results as 100 teams (checked against results/ by tests/test_page.py) ---- */
 const TEAMS=[[31,23],[20,36],[72,77]],BAD=[0,1,0];

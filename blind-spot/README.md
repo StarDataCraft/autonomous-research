@@ -1,6 +1,6 @@
 # Two suspects, and the culprit is a third person
 
-**English** · [中文](README.zh.md) · [Interactive page](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blind-spot/interactive.html) (save the file, then open it in a browser)
+**English** · [中文](README.zh.md) · [Interactive page](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blind-spot/interactive.html) (play the detective yourself; save the file, then open it in a browser)
 
 A detective has two suspects, A and B. He checks only clues that could tell them apart. Both wear size 42 shoes, so he skips the shoes: "that cannot separate them." The footprint at the scene is size 44. **It was neither of them, and he skipped the one clue that would have shown it.**
 
@@ -8,15 +8,20 @@ A detective has two suspects, A and B. He checks only clues that could tell them
 
 Researchers face the same trap when they run only the experiments that best separate their theories. We simulated it.
 
+## Four small steps to the whole idea
+
+1. **Why skip that clue?** Because it cannot pick a winner. But two theories that *predict the same* do not necessarily *predict correctly*. They can be wrong together.
+2. **Why do we grow so sure?** Suppose each clue makes A look twice as believable as B. After seven clues that is 128 times, or 99% sure. Yet it answers only "is A better than B?", not "is A close to the truth?"
+3. **Why does the mistake stay hidden?** A theory is like a suspect who can change his story. Three questions are easy to explain away. Twenty are not.
+4. **So how do you catch it?** Use a different ruler. Do not measure only who is closer. Measure how far the closest one still is from the truth, and measure it in many different places.
+
+![Four illustrated steps: nobody checks where predictions agree; certainty doubles with each clue; a theory bends to fit three points; two rulers](figures/en/03_ideas.png)
+
 ## Picture 100 teams
 
 ![Dots: 31 against 23 teams notice; 20 against 36 are fooled; 72 against 77 pick the right theory](figures/en/02_result.png)
 
 Checking only what separates the theories is not a bad method. It is better at finding the right answer **when the answer is on the list**. It does not warn you when the answer is missing.
-
-## Why nobody sees it
-
-![A theory adjusts to the three places that were checked and is far off elsewhere](figures/en/03_cause.png)
 
 ## What to do
 
