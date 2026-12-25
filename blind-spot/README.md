@@ -2,11 +2,11 @@
 
 **English** · [中文](README.zh.md) · [Interactive page](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blind-spot/interactive.html) (play the detective yourself; save the file, then open it in a browser)
 
-[![Preview: the detective grows more certain while the culprit waits in the dark](figures/en/film.gif)](film/blind-spot-en.mp4)
+[![Preview: the detective grows more certain while the culprit waits in the dark](figures/en/film.gif)](https://youtu.be/zfOUrSO3ogc)
 
 **Pick the way you like:**
 
-- **Watch**: [an 80-second animated film](film/blind-spot-en.mp4) (with sound; captions are in the picture) · [download](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blind-spot/film/blind-spot-en.mp4)
+- **Watch**: [an 80-second animated film on YouTube](https://youtu.be/zfOUrSO3ogc) (with sound; captions are in the picture) · [download](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blind-spot/film/blind-spot-en.mp4)
 - **Play**: [a printable detective card game](cards/cards-en.pdf) for 2 to 30 people, about 10 minutes, made for classrooms and team meetings
 - **Read**: carry on below, about 3 minutes
 
