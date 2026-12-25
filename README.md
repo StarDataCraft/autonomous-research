@@ -1,5 +1,13 @@
 # Autonomous Research · StarDataCraft
 
+## [查清了谁更像凶手，凶手却是第三个人 / Two suspects, and the culprit is a third person](blind-spot/)
+
+[![两个嫌疑人被灯照着，真凶站在暗处 / Two suspects under a lamp, the culprit in the dark](blind-spot/figures/zh/04_cover.png)](blind-spot/README.zh.md)
+
+[中文图解](blind-spot/README.zh.md) · [English overview](blind-spot/README.md) · [下载交互网页 / Interactive page](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blind-spot/interactive.html)
+
+只查能分出胜负的线索，会更快选出赢家，也更难发现大家都错了。计算机模拟研究，未经同行评审。 / Checking only what separates the candidates finds a winner sooner, and makes it harder to notice that all of them are wrong. Simulation study, not peer reviewed.
+
 ## [压缩度能预言定理的复用吗？ / Does compression foretell reuse?](theorem-reuse/)
 
 [![Celebrated theorems are rarely cited; short tools are cited thousands of times](theorem-reuse/figures/en/01_landscape.png)](theorem-reuse/)

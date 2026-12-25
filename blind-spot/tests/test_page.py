@@ -1,4 +1,5 @@
 """The numbers typed into interactive.html must match the stored results."""
+import csv
 import json
 import re
 from pathlib import Path
@@ -12,20 +13,15 @@ def pred(run, pid):
     return {p["id"]: p for p in s["predictions"]}[pid]
 
 
-def test_bars_match_results():
-    pc = lambda x: round(100 * x)
-    want = [[pc(pred("c2c", "A1")[k]) for k in ("mean_b", "mean_a")], [pc(pred("c2c", "A3")[k]) for k in ("mean_b", "mean_a")],
-            [pc(pred("c1", "C1")[k]) for k in ("mean_b", "mean_a")], None,
-            [pc(pred("c4", "R3")["mean_b"]), pc(pred("c4", "R6")["mean_b"]), pc(pred("c4", "R3")["mean_a"])]]
-    block = HTML[HTML.index("const PAIR="):HTML.index("$$('[data-pair]')")]
-    rows = [[int(x) for x in m.split(",")] for m in re.findall(r"',((?:\d+,?)+)\]", block)]
-    assert len(rows) == 10 and rows[:5] == rows[5:]
-    for got, w in zip(rows, want):
-        assert w is None or got == w
-    assert rows[3][1:] == [pc(pred("c4", "R1")["mean_b"]), pc(pred("c4", "R1")["mean_a"])]
-    import csv
+def test_team_counts_match_results():
+    pc = lambda run, pid, k: round(100 * pred(run, pid)[k])
+    want = [[pc(r, p, "mean_b"), pc(r, p, "mean_a")] for r, p in (("c2c", "A1"), ("c2c", "A3"), ("c1", "C1"))]
+    assert json.loads(re.search(r"TEAMS=(\[\[.*?\]\])", HTML)[1]) == want
+    low, high = pc("c4", "R1", "mean_b"), pc("c4", "R1", "mean_a")
     d = [float(r["detect"]) for r in csv.DictReader((ROOT / "results/c4/worlds.csv").open()) if r["policy"] == "balanced" and r["T"] == "200"]
-    assert rows[3][0] == pc(sum(d) / len(d))
+    even = round(100 * sum(d) / len(d))
+    assert f"从 {low} 个增加到 {high} 个" in HTML and f"from {low} to {high}" in HTML
+    assert f"有 {even} 个团队能发现" in HTML and f"{even} teams notice" in HTML
 
 
 def test_differences_and_verdicts_match_results():

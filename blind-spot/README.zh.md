@@ -1,30 +1,35 @@
-# 当所有假设都错了
+# 查清了是谁更像凶手，凶手却是第三个人
 
-[English](README.md) · **中文** · [研究简报（英文）](reports/briefing.md) · [交互网页](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blind-spot/interactive.html)（保存文件后用浏览器打开）
+[English](README.md) · **中文** · [交互网页](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blind-spot/interactive.html)（保存文件后用浏览器打开）
 
-研究者常挑“最能区分各个假设”的实验来做。在我们的模拟中，这样做更容易选出对的假设，却**更难发现“没有一个是对的”**。结果仅来自模拟，由 AI（Claude）完成，未经同行评审，新颖性评估也不完整。
+侦探手上有甲、乙两个嫌疑人，他只查能把两人区分开的线索。两人都穿 42 码的鞋，于是他跳过了鞋子：“分不出是谁，不用查。”可现场的脚印是 44 码。**两个人都不是凶手，而他恰好跳过了能说明这一点的线索。**
 
-![总览：试验堆在少数条件上，偏差没有被发现](figures/zh/01_overview.png)
+![四格漫画：两个嫌疑人；能区分两人的线索；被跳过的线索；44 码的脚印](figures/zh/01_story.png)
 
-![检出率从 31% 降到 23%，自信而没有警报的误判从 20% 升到 36%](figures/zh/02_result.png)
+研究者如果只做“最能分出理论胜负”的实验，也会掉进同一个坑。我们用计算机模拟了这件事。
 
-![假设重新调参，贴合少数测过的条件，把错误吸收掉](figures/zh/03_cause.png)
+## 如果有 100 个团队
 
-![预留四分之一试验，可以补回部分损失](figures/zh/04_remedy.png)
+![圆点图：发现问题的团队 31 对 23；被误导的 20 对 36；选对理论的 72 对 77](figures/zh/02_result.png)
 
-![五步流程，以及批评程序对 11 次实验的判定](figures/zh/05_process.png)
+只查能分胜负的，不是坏办法。**当正确答案就在候选里**，它更会找到答案。但答案不在候选里时，它不会提醒你。
 
-## 复现
+## 为什么会看不见
 
-需要 Python 3.11 以上和 C 编译器（gcc 或 clang）。在本文件夹中运行：
+![理论微调自己，贴合查过的三个地方，没查的地方却错得很远](figures/zh/03_cause.png)
 
-```bash
-python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.lock && pip install -e '.[test]'
-pytest              # 约 30 秒
-prl verify          # 核对记录链和证据文件
-prl demo            # 几秒钟看到主要现象
-prl reproduce c5b   # 重新模拟一次实验并比对，双核约 2 分钟
-```
+## 怎么办
 
-实验配置在 `configs/`，原始结果在 `results/`，知识库在 `knowledge/records.jsonl`。实验室的组成、使用方法和已知局限见 [README.md](README.md)。
+留四分之一的力气，去查“看起来没用”的东西。在我们的模拟里，每 100 个团队中发现问题的从 43 个增加到 52 个，选对赢家的能力几乎没变。如果平均分配，则有 64 个。
+
+下次下判断前，问自己三句：
+
+1. 有没有完全不同的第三种可能？
+2. 哪些事大家都默认，所以没人去查？
+3. 留了多少力气到处看看？
+
+## 这个结论有多可信
+
+结果来自计算机模拟，没有真人数据。在我们的检查中方向很稳定，但真实研究里影响有多大还不知道；有些类型的错误下，差距会消失。前人提出过相近的想法，我们的文献检索也有限。工作由 AI（Claude）完成，还没有独立研究者审阅。
+
+**想看细节？** [研究简报（英文）](reports/briefing.md) · [实验室的原理与复现方法（英文）](LAB.md)
