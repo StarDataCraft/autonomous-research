@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<title>教科书找错 · Catch the textbook's mistakes</title>
+<meta name="claude:search" content="A bilingual (Chinese and English) spot-the-mistake game built on real pages from public machine-learning tutorials. The player holds a red pen, clicks the wrong words or formulas, then checks each error in a live simulation: diffusion noise, a VAE pipeline, a sampler. Ends with a score against the checking program and a browsable set of red-ink proof pages.">
+<meta name="description" content="拿起红笔，在真实的机器学习教材页里找错，再用实时模拟亲手验证。 Find the real mistakes in published tutorials, then test them yourself.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#9fd3e6,#0f3a4a);--on:light-dark(#0d1a20,#eaf6fa);--paper:#fff;--ink:#14181b;--mut:#56626a;--red:#c8001e;--blue:#0b6b8c;--pale:#e6f4f9;--line:#c5d3d9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;background:var(--desk);color:var(--on);font:16px/1.6 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.1;text-wrap:balance}h2{font-weight:900;font-size:clamp(24px,3.4vw,34px);line-height:1.2}h3{font-size:19px;font-weight:700}
+.w{max-width:1160px;margin:auto;padding:0 18px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.b{min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;border-radius:4px}.b:hover{background:var(--pale)}.b.r{background:var(--red);border-color:var(--red);color:#fff}.b.r:hover{background:#a20018}.b[disabled]{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header.w{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;padding-top:26px;padding-bottom:20px;flex-wrap:wrap}header div{flex:1 1 480px}header p{margin-top:10px;max-width:40em}
+#lang{flex:none;background:none;color:inherit;border:2px solid currentColor}
+</style>
+<header class="w"><div><h1 data-i="title">你能找出教科书里的错吗？</h1><p data-i="lead">下面五页都出自真实发布过的机器学习教程。拿红笔点出错的地方，每页最多落笔三次。小心，有一页可能根本没错。</p></div><button class="b" id="lang">English</button></header>
+<style>
+#tabs{display:flex;gap:4px;align-items:flex-end}#tabs button{min-width:46px;min-height:44px;border:0;background:#ffffff80;color:var(--ink);font-weight:700;border-radius:6px 6px 0 0}#tabs [aria-current]{background:var(--paper);min-height:52px}#tabs .ok::after{content:" ✓";color:var(--red)}#tabs .no::after{content:" ✗";color:var(--mut)}
+#sheet{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);box-shadow:0 2px 0 #0003;scroll-margin-top:60px}
+#page{padding:34px clamp(18px,4vw,54px) 26px}#side{border-left:1px solid var(--line);padding:34px 22px 22px}
+#src{font-size:14px;color:var(--mut);border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:22px;display:flex;justify-content:space-between;gap:12px}
+#text{font:20px/2.15 "Noto Serif SC","Songti SC","SimSun",Georgia,serif;min-height:210px}#text.pen,#text.pen .t{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M2 32l4-11L25 2l7 7-19 19z' fill='%23c8001e' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M2 32l3-8 5 5z' fill='%23222'/%3E%3C/svg%3E") 2 32,pointer}
+#text h3{font:700 23px/1.6 "Noto Sans SC","PingFang SC",sans-serif;margin-top:8px}
+.t{padding:2px 1px;border-radius:3px;border-bottom:1px dashed #b9c6cc;user-select:none}.pen .t:hover{background:#ffe1e5}.t.miss{background:#e9edef;color:var(--mut)}
+.t.hit{color:#7b8488;border:0;background:linear-gradient(var(--red),var(--red)) 0 55%/100% 3px no-repeat;animation:s .45s ease-out}@keyframes s{from{background-size:0 3px}}
+ins{color:var(--red);text-decoration:none;font-weight:700;margin:0 4px;animation:f .5s .35s both}@keyframes f{from{opacity:0}}
+math{font-size:1.04em;font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math}
+#pens{display:flex;gap:8px;margin:0 0 14px;height:26px;align-items:center;font-size:14px;color:var(--mut)}#pens i{width:44px;height:9px;background:var(--red);clip-path:polygon(0 50%,14% 0,100% 0,100% 100%,14% 100%)}#pens i.u{background:#d5dde0}
+#note{min-height:120px;font-size:16px}#note b{color:var(--red)}#note small{display:block;font-size:14px;color:var(--mut);margin-top:8px}#note p+p{margin-top:10px}
+#acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#lab{grid-column:1/-1;background:var(--pale);padding:26px clamp(18px,4vw,54px) 30px}#lab>p{margin:6px 0 16px;max-width:46em}
+@media(max-width:800px){#sheet{grid-template-columns:minmax(0,1fr)}#side{border-left:0;border-top:1px solid var(--line);padding-top:20px}#text{font-size:18px;min-height:0}#page{padding-bottom:18px}}
+</style>
+<main class="w"><nav id="tabs" aria-label="pages"></nav>
+<section id="sheet"><div id="page"><div id="src"><span></span><span></span></div><div id="text" class="pen"></div></div>
+<div id="side"><div id="pens"></div><div id="note" aria-live="polite"></div><div id="acts"><button class="b" id="clean"></button><button class="b" id="give"></button><button class="b r" id="next" hidden></button></div></div>
+<div id="lab" hidden></div></section></main>
+<style>
+#lab canvas{display:block;width:100%;background:#fff;border:1px solid var(--line);touch-action:none}.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}.ctl{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:12px 0}.ctl label{flex:1 1 260px;font-weight:700}input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:4px 14px;font-size:15px}.read b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}.red{color:var(--red)}.blu{color:var(--blue)}.cap{font-size:14px;color:var(--mut);margin-top:6px}.imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.imgs canvas{image-rendering:pixelated;aspect-ratio:1}
+.bars{display:grid;grid-template-columns:4.6em 1fr 3em;gap:8px 10px;align-items:center}.bars span{height:26px;background:#d7e6ec;display:block}.bars i{display:block;height:100%;background:var(--blue);transition:width .25s}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+#end{margin:34px auto}#end .card{background:var(--red);color:#fff;padding:30px clamp(18px,4vw,54px)}#end table{border-collapse:collapse;width:100%;margin:18px 0;font-size:16px}#end th,#end td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid #ffffff59;vertical-align:top}#end p{max-width:46em;margin-top:10px}#end .ctl{margin:20px 0 0}
+#proof{margin:44px auto 0}#proof>p{max-width:44em;margin:8px 0 16px}#strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px}#strip figure{flex:0 0 clamp(640px,100%,860px);scroll-snap-align:start;margin:0;background:#fff}#strip img{display:block;width:100%;height:auto}
+.nav{display:flex;gap:10px;align-items:center;margin-top:6px}
+footer.w{padding-top:34px;padding-bottom:44px;font-size:15px}footer p{max-width:52em;margin-bottom:10px}footer a{color:inherit;font-weight:700}
+</style>
+<section id="end" class="w" hidden><div class="card"></div></section>
+<section id="proof" class="w"><h2 data-i="pt"></h2><p data-i="pp"></p><div id="strip" tabindex="0"></div><div class="nav"><button class="b" id="pv" data-i="pv"></button><button class="b" id="nx" data-i="nx"></button><span id="pn"></span></div></section>
+<footer class="w"><p data-i="f1"></p><p data-i="f2"></p><p><a href="https://github.com/StarDataCraft/autonomous-research/tree/main/publishing-studio" data-i="f3"></a></p></footer>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* ---------- formulas (MathML) */
+const M=s=>`<math>${s}</math>`,mi=(x,n)=>`<mi${n?' mathvariant="normal"':''}>${x}</mi>`,mo=x=>`<mo${'()|'.includes(x)?' stretchy="false"':''}>${x}</mo>`,mn=x=>`<mn>${x}</mn>`,sub=(a,b)=>`<msub>${a}<mrow>${b}</mrow></msub>`,rt=x=>`<msqrt>${x}</msqrt>`,ab=t=>sub(`<mover accent="true">${mi('α')}<mo>¯</mo></mover>`,mi(t)),
+x=t=>sub('<mi>x</mi>',t),xt=x(mi('t')),x0=x(mn(0)),xp=x(mi('t')+mo('−')+mn(1)),beta=sub(mi('β'),mi('t')),om=mn(1)+mo('−')+ab('t'),N='<mi mathvariant="normal">𝒩</mi>',I='<mi mathvariant="normal">I</mi>',hat='<mover accent="true"><mi>y</mi><mo>^</mo></mover>',
+prod=u=>`<munderover><mo>∏</mo><mrow>${mi('i')+mo('=')+mn(1)}</mrow>${mi(u)}</munderover>${sub(mi('α'),mi('i'))}`,arg=y=>`<munder><mi>argmax</mi><mi>j</mi></munder><mspace width=".2em"/>${sub(y,mi('j'))}`;
+/* ---------- the five pages: [zh, en, error key, reply when it is not an error [zh,en]] */
+const P=[
+{ch:['第 1 章　softmax 回归','Chapter 1: softmax regression'],src:'d2l-zh',n:1,
+ t:[['我们希望模型的输出','We want the model’s output '],[M(sub(hat,mi('j'))),0],['可以视为属于类','to be read as the probability of class '],[M(mi('j')),0],['的概率，','，','',],['然后选择具有最大输出值的类别','then take the class with the largest output, '],[M(arg('<mi>y</mi>')),0,'arg'],['作为我们的预测。',', as our prediction.']],
+ fix:{arg:M(arg(hat))},
+ why:[`<p><b>抓到了。</b>前半句刚说模型的输出是 ${M(sub(hat,mi('j')))}，后半句却对 ${M(sub('<mi>y</mi>',mi('j')))} 取最大。没戴“帽子”的 y 是标准答案。</p><p>按印出来的公式，“预测”就是直接抄答案。</p>`,`<p><b>Got it.</b> The sentence says the model’s output is ${M(sub(hat,mi('j')))}, then takes the maximum of ${M(sub('<mi>y</mi>',mi('j')))}. Without its hat, y is the correct answer.</p><p>As printed, “predicting” means copying the answer key.</p>`]},
+{ch:['第 2 章　变分自编码器','Chapter 2: variational autoencoder'],src:'TensorFlow',n:1,
+ t:[['<h3>',''],['生成网络','Generative network','swap'],['</h3>',''],['这定义了近似后验分布 ','This defines the approximate posterior '],[M(mi('q')+mo('(')+mi('z')+mo('|')+mi('x')+mo(')')),0],['，它会将输入取作观测值',', which takes an observation as input'],['并输出一组参数，用于指定隐变量 '+M(mi('z'))+' 的条件分布……',' and outputs the parameters of the distribution of the latent variable '+M(mi('z'))+' …'],['<h3>',''],['推理网络','Inference network','swap'],['</h3>',''],['这定义了观测值的条件分布 ','This defines the distribution of the observation, '],[M(mi('p')+mo('(')+mi('x')+mo('|')+mi('z')+mo(')')),0],['，它会将隐变量样本 '+M(mi('z'))+' 取作输入',', which takes a latent sample '+M(mi('z'))+' as input'],['并输出观测值条件分布的参数……',' and outputs the parameters for the observation …']],
+ fix:{swap:[['推理网络（编码器）','生成网络（解码器）'],['Inference network (encoder)','Generative network (decoder)']]},
+ why:['<p><b>抓到了，两个标题装反了。</b>从图片 x 推出隐变量 z 的，是推理网络，也叫编码器。从 z 画出图片的，才是生成网络。</p>','<p><b>Got it: the two headings are swapped.</b> Going from the picture x to the hidden z is inference, the encoder’s job. Drawing a picture from z is generation.</p>']},
+{ch:['第 1 章　信息论基础','Chapter 1: information theory'],src:'d2l-zh',n:0,
+ t:[['“纳特”相当于比特（bit），','A “nat” is like a bit, '],['但是对数底为 ','but the base of the logarithm is '],[M(mi('e')),0],['而不是 2。',' instead of 2. '],['因此，一个纳特是 ','So one nat is '],[M(`<mfrac>${mn(1)}<mrow>${mi('log',1)+mo('(')+mn(2)+mo(')')}</mrow></mfrac>`+mo('≈')+mn('1.44')),0],[' 比特。',' bits.']],
+ fix:{},why:['<p><b>对，这页没错。</b>1 ÷ ln 2 = 1.4427，四舍五入正好是 1.44。</p><p>校对的一半功夫，是忍住不改本来就对的东西。</p>','<p><b>Right, nothing is wrong here.</b> 1 ÷ ln 2 = 1.4427, which rounds to 1.44.</p><p>Half of proofreading is leaving correct things alone.</p>']},
+{ch:['第 3 章　扩散模型','Chapter 3: diffusion models'],src:'Diffusion Models Class CN',n:2,
+ t:[['每一步加一点噪声：','Each step adds a little noise: '],['<br>',''],[M(mi('q')+mo('(')+xt+mo('|')+xp+mo(')')+mo('=')+N+mo('(')+xt+mo(';')),0],[M(rt(mn(1)+mo('−')+beta)+xp+mo(',')),0],[M(beta+I+mo(')')),0],['<br>',''],['用另一个公式，一步算到任意时刻：','Another formula jumps straight to any time: '],['<br>',''],[M(mi('q')+mo('(')+xt+mo('|')+x0+mo(')')+mo('=')+N+mo('(')+xt+mo(';')),0],[M(rt(ab('t'))+x0+mo(',')),0],[M(rt(om)+I),0,'cov'],[M(mo(')')),0],['<br>',''],['其中 ','where '],[M(ab('t')+mo('=')+prod('T')),0,'lim'],['，',', '],[M(sub(mi('α'),mi('i'))+mo('=')+mn(1)+mo('−')+sub(mi('β'),mi('i'))),0]],
+ fix:{cov:M(mo('(')+om+mo(')')+I),lim:M(ab('t')+mo('=')+prod('t'))},
+ part:{cov:[`<p><b>抓到了：多了一个根号。</b>这个位置要写方差。${M(rt(om))} 是标准差，方差是 ${M(om)}。</p>`,`<p><b>Got it: a square root too many.</b> This slot holds the variance. ${M(rt(om))} is the standard deviation; the variance is ${M(om)}.</p>`],lim:['<p><b>抓到了：上限不该是大写 T。</b>左边随时刻 t 变化，右边却一直乘到最后一步，跟 t 没关系了。</p>','<p><b>Got it: the upper limit should not be capital T.</b> The left side depends on time t, but the right side always multiplies to the very last step.</p>']}},
+{ch:['第 3 章　取样','Chapter 3: sampling'],src:'Diffusion Models Class CN',n:1,
+ t:[['或者保留历史预测值','Or keep past predictions '],['来尝试更好的指导当前步的更新','to guide the current update better '],['（线性多步','(linear multi-step '],['或',' or '],['遗传取样器','genetic samplers','anc'],['）？',')?']],
+ fix:{anc:['祖先采样器','ancestral samplers']},
+ why:['<p><b>抓到了，翻译翻车。</b>原词是 ancestral sampler，“祖先采样器”。它跟基因没关系：先采样“祖先”（噪声更大的图），再从它采样“后代”，一代代走到清晰的图。</p>','<p><b>Got it, a translation slip.</b> The Chinese text says “genetic sampler”. The term is <i>ancestral sampler</i>: draw the ancestor (a noisier image), then its descendant, generation by generation, until the image is clear.</p>']}
+];
+const U={title:['你能找出教科书里的错吗？','Can you catch the textbook’s mistakes?'],lead:['下面五页都出自真实发布过的机器学习教程。拿红笔点出错的地方，每页最多落笔三次。小心，有一页可能根本没错。','These five pages come from machine-learning tutorials that were really published. Click what is wrong with your red pen, up to three marks a page. Careful: one page may have no mistake at all.'],
+pt:['整本校样，在线翻','Leaf through the whole proof'],pp:['程序和 AI 一共在三章里标了 22 处，这里是全部有改动的页。红色是补上的，划掉的是原文，页边写着理由。','The program and an AI marked 22 places in three chapters. These are all the pages with changes: red is added, struck-through is the original, and the margin gives the reason. The pages are in Chinese.'],pv:['上一页','Previous'],nx:['下一页','Next'],
+f1:['教材页摘自三份公开教程（Apache-2.0）：《动手学深度学习》中文版、TensorFlow 官方教程中文版、Hugging Face 扩散模型课程中文版。摘录有删节，公式版式重排。','Passages are from three public Chinese tutorials (Apache-2.0): Dive into Deep Learning, the TensorFlow tutorials, and the Hugging Face Diffusion Models Class. They are abridged, reset, and translated here from Chinese.'],f2:['更正由 AI（Claude）提出，没有专家审阅过。每个模拟都在你的浏览器里实时计算。','The corrections were proposed by an AI (Claude) and have not been reviewed by an expert. Every simulation runs live in your browser.'],f3:['背后的校对程序在 GitHub 上','The checking program is on GitHub'],
+left:['剩余落笔','Marks left'],clean:['这一页没有错','This page is fine'],give:['直接告诉我','Show me'],next:['下一页','Next page'],fin:['看成绩','See my score'],start:n=>[n?'':'',''],
+hint:['读一遍，点你觉得不对的词或公式。','Read it, then click the word or formula you doubt.'],two:['还有一处没找到。','One more is still hiding.'],miss:[['这里没问题，再看看。','这处是对的。','不是这里。'],['That part is fine. Look again.','This bit is correct.','Not here.']],
+wrongclean:['不对，这一页有错。','No, there is a mistake on this page.'],shown:['没找到，答案在这里。','Not found. Here is the answer.'],overclean:['这页其实没有错。','There was nothing wrong here.']};
+/* ---------- state */
+let L=(location.hash==='#en'||(!location.hash&&!/^zh/i.test(navigator.language)))?1:0,cur=0,S=fresh();
+function fresh(){return P.map(()=>({pens:3,got:[],miss:[],done:0,win:0}))}
+try{const o=JSON.parse(localStorage.redpen||'0');if(o&&o.length===P.length)S=o}catch(e){}
+const save=()=>{try{localStorage.redpen=JSON.stringify(S)}catch(e){}};
+const keys=p=>[...new Set(p.t.map(a=>a[2]).filter(Boolean))],tr=k=>U[k][L];
+function draw(msg){
+ const p=P[cur],s=S[cur];document.documentElement.lang=L?'en':'zh-Hans';$$('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));$('#lang').textContent=L?'中文':'English';
+ $('#tabs').innerHTML=P.map((_,i)=>`<button data-p="${i}" ${i===cur?'aria-current="page"':''} class="${S[i].done?(S[i].win?'ok':'no'):''}">${i+1}</button>`).join('');
+ const a=$$('#src span');a[0].textContent=p.ch[L];a[1].textContent=p.src;
+ let nsw=0;$('#text').classList.toggle('pen',!s.done);
+ $('#text').innerHTML=p.t.map((a,i)=>{const h=L&&a[1]!==0?a[1]:a[0];if(/^<(\/?h3|br)>?$/.test(a[0]))return a[0];const k=a[2],hit=k&&(s.got.includes(k)||s.done);let f='';if(hit){f=p.fix[k];if(k==='swap')f=f[L][nsw++];else if(Array.isArray(f))f=f[L];f=`<ins>${f}</ins>`}
+  return `<span role="button" class="t ${hit?'hit':s.miss.includes(i)?'miss':''}" data-t="${i}" ${s.done?'aria-disabled="true"':'tabindex="0"'}>${h}</span>${f}`}).join('');
+ $('#pens').innerHTML=`<span>${tr('left')}</span>`+[0,1,2].map(i=>`<i class="${i<s.pens?'':'u'}"></i>`).join('');
+ const parts=p.part?s.done?keys(p).map(k=>p.part[k][L]).join(''):s.got.map(k=>p.part[k][L]).join(''):'';
+ $('#note').innerHTML=(msg?`<p>${msg}</p>`:'')+(s.done?(p.part?parts:p.why[L].replace(/<b>.*?<\/b>/,m=>s.win?m:'')):parts+(s.got.length?`<p>${tr('two')}</p>`:msg?'':`<p>${tr('hint')}</p>`));
+ $('#clean').textContent=tr('clean');$('#give').textContent=tr('give');$('#clean').hidden=$('#give').hidden=!!s.done;$('#next').hidden=!s.done;$('#next').textContent=S.every(q=>q.done)?tr('fin'):tr('next');
+ lab(s.done);end();save()}
+function finish(w,m){const s=S[cur];s.done=1;s.win=w;draw(m)}
+$('#text').onclick=e=>{const b=e.target.closest('.t');if(!b)return;const s=S[cur],p=P[cur],i=+b.dataset.t,k=p.t[i][2];if(s.done||s.miss.includes(i)||(k&&s.got.includes(k)))return;
+ if(k){s.got.push(k);if(s.got.length===p.n)return finish(1);return draw()}
+ s.miss.push(i);s.pens--;if(s.pens<=0)return finish(0,p.n?tr('shown'):tr('overclean'));draw(U.miss[L][s.miss.length%3])};
+$('#text').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.t')){e.preventDefault();e.target.closest('.t').click()}};
+$('#clean').onclick=()=>{const p=P[cur],s=S[cur];if(!p.n)return finish(1);s.pens--;if(s.pens<=0)return finish(0,tr('shown'));draw(tr('wrongclean'))};
+$('#give').onclick=()=>finish(0);
+$('#next').onclick=()=>{if(S.every(q=>q.done))return $('#end').scrollIntoView({behavior:'smooth'});do cur=(cur+1)%P.length;while(S[cur].done);draw();$('#tabs').scrollIntoView({behavior:'smooth'})};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.p;draw()}};
+$('#lang').onclick=()=>{L=1-L;history.replaceState(null,'',L?'#en':'#zh');draw();count()};
+/* ---------- helpers for the experiments */
+const ink='#14181b',red='#c8001e',blue='#0b6b8c',mut='#56626a';let stop=()=>{};
+const rn=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283185307*Math.random())};
+function cv(c,h){const w=c.clientWidth||300,d=Math.min(2,devicePixelRatio||1);c.style.height=h+'px';c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.font='14px "Noto Sans SC",sans-serif';return[g,w,h]}
+const T=1000,A=[1];for(let t=1;t<=T;t++)A[t]=A[t-1]*(1-(1e-4+(0.02-1e-4)*(t-1)/(T-1)));
+const H=(zh,en,p1,p2)=>`<h3>${L?en:zh}</h3><p>${L?p2:p1}</p>`,z=(a,b)=>L?b:a;
+let labKey='';
+function lab(on){const k=on?cur+'-'+L:'';if(k===labKey)return;labKey=k;stop();stop=()=>{};const el=$('#lab');el.hidden=!on;if(on)LAB[cur](el)}
+const LAB=[
+el=>{ /* argmax */
+ const nm=z(['猫','鸡','狗'],['Cat','Chicken','Dog']);let q,y,n=0,a=0;
+ el.innerHTML=H('试试看：这个“模型”从不出错','Try it: a model that is never wrong','蓝条是模型给每个类别的分数。右边比较两种读法：看分数，还是照印错的公式看标准答案。','Blue bars are the model’s scores. Compare two rules: read the scores, or follow the printed formula and read the answer key.')+
+ `<div class="two"><div class="bars" id="bars"></div><div class="read"><div class="blu">${z('按分数预测，答对','By the scores, correct')}<b id="r1"></b></div><div class="red">${z('按印错的公式，答对','By the printed formula, correct')}<b id="r2"></b></div></div></div><p class="cap" id="tr"></p><div class="ctl"><button class="b" id="one">${z('换一张图','Another picture')}</button><button class="b" id="many">${z('连看 100 张','Run 100 pictures')}</button></div>`;
+ const go=()=>{const o=[rn(),rn(),rn()].map(v=>Math.exp(1.5*v)),s=o[0]+o[1]+o[2];q=o.map(v=>v/s);let u=Math.random();y=u<q[0]?0:u<q[0]+q[1]?1:2;n++;a+=q.indexOf(Math.max(...q))===y},sh=()=>{$('#bars').innerHTML=q.map((v,i)=>`<b>${nm[i]}</b><span><i style="width:${v*100}%"></i></span><em style="font-style:normal">${Math.round(v*100)}%</em>`).join('');$('#r1').textContent=`${a} / ${n}`;$('#r2').textContent=`${n} / ${n}`;$('#tr').textContent=z('标准答案：','Correct answer: ')+nm[y]+z('。印错的公式次次满分，因为它偷看了答案。','. The printed formula always scores 100%, because it reads the answer.')};
+ $('#one').onclick=()=>{go();sh()};$('#many').onclick=()=>{for(let i=0;i<100;i++)go();sh()};go();sh()},
+el=>{ /* VAE */
+ el.innerHTML=H('试试看：谁负责猜，谁负责画','Try it: who guesses, who draws','左边选一个形状，编码器把它推理成中间的一团云（μ 是中心，σ 是大小）。拖动白点，解码器就按这个 z 画出右边的形状。','Pick a shape. The encoder infers a cloud in the middle (μ is its centre, σ its size). Drag the white dot and the decoder draws the shape for that z.')+
+ `<canvas id="v" aria-label="encoder and decoder"></canvas><div class="ctl"><span id="sh"></span><button class="b" id="rs">${z('从云里再抽一个 z','Draw another z from the cloud')}</button></div><p class="cap">${z('示意用的简化模型，规则是手写的，不是训练出的 VAE。','A simplified illustration with hand-written rules, not a trained VAE.')}</p>`;
+ const X=[[-1.1,.8],[1.1,.8],[0,-1]],sg=.32,nm=z(['圆','方','星'],['Circle','Square','Star']);let k=0,p=[...X[0]],box;
+ $('#sh').innerHTML=nm.map((n,i)=>`<button class="b" data-k="${i}" style="margin-right:8px">${n}</button>`).join('');
+ const shape=(g,cx,cy,R,q)=>{const w=X.map(m=>Math.exp(-((q[0]-m[0])**2+(q[1]-m[1])**2)*1.6)),s=w[0]+w[1]+w[2];g.beginPath();for(let i=0;i<=120;i++){const t=i/120*6.283185-1.5708,c=Math.cos(t),d=Math.sin(t),r=(w[0]+w[1]*Math.min(1/Math.abs(c),1/Math.abs(d))*.88+w[2]*(.72+.36*Math.cos(5*(t+1.5708))))/s;g.lineTo(cx+R*r*c,cy+R*r*d)}g.closePath();g.fill()};
+ const d=()=>{const[g,w,h]=cv($('#v'),innerWidth<600?230:290),sm=w<520,m=Math.min(w*.17,h*.36),r=Math.min(w*.15,h*.4),y=h/2+8;box={cx:w/2,cy:y,r:r/1.9};g.textAlign='center';g.fillStyle=blue;shape(g,w*.13,y,m*.55,X[k]);
+  g.fillStyle='#e6f4f9';g.fillRect(w/2-r*1.05,y-r*1.05,r*2.1,r*2.1);for(let i=6;i;i--){g.fillStyle='rgba(11,107,140,.13)';g.beginPath();g.arc(w/2+X[k][0]*box.r,y-X[k][1]*box.r,sg*box.r*i*.5,0,7);g.fill()}g.fillStyle='#fff';g.strokeStyle=red;g.lineWidth=3;g.beginPath();g.arc(w/2+p[0]*box.r,y-p[1]*box.r,7,0,7);g.fill();g.stroke();
+  g.fillStyle=red;shape(g,w*.87,y,m*.55,p);g.fillStyle=ink;g.fillText('x',w*.13,20);g.fillText('z',w/2,20);g.fillText(z('新的 x','new x'),w*.87,20);
+  g.strokeStyle=ink;g.lineWidth=2;[[.23,.33,z('编码器','encoder'),z('推理','infer')],[.67,.77,z('解码器','decoder'),z('生成','generate')]].forEach(([a,b,s,u])=>{g.beginPath();g.moveTo(w*a,y);g.lineTo(w*b,y);g.lineTo(w*b-7,y-6);g.moveTo(w*b,y);g.lineTo(w*b-7,y+6);g.stroke();if(sm){g.fillText(s,w*(a<.5?.24:.76),h-14)}else{g.fillText(s,w*(a+b)/2,y-14);g.fillText(u,w*(a+b)/2,y+24)}})};
+ const c=$('#v'),mv=e=>{const b=c.getBoundingClientRect(),q=[(e.clientX-b.left-box.cx)/box.r,-(e.clientY-b.top-box.cy)/box.r].map(v=>Math.max(-1.9,Math.min(1.9,v)));p=q;d()};c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);mv(e)};c.onpointermove=e=>{if(e.buttons)mv(e)};
+ const re=()=>{p=X[k].map(m=>m+sg*rn());d()};$('#rs').onclick=re;$('#sh').onclick=e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;re()}};const o=new ResizeObserver(d);o.observe(c.parentNode);stop=()=>o.disconnect();d()},
+el=>{ /* nats */
+ el.innerHTML=H('试试看：同一份惊讶，两把尺子','Try it: one surprise, two rulers','越不可能的事发生了，信息量越大。比特和纳特只是单位不同，像英寸和厘米。','The less likely an event, the more information it carries. Bits and nats are just two units, like inches and centimetres.')+
+ `<div class="ctl"><label>${z('这件事发生的概率','Probability of the event')} <span id="pp"></span><input type="range" id="p" min="1" max="99" value="25"></label></div><div class="read"><div class="blu">${z('用纳特量','In nats')}<b id="na"></b></div><div class="red">${z('用比特量','In bits')}<b id="bi"></b></div><div>${z('比特 ÷ 纳特','Bits ÷ nats')}<b id="ra"></b></div></div><p class="cap">${z('怎么拖，比值都是 1.4427。','Drag as you like: the ratio stays at 1.4427.')}</p>`;
+ const d=()=>{const p=$('#p').value/100,n=-Math.log(p),b=-Math.log2(p);$('#pp').textContent=Math.round(p*100)+'%';$('#na').textContent=n.toFixed(3);$('#bi').textContent=b.toFixed(3);$('#ra').textContent=(b/n).toFixed(4)};$('#p').oninput=d;d()},
+el=>{ /* diffusion */
+ el.innerHTML=H('试试看：4000 个点，一步一步加噪声','Try it: 4,000 points, noised step by step','灰色柱子是真的一步步加噪声走出来的结果。红线是书上印的公式，蓝线是更正后的公式。看谁对得上。','Grey bars are the result of really adding noise one step at a time. The red curve is the printed formula, the blue one the correction. See which fits.')+
+ `<div class="ctl"><label>${z('时刻','Time')} t = <span id="tt"></span><input type="range" id="t" min="10" max="1000" step="10" value="100"></label><button class="b" id="play">${z('播放','Play')}</button></div>
+ <div class="two"><div><canvas id="h" aria-label="histogram"></canvas><div class="read" style="margin-top:10px"><div>${z('实测方差','Measured variance')}<b id="mv"></b></div><div class="red">${z('书上印的','As printed')}<b id="pv1"></b></div><div class="blu">${z('更正后','Corrected')}<b id="cv1"></b></div></div></div>
+ <div><div class="imgs"><div><canvas id="i1" width="28" height="28"></canvas><p class="cap blu">${z('连乘到 t','Product up to t')}</p></div><div><canvas id="i2" width="28" height="28"></canvas><p class="cap red">${z('连乘到 T','Product up to T')}</p></div></div><p class="cap">${z('上限写成 T，任何时刻都直接是一片雪花，图永远不会“慢慢”变糊。','With T as the limit every moment is already pure static: the picture never fades gradually.')}</p></div></div><p class="cap" id="late"></p>`;
+ const n=4000,X=1.2,sn=[new Float32Array(n).fill(X)];let v=Float32Array.from(sn[0]);for(let t=1;t<=T;t++){const b=1-A[t]/A[t-1],a=Math.sqrt(1-b),s=Math.sqrt(b);for(let i=0;i<n;i++)v[i]=a*v[i]+s*rn();if(t%10===0)sn.push(Float32Array.from(v))}
+ const o=document.createElement('canvas');o.width=o.height=28;const q=o.getContext('2d',{willReadFrequently:true});q.fillStyle='#000';q.fillRect(0,0,28,28);q.strokeStyle='#fff';q.lineWidth=3;q.lineCap=q.lineJoin='round';q.beginPath();q.moveTo(8,7);q.lineTo(19,7);q.lineTo(13,13);q.bezierCurveTo(23,13,22,23,13,23);q.lineTo(8,21);q.stroke();const im=[...q.getImageData(0,0,28,28).data].filter((_,i)=>i%4===0).map(c=>c/127.5-1),ep=im.map(rn);
+ const pic=(id,a)=>{const g=$(id).getContext('2d'),D=g.createImageData(28,28);im.forEach((c,i)=>{const u=Math.max(0,Math.min(255,(Math.sqrt(a)*c+Math.sqrt(1-a)*ep[i]+1.6)*80));D.data.set([u,u,u,255],i*4)});g.putImageData(D,0,0)};
+ const d=()=>{const t=+$('#t').value,s=sn[t/10],a=A[t],m=Math.sqrt(a)*X,V=1-a,Vp=Math.sqrt(1-a);$('#tt').textContent=t;let e=0,f=0;for(const c of s)e+=c;e/=n;for(const c of s)f+=(c-e)**2;f/=n;$('#mv').textContent=f.toFixed(3);$('#pv1').textContent=Vp.toFixed(3);$('#cv1').textContent=V.toFixed(3);
+  const[g,w,h]=cv($('#h'),260),B=56,ct=new Array(B).fill(0);for(const c of s){const i=Math.floor((c+3.5)/7*B);if(i>=0&&i<B)ct[i]++}const den=u=>u/n/(7/B),pk=Math.max(1/Math.sqrt(6.2832*V),...ct.map(den))*1.08,Y=u=>h-24-(h-44)*u/pk;g.fillStyle='#c3ccd0';ct.forEach((c,i)=>g.fillRect(i*w/B+.5,Y(den(c)),w/B-1,h-24-Y(den(c))));
+  [[Vp,red,[8,5]],[V,blue,[]]].forEach(([r,c,ds])=>{g.strokeStyle=c;g.lineWidth=3;g.setLineDash(ds);g.beginPath();for(let i=0;i<=w;i+=2){const u=i/w*7-3.5;g.lineTo(i,Y(Math.exp(-((u-m)**2)/2/r)/Math.sqrt(6.283185*r)))}g.stroke()});g.setLineDash([]);g.fillStyle=mut;g.textAlign='center';for(let u=-3;u<=3;u++)g.fillText(u,(u+3.5)/7*w,h-6);
+  pic('#i1',a);pic('#i2',A[T]);$('#late').textContent=t>600?z('注意：t 很大时两条线几乎重合。所以这个错不容易在最后的结果里露馅。','Notice: for large t the two curves almost coincide, which is why this mistake is easy to miss at the end.'):''};
+ let id=0;const halt=()=>{clearInterval(id);id=0;$('#play')&&($('#play').textContent=z('播放','Play'))};$('#t').oninput=()=>{halt();d()};$('#play').onclick=()=>{if(id)return halt();if(+$('#t').value>=1000)$('#t').value=10;$('#play').textContent=z('暂停','Pause');id=setInterval(()=>{const r=$('#t');r.value=+r.value+10;d();if(+r.value>=1000)halt()},70)};
+ const O=new ResizeObserver(d);O.observe($('#h').parentNode);stop=()=>{clearInterval(id);O.disconnect()};d()},
+el=>{ /* samplers */
+ el.innerHTML=H('试试看：同一个祖先，会有几种后代？','Try it: one ancestor, how many kinds of descendants?','十六次取样都从左边同一个噪声点出发，走到右边。拧大随机性，看它们怎么分家。','Sixteen runs start from the same noise value on the left and move right. Turn up the randomness and watch the family split.')+
+ `<canvas id="s" aria-label="sampling paths"></canvas><div class="ctl"><label>${z('每一步的随机性','Randomness at each step')} η = <span id="ev"></span><input type="range" id="e" min="0" max="100" value="100"></label><button class="b" id="ag">${z('再繁衍一次','Run again')}</button></div><p class="cap" id="sc"></p>`;
+ let Q=[];const m=1.5,vr=.04,eps=(x,a)=>{const V=a*vr+1-a,c=Math.sqrt(a)*m,l=Math.exp(-((x-c)**2)/2/V),r=Math.exp(-((x+c)**2)/2/V),p=l/(l+r||1e-300);return Math.sqrt(1-a)*(p*(x-c)+(1-p)*(x+c))/V};
+ const run=()=>{const et=$('#e').value/100,ts=[...Array(51)].map((_,i)=>Math.round(T*(1-i/50)));Q=[...Array(16)].map(()=>{let x=.25;const r=[x];for(let i=0;i<50;i++){const a=A[ts[i]],b=A[ts[i+1]],e=eps(x,a),s=et*Math.sqrt((1-b)/(1-a))*Math.sqrt(1-a/b),x0=(x-Math.sqrt(1-a)*e)/Math.sqrt(a);x=Math.sqrt(b)*x0+Math.sqrt(Math.max(0,1-b-s*s))*e+s*rn();r.push(x)}return r});d()};
+ const d=()=>{const[g,w,h]=cv($('#s'),270),L0=16,R0=w-70,Y=v=>h/2-v*h/6.6;g.fillStyle='#d9edf4';[1,-1].forEach(k=>g.fillRect(R0,Y(k*m+.45),60,Y(k*m-.45)-Y(k*m+.45)));g.fillStyle=ink;g.textAlign='center';g.fillText(z('图 A','Image A'),R0+32,Y(m)+5);g.fillText(z('图 B','Image B'),R0+32,Y(-m)+5);Q.forEach(r=>{g.strokeStyle=r[50]>0?blue:red;g.globalAlpha=.6;g.lineWidth=2;g.beginPath();r.forEach((v,i)=>g.lineTo(L0+(R0-L0)*i/50,Y(v)));g.stroke()});g.globalAlpha=1;g.fillStyle=ink;g.beginPath();g.arc(L0,Y(.25),6,0,7);g.fill();
+  const u=Q.filter(r=>r[50]>0).length,e=+$('#e').value;$('#ev').textContent=(e/100).toFixed(2);$('#sc').textContent=e?z(`${u} 个走到图 A，${16-u} 个走到图 B。η = 1 就是祖先采样：每一代都重新掷一次骰子。`,`${u} reached image A and ${16-u} image B. η = 1 is ancestral sampling: every generation rolls the dice again.`):z('η = 0：十六条路完全重合。没有随机性，同一个祖先只有一种后代。','η = 0: all sixteen paths coincide. With no randomness, one ancestor has one kind of descendant.')};
+ $('#e').oninput=run;$('#ag').onclick=run;const o=new ResizeObserver(d);run();o.observe($('#s').parentNode);stop=()=>o.disconnect()}
+];
+/* ---------- result */
+function end(){const on=S.every(s=>s.done);$('#end').hidden=!on;if(!on)return;const w=S.map(s=>s.win),y=w.reduce((a,b)=>a+b,0),pr=[1,1,1,1,0],nm=z(['偷看答案的 argmax','装反的标题','没有错的那页','多余的根号和写错的上限','“遗传”取样器'],['The argmax that peeks','Swapped headings','The page with no mistake','The extra root and the wrong limit','The “genetic” sampler']);
+ $('#end .card').innerHTML=`<h2>${z(`你答对 ${y} 页，校对程序答对 4 页`,`You got ${y} pages right. The checking program got 4.`)}</h2><table><tr><th></th><th>${z('你','You')}</th><th>${z('程序','Program')}</th></tr>${nm.map((n,i)=>`<tr><td>${n}</td><td>${w[i]?'✓':'✗'}</td><td>${pr[i]?'✓':'✗'}</td></tr>`).join('')}</table>
+ <p>${z('程序会推公式，不会读心。根号和上限的错，它靠一步步推导查出来；“遗传取样器”它完全没发现，是 AI 通读时看出来的。标题那条规则则是读过这一章之后才写的，不算它的真本事。','The program can derive formulas, not read minds. It caught the square root and the limit by working through the algebra. It missed the “genetic sampler” completely; an AI found that by reading. And its rule about the headings was written after that chapter had been read, so that one is not a fair win.')}</p><p>${z('它也会冤枉人：在另外 12 章里，不算缺图和缺章造成的提示，它给出 8 条中等以上的意见，其中 6 条是误报。','It also accuses the innocent: on 12 other chapters, leaving aside notes caused by missing images and chapters, 6 of its 8 more serious comments were false alarms.')}</p>
+ <div class="ctl"><button class="b" id="cp">${z('复制我的成绩','Copy my score')}</button><button class="b" id="re">${z('重新来过','Play again')}</button></div>`;
+ $('#cp').onclick=async e=>{const s=z(`教科书找错：我 ${y}/5，校对程序 4/5。${w.map(v=>v?'🟥':'⬜').join('')} `,`Catch the textbook’s mistakes: me ${y}/5, the program 4/5. ${w.map(v=>v?'🟥':'⬜').join('')} `)+(location.protocol.startsWith('http')&&!/claudeusercontent|claude\.ai/.test(location.host)?location.origin+location.pathname:'');try{await navigator.clipboard.writeText(s);e.target.textContent=z('已复制','Copied')}catch(_){e.target.textContent=s}};
+ $('#re').onclick=()=>{S=fresh();cur=0;draw();scrollTo({top:0,behavior:'smooth'})}}
+/* ---------- proof pages */
+const st=$('#strip');st.innerHTML=[...Array(14)].map((_,i)=>`<figure><img loading="lazy" width="1075" height="1113" src="pages/${String(i+1).padStart(2,'0')}.webp" alt="proof page ${i+1}"></figure>`).join('');
+const at=()=>Math.round(st.scrollLeft/(st.firstChild.offsetWidth+14)),count=()=>{$('#pn').textContent=`${at()+1} / 14`},go=n=>st.scrollTo({left:n*(st.firstChild.offsetWidth+14),behavior:'smooth'});
+st.onscroll=count;$('#pv').onclick=()=>go(at()-1);$('#nx').onclick=()=>go(at()+1);st.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();go(at()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(at()-1)}};
+draw();count();
+}
+</script></body></html>
