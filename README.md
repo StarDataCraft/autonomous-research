@@ -10,7 +10,9 @@
 
 ## [查清了谁更像凶手，凶手却是第三个人 / Two suspects, and the culprit is a third person](blind-spot/)
 
-[![两个嫌疑人被灯照着，真凶站在暗处 / Two suspects under a lamp, the culprit in the dark](blind-spot/figures/zh/04_cover.png)](blind-spot/README.zh.md)
+[![侦探越来越确定，真凶却在暗处 / The detective grows certain while the culprit waits in the dark](blind-spot/figures/zh/film.gif)](blind-spot/film/blind-spot-zh.mp4)
+
+**80 秒短片 / Film**：[中文](blind-spot/film/blind-spot-zh.mp4) · [English](blind-spot/film/blind-spot-en.mp4)　**可打印卡牌 / Card game**：[中文](blind-spot/cards/cards-zh.pdf) · [English](blind-spot/cards/cards-en.pdf)
 
 [中文图解](blind-spot/README.zh.md) · [English overview](blind-spot/README.md) · [下载交互网页 / Interactive page](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blind-spot/interactive.html)
 

@@ -2,6 +2,14 @@
 
 [English](README.md) · **中文** · [交互网页](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blind-spot/interactive.html)（可以亲自当一回侦探；保存文件后用浏览器打开）
 
+[![动画预览：侦探越来越确定，真凶却在暗处](figures/zh/film.gif)](film/blind-spot-zh.mp4)
+
+**选一种你喜欢的方式：**
+
+- **看**：[80 秒动画短片](film/blind-spot-zh.mp4)（有声音，字幕已在画面里）· [下载](https://github.com/StarDataCraft/autonomous-research/raw/refs/heads/main/blind-spot/film/blind-spot-zh.mp4)
+- **玩**：[可打印的侦探卡牌](cards/cards-zh.pdf)，2 至 30 人，约 10 分钟，适合课堂和团队会议
+- **读**：继续往下看，约 3 分钟
+
 侦探手上有甲、乙两个嫌疑人，他只查能把两人区分开的线索。两人都穿 42 码的鞋，于是他跳过了鞋子：“分不出是谁，不用查。”可现场的脚印是 44 码。**两个人都不是凶手，而他恰好跳过了能说明这一点的线索。**
 
 ![四格漫画：两个嫌疑人；能区分两人的线索；被跳过的线索；44 码的脚印](figures/zh/01_story.png)

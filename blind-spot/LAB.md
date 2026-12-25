@@ -48,3 +48,16 @@ The runner currently supports one experiment family (`src/prl/blindspot`). A dif
 - One historical line in `records.jsonl` (c3, version 1) contains `NaN`, which strict JSON parsers refuse. Version 2 corrects it; history was not rewritten.
 - Misfit tests are calibrated on average over the rivals' prior. Some corners reach about 0.17 against a nominal 0.05.
 - c5 was preregistered, aborted before producing results, and rerun after a feasibility fix in the code. See `method:response-c5`.
+
+## Rebuild the film and the cards
+
+Needs Playwright with Chrome or Chromium, FFmpeg, NumPy and the Noto Sans CJK fonts. Set `CHROME` to the browser's path if Playwright has no browser of its own.
+
+```bash
+cd film
+python3 render.py zh picture.mp4 && python3 sound.py sound.wav
+ffmpeg -i picture.mp4 -i sound.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-16:TP=-1.5 -ar 48000 -c:a aac blind-spot-zh.mp4
+python3 ../cards/make_cards.py
+```
+
+The picture is a function of time in `film/film.html`; the sound is synthesised in `film/sound.py` from the same event times. No recorded or third-party audio is used.
