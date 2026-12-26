@@ -1,5 +1,7 @@
 # 教材里的公式错了，校样会告诉你错在哪、凭什么
 
+**[上传你自己的稿子，让它批改](https://stardatacraft.github.io/autonomous-research/redpen/check/#zh)**：支持 Word、PDF、Markdown、LaTeX、文本和 Notebook。全部在浏览器里运行，稿子不上传。按规则检查，不调用人工智能模型，会漏也会误报。
+
 [English](README.md) · **中文** · [红字校样 PDF](proof/proof-zh.pdf) · [可在 Word 里审的修订稿](proof/proof-zh.docx)
 
 **[打开就能玩：你能找出教科书里的错吗？](https://stardatacraft.github.io/autonomous-research/redpen/#zh)**

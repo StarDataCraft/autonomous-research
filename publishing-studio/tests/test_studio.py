@@ -254,3 +254,47 @@ def test_pdf_proof(pj, tmp_path):
     from sps import proof as R
     e = pj.chapters()[0].elements[1]; pj.propose(e.eid, e.md, e.md.replace("输入", "观测值"), "理由 √(1−ᾱ_t)", "依据", "t", "automation", "source", "correction")
     r = R.pdf_proof(pj, PL.profile(pj), "zh", tmp_path / "proof.pdf"); assert r["ok"] and (tmp_path / "proof.pdf").exists(), r
+
+
+# ---- browser edition
+from sps import web as B
+
+DIFF = r"""# 扩散
+
+每步 $q(x_t|x_{t-1}) = \mathcal{N}(x_t; \sqrt{1-\beta_t} x_{t-1}, \beta_t I)$，于是 $q(x_t|x_0) = \mathcal{N}(x_t; \sqrt{\bar{\alpha}_t} x_0, \sqrt{1-\bar{\alpha}_t} I)$，其中 $\bar{\alpha}_t = \prod_{i=1}^T \alpha_i$。
+
+反向传到需要梯度。这是是对的,没错。见 $a*b*c$ 与 `x*y*z`。
+"""
+
+
+def test_browser_edition_fixes_and_offsets():
+    src, chs = B.load("a.md", DIFF.encode()); r = B.check(chs, []); els = {e["id"]: e for e in B.document(chs)}
+    f = {x["rule"]: x for x in r["findings"]}
+    assert f["gaussian-chain"]["fix"] == [[r"\sqrt{1-\bar{\alpha}_t}", r"(1-\bar{\alpha}_t)"]] and f["free-index"]["fix"][0][1].endswith("^t") and f["typo"]["fix"] == [["反向传到", "反向传播"]] and "doubled-word" in f and "halfwidth-punctuation" in f
+    for x in r["findings"]:
+        e = els[x["eid"]]
+        assert all(o in src[e["a"]:e["b"]] for o, _ in x["fix"] or [])
+    assert "$a*b*c$" in chs[0].elements[-1].md and "`x*y*z`" in chs[0].elements[-1].md
+    ok = B.check(B.load("a.md", DIFF.replace(r"\sqrt{1-\bar{\alpha}_t} I", r"(1-\bar{\alpha}_t) I").replace("^T", "^t").encode())[1], [])["findings"]
+    assert not {"gaussian-chain", "free-index"} & {x["rule"] for x in ok}
+
+
+def test_browser_numbering():
+    r = B.check(B.load("a.txt", "第一章 绪论\n\n图1.1 结构\n\n图1.2 流程\n\n图1.2 结果\n\n如图1.3所示，效果很好。\n\n1.1 甲\n\n文字\n\n1.3 乙\n\n文字".encode())[1], [])["findings"]
+    assert {"number-repeated", "number-missing", "section-number"} <= {x["rule"] for x in r}
+
+
+def test_word_comments_leave_the_text_alone(tmp_path):
+    import docx, io, zipfile
+    d = docx.Document(); d.add_heading("第一章 绪论", 1); d.add_paragraph("反向传到需要梯度。"); d.add_table(1, 1).cell(0, 0).text = "表格"; d.add_paragraph("最后一段"); b = io.BytesIO(); d.save(b); raw = b.getvalue()
+    _, chs = B.load("a.docx", raw); f = next(x for x in B.check(chs, [], word=True)["findings"] if x["rule"] == "typo"); p = next(e["p"] for e in B.document(chs) if e["id"] == f["eid"])
+    one = B.annotate_docx(raw, [{"p": p, "text": "a < b\n第二行"}]); two = B.annotate_docx(one, [{"p": p, "text": "再一条"}]); x = docx.Document(io.BytesIO(two))
+    assert [q.text for q in x.paragraphs] == [q.text for q in d.paragraphs]
+    c = zipfile.ZipFile(io.BytesIO(two)).read("word/comments.xml").decode(); assert c.count("<w:comment ") == 2 and 'w:id="1"' in c
+    m = next(q for q in x.paragraphs if "反向传到" in q.text)._p.xml; assert "commentRangeStart" in m and m.count("commentReference") == 2
+
+
+def test_own_terms_always_apply_and_win():
+    T_ = [{"id": "s", "en": "sampling", "zh": "采样", "zh_alt": ["抽样"], "ja": "", "ja_alt": []}]
+    r = B.check(B.load("a.md", "# 甲\n\n先取样，用 DM 模型和 ADM。见 $DM$。\n\n采样与抽样。".encode())[1], T_, [[["取样", "采样"], "抽样"], [["DM"], "扩散模型"]])["findings"]
+    assert {tuple(x["fix"][0]) for x in r if x["rule"] == "own-term"} == {("取样", "抽样"), ("采样", "抽样"), ("DM", "扩散模型")} and not any(x["rule"] == "term-inconsistency" for x in r)

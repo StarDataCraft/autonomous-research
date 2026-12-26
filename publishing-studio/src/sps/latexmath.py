@@ -189,7 +189,7 @@ class Parser:
             body = self.term()
             if sign < 0: body = N("neg", (body,))
             return N("sum" if t == r"\sum" else "prod", (v, lo, hi, body))
-        if t == r"\operatorname*" and self.t[self.i:self.i + 1] == ["{"] and "".join(self.t[self.i + 1:self.i + 7]) in ("argmax", "argmin"):
+        if t in (r"\operatorname*", r"\operatorname") and self.t[self.i:self.i + 1] == ["{"] and "".join(self.t[self.i + 1:self.i + 7]) in ("argmax", "argmin"):
             nm = self.name(t); idx = self.index(); return N(nm, (idx[0].a[0], self.term()))
         if t in (r"\partial", r"\nabla") and self.peek() == "_":
             idx = self.index(); f = self.factor(); return N("partial", (idx[0], f))

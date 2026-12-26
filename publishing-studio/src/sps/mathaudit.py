@@ -403,7 +403,16 @@ print("RESULT minimum", "verified" if grad == [0, 0] and pos else "inconclusive"
 PACKS = [pack_gaussian_chain, pack_elbo, pack_reparam, pack_cross_entropy]
 
 
+def run_script_text(code):
+    """Run a generated script in this process (browser edition, where no second process exists)."""
+    import contextlib, io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): exec(compile(code, "check", "exec"), {"__name__": "__main__"})
+    return dict(re.findall(r"^RESULT (\w+) (\w+)$", buf.getvalue(), re.M)), buf.getvalue().strip()
+
+
 def run_script(path: Path, timeout=120):
+    if sys.platform == "emscripten": return run_script_text(Path(path).read_text())
     p = subprocess.run([sys.executable, "-I", str(path)], capture_output=True, text=True, timeout=timeout)
     res = dict(re.findall(r"^RESULT (\w+) (\w+)$", p.stdout, re.M))
     return res, (p.stdout + p.stderr).strip()

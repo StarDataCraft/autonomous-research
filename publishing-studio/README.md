@@ -4,6 +4,8 @@
 
 **[Play it now: can you catch the textbook’s mistakes?](https://stardatacraft.github.io/autonomous-research/redpen/#en)**
 
+**[Check your own draft in the browser](https://stardatacraft.github.io/autonomous-research/redpen/check/#en)**
+
 [![The red-pen game](figures/play_en.png)](https://stardatacraft.github.io/autonomous-research/redpen/#en)
 
 Problems in a manuscript are best shown on the page: strike out what is wrong, write in what is right, and put the reason beside it.
@@ -27,3 +29,14 @@ The same tool checks code, terms and figures, manages a Chinese-to-Japanese edit
 Formula errors come from derivation scripts you can re-run. Wording corrections were proposed by an AI (Claude); **no expert has reviewed them**. The tracked-changes file has not been tested in Microsoft Word itself. See the [evaluation, including false alarms](docs/EVALUATION.md) and the [limitations](docs/LIMITATIONS_AND_ROADMAP.md).
 
 [Install](docs/INSTALL.md) · [User guide](docs/USER_GUIDE.md) · Code: MIT. Sample texts: third-party works under Apache-2.0, see [NOTICE](NOTICE).
+
+## Browser edition
+
+[The upload page](https://stardatacraft.github.io/autonomous-research/redpen/check/#en) runs the rule-based checks on a Word, PDF, Markdown, LaTeX, text or notebook file inside the reader's browser (Python through Pyodide). The page has no server side and its security policy blocks requests to other sites.
+
+- It returns the corrected source for text formats (only the changes the author accepted), the original Word file with comments, or a list of notes.
+- It calls no AI model. It does not judge facts, argument or style, and it does not translate.
+- It reads code but never runs it. Formulas in PDF files are not checked, and scans need text recognition first.
+- It misses errors and raises false alarms. The commented Word file was validated with python-docx and LibreOffice, not with Microsoft Word.
+
+`src/sps/web.py` holds the browser code. `python make_web.py <site>` rebuilds `check/engine/sps.zip` and `terms.json`. The third-party runtime files (`engine/pyodide*`, `sympy.zip`, `lib/`) are stored only on the `gh-pages` branch, under `redpen/check/`; `play/check/THIRD-PARTY.txt` lists their versions and licences.

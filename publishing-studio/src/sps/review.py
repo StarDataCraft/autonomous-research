@@ -121,7 +121,8 @@ def pedagogical(ch, r, ctx):
         drill = es and es[0].kind == "heading" and re.search(r"练习|習題|演習|[Ee]xercise", es[0].text)   # parallel wording is normal there
         ps = [] if drill else [e for e in es if e.kind == "para" and len(re.sub(r"\$[^$]*\$", "", e.text)) > 18]
         for i, a in enumerate(ps):
-            for b in ps[i + 1:]:
+            for b in ps[i + 1:i + 13]:      # nearby repetition only; keeps long unstructured texts fast
+                if min(len(a.text), len(b.text)) < 0.4 * max(len(a.text), len(b.text)): continue
                 k = difflib.SequenceMatcher(None, a.text, b.text).ratio()
                 if k > 0.62: out.append(F("pedagogical", "near-duplicate", "medium", b.eid, f"repeats {a.eid} almost verbatim ({k:.0%} similar)", a.text[:100] + " ⟷ " + b.text[:100], "heuristic", key=a.eid))
         for e in es:

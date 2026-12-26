@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<title>交稿批改 · Check your draft</title>
+<meta name="description" content="上传书稿或草稿，红笔直接批在稿子上。全部在你的浏览器里完成，稿子不会上传。 Upload a draft and get it marked in red, entirely inside your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#9fd3e6,#0f3a4a);--on:light-dark(#0d1a20,#eaf6fa);--paper:#fff;--ink:#14181b;--mut:#56626a;--red:#c8001e;--blue:#0b6b8c;--pale:#e6f4f9;--line:#c5d3d9}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--on);font:16px/1.6 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+html:lang(en) body{font-family:"Helvetica Neue",Arial,system-ui,"PingFang SC","Noto Sans SC",sans-serif}
+h1,h2,h3,p{margin:0}h1{font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.1;text-wrap:balance}h2{font-weight:900;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.w{max-width:1240px;margin:auto;padding-left:18px;padding-right:18px}a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.b{min-height:44px;padding:8px 18px;border:2px solid #14181b;background:#fff;color:#14181b;font-weight:700;border-radius:4px}.b:hover{background:var(--pale)}.b.r{background:var(--red);border-color:var(--red);color:#fff}.b.r:hover{background:#a20018}.b[disabled]{opacity:.5}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;padding-top:26px;padding-bottom:20px;flex-wrap:wrap}header>div:first-child{flex:1 1 480px}header p{margin-top:10px;max-width:42em}.top{display:flex;gap:10px;align-items:center;font-weight:700}
+#lang{background:none;color:inherit;border-color:currentColor}
+/* hand-in tray */
+#tray{background:var(--paper);color:var(--ink);padding:30px clamp(18px,4vw,54px);box-shadow:0 2px 0 #0003}
+#drop{border:3px dashed var(--blue);padding:34px 20px;text-align:center;display:grid;gap:12px;justify-items:center}#drop.on{background:var(--pale)}#drop strong{font-size:22px}#drop span{color:var(--mut)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}#more{margin-top:18px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}summary::before{content:"+";color:var(--red);font-size:20px;margin-right:8px}details[open]>summary::before{content:"−"}textarea{width:100%;min-height:130px;border:1px solid var(--line);padding:10px;background:#fff;color:var(--ink);font-size:16px}
+.priv{margin-top:18px;padding:12px 16px;background:var(--pale)}
+#prog{margin-top:20px}#prog i{display:block;height:10px;background:var(--red);width:0;transition:width .3s}#prog div{background:#dfe7ea}#prog p{margin-bottom:8px;font-weight:700}#err{margin-top:16px;color:var(--red);font-weight:700}
+.can{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:34px}.can h2{font-size:21px;margin-bottom:8px}.can ul{margin:0;padding-left:1.2em}.can li{margin-bottom:5px}
+/* marked manuscript */
+#bar{position:sticky;top:0;z-index:3;background:var(--paper);color:var(--ink);border-bottom:2px solid #14181b;padding:12px clamp(14px,3vw,30px);display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#sum{font-weight:900;font-size:20px}#fil{display:flex;gap:6px;flex-wrap:wrap}#fil button{min-height:40px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 14px;font-size:15px}#fil [aria-pressed=true]{background:#14181b;color:#fff;border-color:#14181b}
+#ms{background:var(--paper);color:var(--ink);padding:10px 0 40px}
+.p{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0 28px;padding:8px clamp(18px,4vw,54px)}.p>.x{font:18px/1.95 "Noto Serif SC","Songti SC","SimSun",Georgia,serif;overflow-wrap:anywhere}html:lang(en) .p>.x{font-family:Georgia,"Songti SC",serif}
+.p.h>.x{font-family:inherit;font-weight:900;font-size:21px;line-height:1.5}.p.has{background:linear-gradient(90deg,#fff 0,#fff)}.x pre{font:14px/1.5 ui-monospace,Consolas,monospace;background:#f3f6f7;padding:10px;margin:4px 0;overflow-x:auto;max-height:340px;white-space:pre}.x .cap{color:var(--mut);font-size:15px}.x .katex-display{overflow-x:auto;overflow-y:hidden;margin:.4em 0}
+del{color:#7b8488;text-decoration:line-through 2px var(--red)}del .katex{position:relative;display:inline-block}del .katex::after{content:"";position:absolute;left:0;right:0;top:52%;height:2px;background:var(--red)}ins{color:var(--red);text-decoration:none;font-weight:700;margin:0 3px}mark{background:#ffdde2;color:inherit}
+.c{font-size:15px;line-height:1.55;border-top:2px solid var(--red);padding:8px 0 12px}.c.heur{border-top:2px dashed #9aa7ad}.c b{color:var(--red)}.c.heur b{color:var(--ink)}.c .tag{color:var(--mut);font-size:14px}.c .wh{overflow-wrap:anywhere;margin-top:3px}.c .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.c button{min-height:36px;padding:3px 12px;border:1px solid #14181b;background:#fff;border-radius:4px;font-size:14px;font-weight:700}.c button:hover{background:var(--pale)}.c .ok{color:var(--blue);font-weight:700}.c details summary{min-height:32px;font-size:14px}.c pre{font:12.5px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:0;background:#f3f6f7;padding:8px;color:var(--ink)}
+.gap{padding:2px clamp(18px,4vw,54px)}.gap button{border:0;background:none;color:var(--mut);min-height:36px;padding:0;text-decoration:underline;font-size:14px}
+#out{display:flex;gap:10px;flex-wrap:wrap}
+footer{padding-top:30px;padding-bottom:44px;font-size:15px}footer p{max-width:54em;margin-bottom:10px}
+@media(max-width:820px){.p{grid-template-columns:minmax(0,1fr)}.p>.x{font-size:17px}.p>.n{padding-left:14px;border-left:3px solid var(--red);margin:6px 0 10px}#bar{position:static}}
+.b:disabled{background:#fff;color:#5a6670;border-color:#aab4bb;cursor:default}</style></head><body>
+<header class="w"><div><h1 data-i="title"></h1><p data-i="lead"></p></div><div class="top"><a href="../" data-i="game"></a><button class="b" id="lang"></button></div></header>
+<main class="w">
+<section id="tray">
+<div id="drop"><strong data-i="drop"></strong><span data-i="fmt"></span><div class="row" style="justify-content:center"><button class="b r" id="pick" data-i="pick"></button><button class="b" id="demo" data-i="demo"></button></div><input type="file" id="file" accept=".docx,.pdf,.md,.markdown,.tex,.txt,.ipynb" hidden></div>
+<details id="more"><summary data-i="paste"></summary><textarea id="txt" aria-label="text"></textarea><button class="b r" id="go" data-i="go" style="margin-top:10px"></button></details>
+<details><summary data-i="own"></summary><p data-i="ownp" style="margin-bottom:8px"></p><textarea id="own" style="min-height:90px" aria-label="terms" placeholder="取样, 抽样 = 采样"></textarea></details>
+<p class="priv" data-i="priv"></p>
+<div id="prog" hidden><p id="pt" role="status"></p><div><i id="pb"></i></div></div><p id="err" role="alert"></p>
+</section>
+<section id="res" hidden><div id="bar"><div><div id="sum"></div><div id="fil"></div></div><div id="out"></div></div><div id="ms"></div></section>
+<section class="can" id="can"><div><h2 data-i="c1"></h2><ul id="c1"></ul></div><div><h2 data-i="c2"></h2><ul id="c2"></ul></div><div><h2 data-i="c3"></h2><ul id="c3"></ul></div></section>
+</main>
+<footer class="w"><p data-i="f1"></p><p><a href="https://github.com/StarDataCraft/autonomous-research/tree/main/publishing-studio" data-i="f2"></a></p></footer>
+<script src="lib/katex/katex.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const U={title:['把你的稿子交给红笔','Hand your draft to the red pen'],lead:['上传一章草稿，或者整本书。错处直接用红笔划在稿子上，旁边写明理由，你逐条接受或忽略。','Upload one chapter or a whole book. Mistakes are marked in red on your own text with the reason beside them, and you accept or ignore each one.'],
+game:['先玩找错游戏','Play the game first'],drop:['把稿子拖到这里','Drop your draft here'],fmt:['Word、PDF、Markdown、LaTeX、纯文本、Jupyter Notebook','Word, PDF, Markdown, LaTeX, plain text, Jupyter notebook'],pick:['选择文件','Choose a file'],demo:['用样稿试一次','Try a sample draft'],
+paste:['或者直接粘贴文字','Or paste text'],go:['开始批改','Check it'],own:['告诉它你的统一用词（可选）','Tell it your house terms (optional)'],ownp:['一行一条，左边是要改掉的写法，右边是统一的写法。','One per line: spellings to replace on the left, the one to keep on the right.'],
+priv:['稿子不会离开你的电脑。批改程序下载到你的浏览器里运行，这个页面没有服务器，也被设置成不能向其他网站发送数据。关掉页面，内容就没了。','Your draft never leaves your computer. The checker is downloaded and runs inside your browser. This page has no server and is configured so that it cannot send data to any other site. Close the page and the text is gone.'],
+c1:['能算出来的错','Errors it can work out'],c2:['能查到的错','Errors it can look up'],c3:['它做不到的','What it cannot do'],
+f1:['这是按规则检查的程序，没有调用人工智能模型。它会漏，也会误报，最后由你决定。数学和代码检查面向机器学习类书稿最准。','This is a rule-based program and calls no AI model. It misses things and raises false alarms; you decide. Its maths and code checks work best on machine-learning texts.'],f2:['源代码与评测在 GitHub 上','Source code and evaluation on GitHub'],
+engine:['正在准备批改程序（第一次约 12 MB）','Getting the checker ready (about 12 MB the first time)'],read:['正在读稿','Reading your draft'],math:['稿子里有公式，正在加载数学工具（约 7 MB）','Your draft has formulas; loading the maths tools (about 7 MB)'],check:['正在批改','Checking'],pdf:['正在从 PDF 取出文字','Extracting text from the PDF'],
+all:['全部','All'],calc:['算出来的','Worked out'],rule:['查到的','Looked up'],hint:['值得看一眼','Worth a look'],accept:['接受','Accept'],ignore:['忽略','Ignore'],undo:['撤销','Undo'],accepted:['已接受','Accepted'],ignored:['已忽略','Ignored'],same:['同类全部接受','Accept all like this'],samei:['同类全部忽略','Ignore all like this'],how:['看计算过程','Show the working'],sug:['改法：','Suggestion: '],recheck:['改完重新验算过，成立。','Re-checked after the change: it holds.'],
+hid:['显示中间没有批注的','Show the'],hid2:['段','unmarked passages here'],saveN:['先接受几处，再下载改好的稿子','Accept some changes, then download'],saveS:['下载改好的稿子','Download corrected draft'],saveW:['下载带批注的 Word','Download Word with comments'],saveL:['下载批改清单','Download list of notes'],again:['换一份稿子','Check another draft'],
+none:['没有查到问题。这不等于没有错，它只查得了左边列出的几类。','Nothing found. That does not mean the draft is free of errors; it only checks the kinds listed on this page.'],pdfn:['PDF 里的公式和图表无法可靠读取，这次没有核对公式。想查公式，请上传 Word、LaTeX 或 Markdown 原稿。','Formulas and figures cannot be read reliably from a PDF, so formulas were not checked. For that, upload the Word, LaTeX or Markdown source.'],
+bad:['这种文件读不了。请用 Word（.docx）、PDF、Markdown、LaTeX、文本或 Notebook。','This file type cannot be read. Use Word (.docx), PDF, Markdown, LaTeX, text or a notebook.'],old:['旧版 .doc 读不了，请在 Word 里另存为 .docx。','Old .doc files cannot be read. Save it as .docx in Word first.'],empty:['没有读到文字。如果是扫描版 PDF，需要先做文字识别。','No text was found. A scanned PDF needs text recognition first.'],broken:['这个文件打不开，可能已损坏，或者后缀名和内容不符。请在原来的软件里重新保存一次再试。','This file cannot be opened. It may be damaged, or its extension may not match its content. Save it again in the original program and retry.'],locked:['这个文件有密码。请先去掉密码再上传。','This file is password-protected. Remove the password first.'],fail:['批改中断：','The check stopped: ']};
+const LI={c1:[['公式推导前后对不上','Derivation steps that do not agree'],['矩阵形状乘不起来','Matrix shapes that cannot multiply'],['左边有 t、右边却没有','An index on one side only'],['扩散模型的均值和方差','Means and variances of diffusion models'],['约等于的数值算错','Rounded values that are wrong'],['代码里没定义的变量、语法错误','Undefined names and syntax errors in code']],c2:[['引用的图、表、公式不存在或编号重复','Cited figures, tables or equations that are missing or repeated'],['同一个词前后写法不一','One term written several ways'],['常见错别字、叠字、括号不成对','Common typos, doubled words, unpaired brackets'],['没翻译的英文句子','Sentences left untranslated'],['章节编号跳号','Gaps in section numbers'],['几乎重复的段落','Passages that nearly repeat']],c3:[['判断观点和事实对不对','Judge whether facts and arguments are right'],['评价文笔、结构和论证','Assess style, structure or reasoning'],['运行你的代码','Run your code'],['替你翻译或改写','Translate or rewrite for you'],['看懂扫描件和图片','Read scans and pictures']]};
+/* rule: [zh title, zh reason, en title, en reason] */
+const RU={'gaussian-chain':['方差写错了','把上一步的公式逐步复合，得不到这里印的方差。这个位置要填方差，不是标准差。','Wrong variance','Composing the one-step formula does not give the variance printed here. This slot takes the variance, not the standard deviation.'],
+'free-index':['上限写错了','左边随这个下标变化，右边却跟它无关，等号不可能成立。多半是连乘或求和的上限写错了。','Wrong upper limit','The left side depends on this index but the right side does not, so they cannot be equal. The upper limit is probably wrong.'],
+'derivation-step':['这一步等号不成立','代入随机数计算，等号两边不相等。','This step does not hold','With random numbers put in, the two sides differ.'],'missing-assumption':['缺一个前提','只有当这个量加起来等于 1 时，这一步才成立，但文中没有说明。','Missing assumption','This step holds only if the quantity sums to 1, and the text does not say so.'],
+'shape-mismatch':['形状对不上','按文中声明的形状，这两个矩阵乘不起来或加不起来。','Shapes do not match','With the shapes declared in the text these matrices cannot be multiplied or added.'],'shape-redeclared':['同一个符号两种形状','前后声明的形状不同。','One symbol, two shapes','The declared shapes differ.'],
+'orientation-switch':['行列约定变了','这里它左乘列向量，后文却右乘按行排列的矩阵，两处互为转置。建议加一句说明。','Row and column convention changes','Here it multiplies a column vector from the left, later a row-wise matrix from the right. The two are transposes; a sentence of explanation would help.'],
+'numeric-constant':['数值算错了','按左边的式子计算，得到的不是这个数。','Wrong value','Evaluating the expression gives a different number.'],'argmax-target':['取错了对象','前文说模型的输出戴帽子，这里却对没戴帽子的标签取最大。','Maximum of the wrong thing','The text says the model output wears a hat, but the maximum is taken over the label without one.'],
+'elbo-bound':['下界不成立','','The bound does not hold',''],'elbo-estimator':['符号错了','与证据下界的被积式对不上。','Wrong sign','It does not match the integrand of the lower bound.'],'reparameterization':['重参数化不成立','','Reparameterization does not hold',''],
+'unbalanced':['公式括号不成对','排版时会出错。','Unbalanced braces in a formula','It will break in typesetting.'],'cjk-in-math':['汉字误入公式','多数字体会让公式里的汉字消失，请移出公式或放进 \\text{}。','Text inside a formula','Most fonts drop these characters. Move them out or put them in \\text{}.'],
+'bracket-notation':['括号写法不统一','同一个函数，有时用方括号，有时用圆括号。','Two kinds of brackets','The same function appears with square and with round brackets.'],'case-notation':['大小写不统一','同一个分布，有时大写，有时小写。','Upper and lower case mixed','The same distribution is written both ways.'],
+'unresolved-reference':['引用的对象不在这份稿子里','如果你只上传了一章，可以忽略；如果是整本书，这个引用断了。','Reference points outside this draft','Ignore this if you uploaded a single chapter. In a complete book the reference is broken.'],
+'number-missing':['引用了不存在的图表','文中提到了它，但全稿找不到这个编号的标题。','Cited but not there','It is mentioned, but no caption has this number.'],'number-repeated':['编号重复','前面已经有一个同号的图表。','Number used twice','An earlier caption has the same number.'],'section-number':['编号不连续','相邻两节的编号跳了。','Numbers skip','Neighbouring sections are not consecutive.'],
+'own-term':['不是你定的用词','你在上传前规定了统一写法。','Not your house term','You set the wording for this before checking.'],'term-inconsistency':['用词前后不一','同一个概念有几种写法，建议统一成出现较多或更规范的一种。','Inconsistent term','One concept is written in several ways.'],'typo':['疑似错别字','','Probable typo',''],'doubled-word':['叠字','同一个词连写了两遍。','Doubled word','The same word appears twice in a row.'],
+'unbalanced-brackets':['标点不成对','左右个数不一样。','Unpaired punctuation','Openings and closings differ in number.'],'untranslated-passage':['有一句没翻译','中文里夹着一整句英文。','Untranslated sentence','A whole English sentence was left in the text.'],'halfwidth-punctuation':['标点应为全角','中文后面用了半角标点。','Half-width punctuation','A Western mark follows Chinese text.'],'double-punctuation':['标点重复','','Doubled punctuation',''],
+'near-duplicate':['和前文几乎重复','这两段内容非常接近，看看是不是要删掉一段。','Nearly repeats an earlier passage','The two passages are very close. Perhaps one can go.'],'long-paragraph':['这一段很长','考虑分成两段。','Very long paragraph','Consider splitting it.'],
+'claim-needs-source':['语气很重，但没有出处','用了“最”“所有”“绝大多数”这类词。请补上来源，或把话说得留有余地。','Strong claim without a source','It uses words such as “best”, “all” or “most”. Add a source or soften it.'],
+'encoder-decoder-swapped':['标题和内容对不上','从 x 推出 z 的是编码器（推理），从 z 得到 x 的是解码器（生成）。','Heading and content disagree','Going from x to z is the encoder (inference); from z to x is the decoder (generation).'],'decoder-for-encoder':['编码器写成了解码器','μ 和 σ 由编码器输出，同一节前面也是这样说的。','Decoder written for encoder','μ and σ come from the encoder, as this section says earlier.'],
+'missing-caption':['图没有标题','','Figure without a caption',''],'placeholder-caption':['图题还是文件名','','Caption is a file name',''],'unreferenced':['正文没有提到这张图','','Never mentioned in the text',''],
+'undefined-name':['用了没定义的名字','前面的代码里没有导入或定义它。','Name never defined','No earlier listing imports or defines it.'],'used-before-definition':['先用后定义','它在后面的代码里才定义。','Used before it is defined','It is defined only in a later listing.'],'syntax-error':['代码有语法错误','','Syntax error in code',''],'outdated-api':['接口过时了','','Outdated API',''],'nondeterministic':['结果无法复现','用了随机数却没有固定种子，书上印的数字别人跑不出来。同类只标第一处。','Results cannot be reproduced','Random numbers without a fixed seed. Only the first case is marked.'],
+'heading-jump':['标题级别跳级','','Heading level skipped',''],'citation':['引用有问题','','Citation problem',''],'register-mix':['文体混用','である体和です・ます体混在一起。','Mixed register','Plain and polite endings are mixed.'],'simplified-character':['疑似简体字','日文里不用这个字形。','Chinese character form','This form is not used in Japanese.'],'chinese-residue':['疑似未翻译的中文','','Looks like untranslated Chinese',''],'long-sentence':['句子太长','','Very long sentence',''],'punctuation-style':['标点体例不一','','Punctuation style differs','']};
+const CALC=new Set(['gaussian-chain','free-index','derivation-step','missing-assumption','shape-mismatch','numeric-constant','elbo-bound','elbo-estimator','reparameterization','unbalanced','undefined-name','used-before-definition','syntax-error']);
+let L=(location.hash==='#en'||(!location.hash&&!/^zh/i.test(navigator.language)))?1:0,D=null,name='',kind='',filter='all',open=new Set(),wk=null,busy=0;const t=k=>U[k][L];
+const grp=f=>CALC.has(f.rule)&&f.method==='mechanical'?'calc':f.method==='heuristic'?'hint':'rule';
+function text(){document.documentElement.lang=L?'en':'zh-Hans';document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#lang').textContent=L?'中文':'English';for(const k in LI)$('#'+k).innerHTML=LI[k].map(a=>`<li>${a[L]}</li>`).join('');if(D)draw()}
+$('#lang').onclick=()=>{L=1-L;history.replaceState(null,'',L?'#en':'#zh');text()};
+/* ---------- reading */
+const step=(s,p)=>{$('#prog').hidden=false;$('#pt').textContent=s;$('#pb').style.width=p+'%'},fail=m=>{busy=0;if(/BadZipFile|Invalid PDF|KeyError|ParseError|JSONDecode/.test(m))m=t('broken');else if(/password/i.test(m))m=t('locked');$('#prog').hidden=true;$('#err').textContent=m};
+function worker(){if(wk)return wk;wk=new Worker('worker.js');wk.onerror=e=>{fail(t('fail')+(e.message||''));wk=null};wk.onmessage=({data:d})=>{
+ if(d.k==='step'&&busy)step(t(d.s)+(d.s==='check'&&d.t?`：${d.t.slice(0,30)}（${d.i+1}/${d.n}）`:''),{engine:20,read:45,math:55}[d.s]||60+40*(d.i+1)/d.n);
+ if(d.k==='fail')fail(t('fail')+d.m);
+ if(d.k==='file')save(new Blob([d.b],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),name.replace(/\.docx$/i,'')+(L?' (checked).docx':'（批注）.docx'));
+ if(d.k==='done'){busy=0;D=JSON.parse(d.r);if(!D.doc.length)return D=null,fail(t('empty'));D.findings.forEach(f=>f.st='');$('#prog').hidden=true;$('#tray').hidden=$('#can').hidden=true;$('#res').hidden=false;filter='all';open.clear();text();scrollTo(0,0)}};return wk}
+async function run(n,buf){if(busy)return;$('#err').textContent='';const x=n.toLowerCase().split('.').pop();if(x==='doc')return fail(t('old'));if(!['docx','pdf','md','markdown','tex','txt','ipynb'].includes(x))return fail(t('bad'));
+ busy=1;name=n;kind=x;let send=n;try{if(x==='pdf'){buf=await pdf(buf);send=n+'.pdftext'}}catch(e){return fail(t('fail')+e.message)}
+ const own=$('#own').value.split('\n').map(l=>l.split(/[=＝]/)).filter(a=>a.length===2&&a[1].trim()).map(([a,b])=>[a.split(/[,，、]/).map(s=>s.trim()).filter(Boolean),b.trim()]);
+ step(t('engine'),12);worker().postMessage({k:'check',name:send,raw:buf,own})}
+async function pdf(buf){step(t('pdf'),5);const P=await import('./lib/pdf/pdf.min.mjs');P.GlobalWorkerOptions.workerSrc='lib/pdf/pdf.worker.min.mjs';const d=await P.getDocument({data:buf,cMapUrl:'lib/pdf/cmaps/',cMapPacked:true,isEvalSupported:false}).promise;let s='';
+ for(let i=1;i<=d.numPages;i++){const c=await(await d.getPage(i)).getTextContent();let y=null,h=0,l='';for(const a of c.items){const ny=a.transform[5];if(y!==null&&Math.abs(ny-y)>Math.max(4,h*.6)){s+=l+'\n';if(Math.abs(ny-y)>h*2.1)s+='\n';l=''}l+=a.str;if(a.str.trim()){y=ny;h=a.height||h}}s+=l+'\n\f';if(i%5===0)step(`${t('pdf')}（${i}/${d.numPages}）`,5+15*i/d.numPages)}
+ if(s.replace(/\s/g,'').length<40)throw Error(t('empty'));return new TextEncoder().encode(s).buffer}
+const take=async f=>f&&run(f.name,await f.arrayBuffer());
+$('#pick').onclick=()=>$('#file').click();$('#file').onchange=e=>{take(e.target.files[0]);e.target.value=''};
+$('#demo').onclick=async()=>run('sample.ipynb',await(await fetch('sample.ipynb')).arrayBuffer());
+$('#go').onclick=()=>{const v=$('#txt').value;if(v.trim())run(L?'pasted text.md':'粘贴的文字.md',new TextEncoder().encode(v).buffer)};
+const dz=$('#drop');for(const e of['dragover','drop'])addEventListener(e,x=>x.preventDefault());dz.ondragover=()=>dz.classList.add('on');dz.ondragleave=()=>dz.classList.remove('on');dz.ondrop=e=>{dz.classList.remove('on');take(e.dataTransfer.files[0])};
+/* ---------- marking */
+/* a Latin word matches only as a whole word */
+const rx=o=>new RegExp((/^[A-Za-z]/.test(o)?'(?<![A-Za-z])':'')+o.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/[A-Za-z]$/.test(o)?'(?![A-Za-z])':''),'g');
+const tex=(s,d)=>{try{return katex.renderToString(s,{displayMode:d,throwOnError:false,strict:false,trust:false})}catch(e){return esc(s)}};
+function render(s,fs){const parts=s.split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$|`[^`]+`)/);const pr=fs.filter(f=>f.fix&&f.st!=='no').flatMap(f=>f.fix),mk=fs.filter(f=>!f.fix&&f.st==='');
+ return parts.map((p,i)=>{if(i%2){if(p[0]==='`')return`<code>${esc(p.slice(1,-1))}</code>`;const d=p.startsWith('$$'),b=p.slice(d?2:1,d?-2:-1);let n=b;pr.forEach(([o,w])=>{if(n.includes(o))n=n.replace(o,()=>w)});const m=mk.some(f=>f.tex===b.trim());return n!==b?`<del>${tex(b,d)}</del><ins>${tex(n,d)}</ins>`:m?`<mark>${tex(b,d)}</mark>`:tex(b,d)}
+  let h=esc(p);pr.forEach(([o,w],k)=>{h=h.replace(rx(esc(o)),()=>`\u0001${k}\u0002`)});h=h.replace(/\u0001(\d+)\u0002/g,(_,k)=>`<del>${esc(pr[k][0])}</del><ins>${esc(pr[k][1])}</ins>`);mk.forEach(f=>{const w=esc(f.what||'').trim();if(w.length>1&&w.length<400&&h.includes(w))h=h.replace(w,()=>`<mark>${w}</mark>`)});return h.replace(/\n/g,'<br>')}).join('')}
+function body(e,fs){if(e.kind==='code')return`<pre>${esc(e.text)}</pre>`;if(e.kind==='equation')return render('$$'+e.text+'$$',fs);if(e.kind==='figure')return`<div class="cap">▣ ${esc(e.caption||'')}</div>`;if(e.kind==='table')return e.raw?`<pre>${esc(e.raw)}</pre>`:`<div class="cap">▤ ${esc(e.caption||'')}</div>`;return render(e.text,fs)}
+const same=f=>D.findings.filter(g=>g.st===''&&(f.group?g.group===f.group:g.rule===f.rule));
+function note(f){const r=RU[f.rule]||[f.rule,'',f.rule,''],g=grp(f),n=same(f).length;let w=f.what&&!f.fix?`<div class="wh">${/^[^\u4e00-\u9fff]*\\/.test(f.what)&&f.what.length<160&&!f.what.includes('⟷')?tex(f.what,false):f.what.includes('$')?render(f.what.replace(/\$\$/g,'$').replace(/^([^$]*(?:\$[^$]*\$[^$]*)*)\$[^$]*$/,'$1…'),[]):esc(f.what.replace('is defined only later, in','→')).slice(0,220)}</div>`:'';
+ if(f.fix)w=`<div class="wh">${t('sug')}${f.fix.map(([o,v])=>f.tex?`${tex(o,false)} → <ins>${tex(v,false)}</ins>`:`${esc(o)} → <ins>${esc(v)}</ins>`).join('，')}${f.tex&&g==='calc'?`　${t('recheck')}`:''}</div>`;
+ const first=!f.group||f.st===''&&D.findings.find(g=>g.group===f.group&&g.st==='')===f;
+ const s=f.st==='yes'?`<span class="ok">✓ ${t('accepted')}</span><button data-a="" data-f="${f.id}">${t('undo')}</button>`:`${f.fix?`<button data-a="yes" data-f="${f.id}">${t('accept')}</button>`:''}<button data-a="no" data-f="${f.id}">${t('ignore')}</button>${n>1&&first?(f.fix?`<button data-a="yes*" data-f="${f.id}">${t('same')}（${n}）</button>`:'')+`<button data-a="no*" data-f="${f.id}">${t('samei')}（${n}）</button>`:''}`;
+ return`<div class="c ${g==='hint'?'heur':''}"><b>${esc(r[L*2])}</b> <span class="tag">${t(g)}</span>${r[L*2+1]&&first?`<div>${esc(r[L*2+1])}</div>`:''}${w}${f.log&&g==='calc'?`<details><summary>${t('how')}</summary><pre>${esc(f.log)}</pre></details>`:''}<div class="act">${s}</div></div>`}
+function draw(){const vis=D.findings.filter(f=>f.st!=='no'&&(filter==='all'||grp(f)===filter)),by={},ids=new Map(D.doc.map(e=>[e.id,e]));const host=e=>e.parent&&ids.has(e.parent)?e.parent:e.id;vis.forEach(f=>(by[host(ids.get(f.eid))]??=[]).push(f));
+ const live=D.findings.filter(f=>f.st!=='no'),c=g=>live.filter(f=>grp(f)===g).length;
+ $('#sum').textContent=(L?`${live.length} notes on ${name}`:`${name}：${live.length} 处批注`)+(D.stats.formulas?(L?` (${D.stats.formulas} formulas read)`:`（读了 ${D.stats.formulas} 个公式）`):'');
+ $('#fil').innerHTML=[['all',live.length],['calc',c('calc')],['rule',c('rule')],['hint',c('hint')]].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===filter}">${t(k)} ${n}</button>`).join('');
+ const src=!['docx','pdf'].includes(kind),yes=live.filter(f=>f.st==='yes').length;$('#out').innerHTML=(src?`<button class="b r" data-s="src" ${yes?'':'disabled'}>${yes?t('saveS')+`（${yes}）`:t('saveN')}</button>`:'')+(kind==='docx'?`<button class="b r" data-s="docx">${t('saveW')}</button>`:'')+`<button class="b" data-s="list">${t('saveL')}</button><button class="b" data-s="new">${t('again')}</button>`;
+ let h=kind==='pdf'?`<div class="gap"><p class="priv">${t('pdfn')}</p></div>`:'';if(!live.length)h+=`<div class="gap"><p class="priv">${t('none')}</p></div>`;let run=[];
+ const flush=()=>{if(!run.length)return;const k=run[0].id;if(run.length<3||open.has(k))h+=run.map(e=>row(e,[])).join('');else h+=`<div class="gap"><button data-o="${k}">${L?`${t('hid')} ${run.length} ${t('hid2')}`:`${t('hid')} ${run.length} ${t('hid2')}`}</button></div>`;run=[]};
+ const row=(e,fs)=>`<div class="p ${e.kind==='heading'?'h':''}"><div class="x">${body(e,fs)}</div><div class="n">${fs.map(note).join('')}</div></div>`;
+ for(const e of D.doc){if(host(e)!==e.id)continue;const fs=by[e.id];if(fs||e.kind==='heading'&&e.level<2){flush();h+=row(e,fs||[])}else run.push(e)}flush();$('#ms').innerHTML=h}
+$('#ms').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){open.add(b.dataset.o);return keep(b,draw)}const f=D.findings.find(x=>x.id===b.dataset.f);if(!f)return;const a=b.dataset.a,s=a.replace('*','');(a.endsWith('*')?same(f):[f]).forEach(x=>x.st=s==='yes'&&!x.fix?x.st:s);keep(b,draw)};
+function keep(b,fn){const r=b.closest('.p,.gap'),y=r.getBoundingClientRect().top,all=[...$('#ms').children],i=all.indexOf(r);fn();const n=$('#ms').children[Math.min(i,$('#ms').children.length-1)];if(n)scrollBy(0,n.getBoundingClientRect().top-y)}
+$('#fil').onclick=e=>{const b=e.target.closest('button');if(b){filter=b.dataset.k;draw()}};
+/* ---------- taking the result away */
+function save(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)}
+function corrected(){const ids=new Map(D.doc.map(e=>[e.id,e])),ed=new Map();D.findings.filter(f=>f.st==='yes'&&f.fix).forEach(f=>{const e=ids.get(f.eid),k=e.a+'-'+e.b;ed.set(k,[...(ed.get(k)||[]),f])});let s=[...D.src];
+ /* offsets come from Python, which counts code points */
+ [...ed].map(([k,f])=>[...k.split('-').map(Number),f]).sort((a,b)=>b[0]-a[0]).forEach(([a,b,fs])=>{let x=s.slice(a,b).join('');fs.forEach(f=>f.fix.forEach(([o,w])=>{x=f.tex?x.replace(o,()=>w):swap(x,o,w)}));s.splice(a,b-a,x)});return s.join('')}
+const swap=(x,o,w)=>x.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+\$|`[^`\n]+`|\]\([^)]*\))/).map((p,i)=>i%2?p:p.replace(rx(o),()=>w)).join('');
+const lab=f=>(RU[f.rule]||[f.rule,'',f.rule,'']);
+const line=f=>{const r=lab(f);return`${r[L*2]}${L?'. ':'。'}${r[L*2+1]}${f.fix?`${L?' Suggestion: ':'改法：'}${f.fix.map(([a,b])=>`${a} → ${b}`).join('；')}`:f.what?` ${f.what.slice(0,200)}`:''}`};
+$('#out').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.s,live=D.findings.filter(f=>f.st!=='no'),ids=new Map(D.doc.map(x=>[x.id,x]));
+ if(k==='new'){D=null;$('#res').hidden=true;$('#tray').hidden=$('#can').hidden=false;scrollTo(0,0)}
+ if(k==='src')save(new Blob([corrected()],{type:'text/plain'}),kind==='ipynb'?name.replace(/\.ipynb$/,'')+(L?' (corrected).md':'（改）.md'):name.replace(/(\.\w+)$/,(L?' (corrected)':'（改）')+'$1'));
+ if(k==='docx')wk.postMessage({k:'docx',notes:live.map(f=>({p:ids.get(f.eid).p,text:line(f)})).filter(n=>n.p!=null)});
+ if(k==='list')save(new Blob([`# ${name}\n\n`+live.map((f,i)=>`${i+1}. ${line(f)}\n   > ${(ids.get(f.eid).text||'').replace(/\s+/g,' ').slice(0,120)}\n   > ${t(grp(f))}${f.st==='yes'?` · ${t('accepted')}`:''}`).join('\n\n')],{type:'text/markdown'}),name.replace(/\.\w+$/,'')+(L?' notes.md':'（批改清单）.md'))};
+text();
+}
+</script></body></html>
