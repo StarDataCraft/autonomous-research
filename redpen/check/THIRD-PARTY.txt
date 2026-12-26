@@ -10,3 +10,4 @@ The checker itself (engine/sps.zip): MIT, https://github.com/StarDataCraft/auton
 - Text recognition: PaddlePaddle PP-OCRv6 small as packaged by RapidOCR 3.10.1, Apache-2.0 (models/text-*)
 - Page layout: PP-PicoDet trained on CDLA as packaged by RapidLayout 1.2.1, Apache-2.0 (models/layout.onnx)
 Loaded only on request, not stored here: Transformers.js 4.3.2, Apache-2.0, from cdn.jsdelivr.net with a fixed hash; Qwen3.5-4B, Apache-2.0, converted by onnx-community on Hugging Face
+- sample.pdf: one typeset page of the same Diffusion Models Class translation, Apache-2.0

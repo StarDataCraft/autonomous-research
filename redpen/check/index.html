@@ -42,7 +42,7 @@ footer{padding-top:30px;padding-bottom:44px;font-size:15px}footer p{max-width:54
 <header class="w"><div><h1 data-i="title"></h1><p data-i="lead"></p></div><div class="top"><a href="../" data-i="game"></a><button class="b" id="lang"></button></div></header>
 <main class="w">
 <section id="tray">
-<div id="drop"><strong data-i="drop"></strong><span data-i="fmt"></span><div class="row" style="justify-content:center"><button class="b r" id="pick" data-i="pick"></button><button class="b" id="demo" data-i="demo"></button></div><input type="file" id="file" accept=".docx,.pdf,.md,.markdown,.tex,.txt,.ipynb,.png,.jpg,.jpeg,.webp" hidden></div>
+<div id="drop"><strong data-i="drop"></strong><span data-i="fmt"></span><div class="row" style="justify-content:center"><button class="b r" id="pick" data-i="pick"></button><button class="b" id="demo" data-i="demo"></button><button class="b" id="demop" data-i="demop"></button></div><input type="file" id="file" accept=".docx,.pdf,.md,.markdown,.tex,.txt,.ipynb,.png,.jpg,.jpeg,.webp" hidden></div>
 <details id="more"><summary data-i="paste"></summary><textarea id="txt" aria-label="text"></textarea><button class="b r" id="go" data-i="go" style="margin-top:10px"></button></details>
 <details><summary data-i="own"></summary><p data-i="ownp" style="margin-bottom:8px"></p><textarea id="own" style="min-height:90px" aria-label="terms" placeholder="取样, 抽样 = 采样"></textarea></details>
 <p class="priv" data-i="priv"></p>
@@ -58,7 +58,7 @@ footer{padding-top:30px;padding-bottom:44px;font-size:15px}footer p{max-width:54
 {
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const U={title:['把你的稿子交给红笔','Hand your draft to the red pen'],lead:['上传一章草稿，或者整本书。错处直接用红笔划在稿子上，旁边写明理由，你逐条接受或忽略。','Upload one chapter or a whole book. Mistakes are marked in red on your own text with the reason beside them, and you accept or ignore each one.'],
-game:['先玩找错游戏','Play the game first'],drop:['把稿子拖到这里','Drop your draft here'],fmt:['Word、PDF（扫描件也行）、书页照片、Markdown、LaTeX、纯文本、Jupyter Notebook','Word, PDF (scans too), photos of pages, Markdown, LaTeX, plain text, Jupyter notebook'],pick:['选择文件','Choose a file'],demo:['用样稿试一次','Try a sample draft'],
+game:['先玩找错游戏','Play the game first'],drop:['把稿子拖到这里','Drop your draft here'],fmt:['Word、PDF（扫描件也行）、书页照片、Markdown、LaTeX、纯文本、Jupyter Notebook','Word, PDF (scans too), photos of pages, Markdown, LaTeX, plain text, Jupyter notebook'],pick:['选择文件','Choose a file'],demo:['用样稿试一次','Try a sample draft'],demop:['试一页 PDF','Try a PDF page'],
 paste:['或者直接粘贴文字','Or paste text'],go:['开始批改','Check it'],own:['告诉它你的统一用词（可选）','Tell it your house terms (optional)'],ownp:['一行一条，左边是要改掉的写法，右边是统一的写法。','One per line: spellings to replace on the left, the one to keep on the right.'],
 priv:['批改和认字都在你的浏览器里完成，稿子不会上传。只有一种例外：批改之后，你自己选择把文字交给 Google 的免费模型审读。关掉页面，内容就没了。','Marking and reading happen inside your browser and the draft is not uploaded. There is one exception: after the marking, you may choose to send the text to Google’s free model for a closer read. Close the page and everything is gone.'],
 aih:['再请一位免费的审读','Add a free reader'],aip:['上面的批改按规则来，不懂文意。模型能读懂内容，会看事实、前后矛盾、论证和文笔。它也会看走眼，所以每条意见都由你决定要不要。','The marks below follow rules and do not understand meaning. A model does: it looks at facts, contradictions, reasoning and style. It can be wrong too, so you decide on every remark.'],
@@ -115,6 +115,7 @@ async function pdf(buf,pic){step(t('pdf'),3);skipF=false;$('#skip').hidden=!!pic
 const take=async f=>f&&run(f.name,await f.arrayBuffer());
 $('#pick').onclick=()=>$('#file').click();$('#file').onchange=e=>{take(e.target.files[0]);e.target.value=''};
 $('#demo').onclick=async()=>run('sample.ipynb',await(await fetch('sample.ipynb')).arrayBuffer());
+$('#demop').onclick=async()=>run('sample.pdf',await(await fetch('sample.pdf')).arrayBuffer());
 $('#go').onclick=()=>{const v=$('#txt').value;if(v.trim())run(L?'pasted text.md':'粘贴的文字.md',new TextEncoder().encode(v).buffer)};
 const dz=$('#drop');for(const e of['dragover','drop'])addEventListener(e,x=>x.preventDefault());dz.ondragover=()=>dz.classList.add('on');dz.ondragleave=()=>dz.classList.remove('on');dz.ondrop=e=>{dz.classList.remove('on');take(e.dataTransfer.files[0])};
 /* ---------- marking */
