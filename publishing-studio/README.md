@@ -32,11 +32,12 @@ Formula errors come from derivation scripts you can re-run. Wording corrections 
 
 ## Browser edition
 
-[The upload page](https://stardatacraft.github.io/autonomous-research/redpen/check/#en) runs the rule-based checks on a Word, PDF, Markdown, LaTeX, text or notebook file inside the reader's browser (Python through Pyodide). The page has no server side and its security policy blocks requests to other sites.
+[The upload page](https://stardatacraft.github.io/autonomous-research/redpen/check/#en) marks a Word, PDF, Markdown, LaTeX, text or notebook file, or a photo of a page, inside the reader's browser.
 
-- It returns the corrected source for text formats (only the changes the author accepted), the original Word file with comments, or a list of notes.
-- It calls no AI model. It does not judge facts, argument or style, and it does not translate.
-- It reads code but never runs it. Formulas in PDF files are not checked, and scans need text recognition first.
-- It misses errors and raises false alarms. The commented Word file was validated with python-docx and LibreOffice, not with Microsoft Word.
+- **Rules** (Python through Pyodide): formulas, code, terms, numbering, typos. The author accepts or ignores each note and takes away the corrected source, the Word file with comments, or a list.
+- **PDF and scans** (ONNX Runtime Web, models served with the page): formulas are cut out of the page and read into LaTeX. In a PDF with a text layer, the letters and digits of each reading must equal those in the text layer; a reading that differs is shown as a picture and not checked. Scans have no text layer, so there the only guard is the model's own confidence. On the 35-page sample PDF, 18 of 22 formulas were confirmed and both known formula errors were found. Rotated or skewed photos and handwriting are not supported.
+- **A free model** (optional, started by the author) reads for facts, contradictions, reasoning and style. Either Gemini's free tier with the author's own key, which sends the text to Google and lets Google use it to improve its products, or Qwen3.5-4B on the author's graphics chip, a 2.8 GB download that keeps the text local. A remark whose quoted words are not in the passage is dropped. [How the local model was chosen](evaluation/reader/README.md).
 
-`src/sps/web.py` holds the browser code. `python make_web.py <site>` rebuilds `check/engine/sps.zip` and `terms.json`. The third-party runtime files (`engine/pyodide*`, `sympy.zip`, `lib/`) are stored only on the `gh-pages` branch, under `redpen/check/`; `play/check/THIRD-PARTY.txt` lists their versions and licences.
+Limits: rules and models both miss errors and raise false alarms. Code is read but never run, and nothing is looked up online. The Gemini route was tested only with simulated replies, and the 4B model has not been run on a real graphics chip. The commented Word file was validated with python-docx and LibreOffice, not with Microsoft Word.
+
+`src/sps/web.py` holds the rule code; `play/check/` holds the page (`read.js` PDF layout, `vision.js` recognition, `llm.js` local model). `python make_web.py <site>` rebuilds `check/engine/sps.zip` and `terms.json`. Third-party runtime files and model weights are stored only on the `gh-pages` branch, under `redpen/check/`; `play/check/THIRD-PARTY.txt` lists versions and licences.

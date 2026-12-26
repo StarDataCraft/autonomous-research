@@ -1,0 +1,110 @@
+{
+ "model": "Qwen3.5-4B",
+ "found": 8,
+ "of": 12,
+ "clean_accused": 0,
+ "clean": 8,
+ "seconds": 259,
+ "log": [
+  {
+   "type": "事实",
+   "found": true,
+   "answer": "事实｜所有输出之和等于 2｜概率分布的总和必须为 1｜所有输出之和等于 1"
+  },
+  {
+   "type": "事实",
+   "found": true,
+   "answer": "论证｜沿着梯度的方向｜梯度指向损失函数增加最快的方向，应沿负梯度方向更新｜沿负梯度的方向"
+  },
+  {
+   "type": "事实",
+   "found": true,
+   "answer": "事实｜输入为负数时输出输入本身｜ReLU 在输入为负数时输出 0，输入为正数时输出输入本身｜输入为负数时输出 0，输入为正数时输出输入本身"
+  },
+  {
+   "type": "事实",
+   "found": false,
+   "answer": "事实｜《Attention Is All You Need》｜该论文提出的是 Transformer 架构，而非卷积神经网络（CNN）｜Transformer 架构"
+  },
+  {
+   "type": "矛盾",
+   "found": false,
+   "answer": "无"
+  },
+  {
+   "type": "矛盾",
+   "found": true,
+   "answer": "论证｜由此可以看出｜把同时发生当成因果｜模型在训练集和验证集上误差同步下降通常说明模型拟合良好，过拟合的特征是训练集误差下降而验证集误差上升"
+  },
+  {
+   "type": "矛盾",
+   "found": false,
+   "answer": "无"
+  },
+  {
+   "type": "论证",
+   "found": true,
+   "answer": "论证｜在所有视觉任务上都优于旧模型｜仅凭 20 张图片的单一数据集测试就得出“所有视觉任务”的结论，样本量过小且范围以偏概全｜仅在该特定数据集上表现更优"
+  },
+  {
+   "type": "论证",
+   "found": true,
+   "answer": "论证｜吃冰淇淋会导致溺水风险增加｜把同时发生当成因果｜冰淇淋销量与溺水人数上升存在相关性而非因果，不能直接推导结论"
+  },
+  {
+   "type": "论证",
+   "found": true,
+   "answer": "论证｜没有任何其他生成模型比扩散模型更好｜把“目前最好”的结论当作绝对真理，且用“没有任何……比……\"这种循环论证来支撑前提｜扩散模型是目前最好的生成模型，因为其在图像生成领域的综合表现（如多样性与质量的平衡）优于其他主流模型（如 GAN 或 VAE），尽管其他模型在特定任务上仍有优势。"
+  },
+  {
+   "type": "文笔",
+   "found": true,
+   "answer": "文笔｜得到了一个非常明显的提升的效果｜“得到了”与“了”语义重复，“非常明显的提升的效果”中“的”字多余导致结构拖沓｜模型性能得到了明显提升"
+  },
+  {
+   "type": "文笔",
+   "found": false,
+   "answer": "文笔｜一个机制进行一个详细的介绍和说明以及解释｜“一个机制”与“一个详细的介绍和说明以及解释”语义重复堆砌，且“进行……说明以及解释”搭配冗余｜对注意力机制进行详细介绍和说明"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "model": "Qwen3.5-2B",
+ "found": 3,
+ "of": 8,
+ "clean_accused": 2,
+ "clean": 8,
+ "seconds": 74,
+ "log": [
+  {
+   "type": "事实",
+   "found": false,
+   "answer": "事实｜交叉熵损失越大，说明模型的预测越接近真实标签，因此训练的目标是让交叉熵尽可能变小。"
+  },
+  {
+   "type": "事实",
+   "found": false,
+   "answer": "无"
+  },
+  {
+   "type": "事实",
+   "found": true,
+   "answer": "事实｜准确率等于预测错误的样本数除以样本总数｜预测错误的样本数除以样本总数等于准确率，而不是预测错误的样本数除以样本总数｜预测错误的样本数除以样本总数"
+  },
+  {
+   "type": "矛盾",
+   "found": false,
+   "answer": "无"
+  },
+  {
+   "type": "矛盾",
+   "found": false,
+   "answer": "无"
+  },
+  {
+   "type": "论证",
+   "found": true,
+   "answer": "事实｜全国用户｜不是三位同事｜全国用户"
+  },
+  {
+   "type": "论证",
+   "found": true,
+   "answer": "事实｜太阳升起｜公鸡打鸣后太阳升起，但公鸡打鸣并非太阳升起的直接原因｜公鸡打鸣后太阳升起，公鸡打鸣不是太阳升起的直接原因"
+  },
+  {
+   "type": "文笔",
+   "found": false,
+   "answer": "事实｜因为数据量不足导致模型效果不好｜数据量不足是模型效果不好的原因之一，而非唯一原因｜由于数据量不足导致模型效果不好"
+  },
+  {
+   "clean": true,
+   "accused": true,
+   "answer": "事实｜梯度告诉我们往哪个方向走｜梯度指向的是损失函数下降最快的方向，而非上升最快的方向｜往损失函数下降最快的方向迈一小步"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": true,
+   "answer": "事实｜“意思相近”｜词向量语义相近时，向量距离通常较远（语义越近，距离越近）｜语义相近，向量距离应更近"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  }
+ ]
+}

@@ -6,7 +6,7 @@
 
 **[打开就能玩](https://stardatacraft.github.io/autonomous-research/redpen/#zh)** · **[Play it now](https://stardatacraft.github.io/autonomous-research/redpen/#en)** · [中文说明](publishing-studio/README.zh.md) · [About the tool](publishing-studio/README.md)
 
-**[上传你自己的稿子，让它批改](https://stardatacraft.github.io/autonomous-research/redpen/check/#zh)** · **[Upload your own draft and get it marked](https://stardatacraft.github.io/autonomous-research/redpen/check/#en)**: Word, PDF, Markdown, LaTeX, text or notebook. It runs inside your browser and the draft is not uploaded.
+**[上传你自己的稿子，让它批改](https://stardatacraft.github.io/autonomous-research/redpen/check/#zh)** · **[Upload your own draft and get it marked](https://stardatacraft.github.io/autonomous-research/redpen/check/#en)**: Word, PDF, scans, Markdown, LaTeX, text or notebook. Marking runs inside your browser; a free AI reader is optional.
 
 拿起红笔，在真实发布过的机器学习教程里找错，再用实时模拟亲手验证。背后是一套校对技术书稿的程序。更正由 AI 提出，未经专家审阅。 / Take a red pen to machine-learning tutorials that were really published, then test each mistake in a live simulation. Behind it is a program that proofreads technical books. Corrections proposed by an AI, not reviewed by an expert.
 

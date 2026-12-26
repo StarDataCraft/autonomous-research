@@ -1,6 +1,6 @@
 # 教材里的公式错了，校样会告诉你错在哪、凭什么
 
-**[上传你自己的稿子，让它批改](https://stardatacraft.github.io/autonomous-research/redpen/check/#zh)**：支持 Word、PDF、Markdown、LaTeX、文本和 Notebook。全部在浏览器里运行，稿子不上传。按规则检查，不调用人工智能模型，会漏也会误报。
+**[上传你自己的稿子，让它批改](https://stardatacraft.github.io/autonomous-research/redpen/check/#zh)**：支持 Word、PDF、扫描件、书页照片、Markdown、LaTeX、文本和 Notebook，PDF 里的公式也会认出来核对。批改在浏览器里运行，稿子不上传。还可以再请免费模型审事实、矛盾、论证和文笔：用自己的 Gemini 免费密钥（文字会发给 Google），或者在自己电脑上跑 Qwen3.5-4B（不外传）。规则和模型都会漏，也都会误报。
 
 [English](README.md) · **中文** · [红字校样 PDF](proof/proof-zh.pdf) · [可在 Word 里审的修订稿](proof/proof-zh.docx)
 

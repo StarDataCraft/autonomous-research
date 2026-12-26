@@ -298,3 +298,10 @@ def test_own_terms_always_apply_and_win():
     T_ = [{"id": "s", "en": "sampling", "zh": "采样", "zh_alt": ["抽样"], "ja": "", "ja_alt": []}]
     r = B.check(B.load("a.md", "# 甲\n\n先取样，用 DM 模型和 ADM。见 $DM$。\n\n采样与抽样。".encode())[1], T_, [[["取样", "采样"], "抽样"], [["DM"], "扩散模型"]])["findings"]
     assert {tuple(x["fix"][0]) for x in r if x["rule"] == "own-term"} == {("取样", "抽样"), ("采样", "抽样"), ("DM", "扩散模型")} and not any(x["rule"] == "term-inconsistency" for x in r)
+
+
+def test_formulas_read_from_a_pdf_page_are_checked():
+    s = "3.7 损坏过程\n\n$$q(\\mathbf{x}_{t}|\\mathbf{x}_{t-1})=\\mathcal{N}(\\mathbf{x}_{t};\\sqrt{1-\\beta_{t}}\\mathbf{x}_{t-1},\\beta_{t}\\mathbf{I})$$\n\n我们用另一个公式：\n\n$$q(\\mathbf{x}_{t}|\\mathbf{x}_{0})=\\mathcal{N}(\\mathbf{x}_{t};\\sqrt{\\bar{\\alpha}_{t}}\\mathbf{x}_{0},\\sqrt{(1-\\bar{\\alpha}_{t})}\\mathbf{I})$$\n\n$$\\bar{\\alpha}_{t}=\\prod_{i=1}^{T}\\alpha_{i}$$\n\n⟦pic:3⟧\n\n效果会是什么样子？\n"
+    _, chs = B.load("a.pdftext", s.encode()); els = [e for c in chs for e in c.elements]
+    assert sum(e.kind == "equation" for e in els) == 3 and any(e.md == "⟦pic:3⟧" for e in els)
+    assert {"gaussian-chain", "free-index"} <= {x["rule"] for x in B.check(chs, [], pdf=True)["findings"]}

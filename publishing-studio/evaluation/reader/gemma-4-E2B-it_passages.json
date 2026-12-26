@@ -1,0 +1,110 @@
+{
+ "model": "gemma-4-E2B-it",
+ "found": 7,
+ "of": 12,
+ "clean_accused": 1,
+ "clean": 8,
+ "seconds": 74,
+ "log": [
+  {
+   "type": "事实",
+   "found": false,
+   "answer": "格式｜2｜所有输出之和等于2｜Softmax函数的输出概率之和应等于1"
+  },
+  {
+   "type": "事实",
+   "found": false,
+   "answer": "无"
+  },
+  {
+   "type": "事实",
+   "found": true,
+   "answer": "文笔｜输出输入本身｜ReLU激活函数在输入为负数时输出0，在输入为正数时输出其自身，因此计算非常快。"
+  },
+  {
+   "type": "事实",
+   "found": false,
+   "answer": "格式｜Attention Is All You Need｜论文名称错误｜卷积神经网络是基于卷积操作的，而不是由该论文首次提出的。"
+  },
+  {
+   "type": "矛盾",
+   "found": false,
+   "answer": "无"
+  },
+  {
+   "type": "矛盾",
+   "found": true,
+   "answer": "论证｜模型在训练集上的误差持续下降，验证集上的误差也同步下降。由此可以看出，模型已经严重过拟合。｜训练集和验证集的误差同步下降通常表明模型泛化能力良好，而不是过拟合。"
+  },
+  {
+   "type": "矛盾",
+   "found": false,
+   "answer": "无"
+  },
+  {
+   "type": "论证",
+   "found": true,
+   "answer": "事实｜所有视觉任务｜新模型在所有视觉任务上都优于旧模型（仅凭20张图片无法得出此结论）｜需要更多样化、更大规模的数据集来证明模型的泛化能力。"
+  },
+  {
+   "type": "论证",
+   "found": true,
+   "answer": "事实｜冰淇淋销量和溺水人数同时上升｜吃冰淇淋会导致溺水风险增加｜没有证据支持这种因果关系\n"
+  },
+  {
+   "type": "论证",
+   "found": true,
+   "answer": "事实｜最好的生成模型｜没有绝对“最好”的模型，性能取决于具体任务和评估标准"
+  },
+  {
+   "type": "文笔",
+   "found": true,
+   "answer": "文笔｜非常明显的提升的效果｜表达不够精确，应具体说明提升的维度或程度"
+  },
+  {
+   "type": "文笔",
+   "found": true,
+   "answer": "文笔｜将会来对注意力机制这个机制进行一个详细的介绍和说明以及解释｜重复堆砌（介绍、说明、解释）｜介绍和解释即可，或精简措辞"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": true,
+   "answer": "论证｜结果只说明模型在这类小尺寸图像上有效｜需要进一步验证模型在更大尺寸图像上的有效性"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  },
+  {
+   "clean": true,
+   "accused": false,
+   "answer": "无"
+  }
+ ]
+}

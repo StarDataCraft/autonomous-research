@@ -101,6 +101,7 @@ def clean_pdf(s):
     lines = [l.strip() for l in s.replace("\f", "\n\n").split("\n")]; n = Counter(re.sub(r"\d+", "#", l) for l in lines if 3 < len(l) < 60)
     out = []
     for l in lines:
+        if l.startswith(("$$", "⟦")): out.append(l); continue
         if re.search(r"(?:[.·…]\s?){5,}", l) or re.fullmatch(r"[-–\s]*\d{1,4}[-–\s]*", l) or n[re.sub(r"\d+", "#", l)] >= 4 and not re.search(r"[。！？]$", l): continue
         if out and out[-1] and l and not re.search(r"[。！？!?：:；;.]$", out[-1]) and re.search(r"[\u3040-\u9fff，、\w]$", out[-1]) and len(out[-1]) > 18 and not re.match(r"\d+(?:\.\d+)+\s|第.{1,4}[章节]", l):
             out[-1] += ("" if re.search(r"[\u3040-\u9fff，、（）]$", out[-1]) or re.match(r"[\u3040-\u9fff]", l) else " ") + l
@@ -114,8 +115,10 @@ def txt_blocks(s, pdf=False):
     for m in re.finditer(r"[^\n]+(?:\n(?!\s*\n)[^\n]+)*" if pdf else r"[^\n]+", s):
         t = m.group(0); l = t.strip()
         if not l: continue
+        if pdf and re.fullmatch(r"\$\$[^$]+\$\$", l): out.append(("equation", l[2:-2].strip(), m.start(), m.end(), {})); continue
+        if pdf and l.startswith("⟦pic:"): out.append(("para", l, m.start(), m.end(), {})); continue
         h = re.match(r"(第[一二三四五六七八九十百\d]+[章节])[\s　]*(\S.{0,40})?$", l) or re.match(r"(\d{1,2}(?:\.\d{1,2}){0,3})[.、]?[\s　]+(?=[^\d\s])(\S.{0,45})$", l)
-        if h and not re.search(r"[。；;，,.]$", l) and not (h.group(1).isdigit() and int(h.group(1)) > 40):
+        if h and not re.search(r"[。；;，,.？?：:]$", l) and not (h.group(1).isdigit() and int(h.group(1)) > 40):
             out.append(("heading", l, m.start(), m.end(), {"level": 1 if "章" in h.group(1) else min(4, h.group(1).count(".") + 1)}))
         elif pdf and len(l) < 130 and re.search(r"[=_{}\[\]]|\w\(|^\W*(?:for|def|import|from|return|if|class|print)\b", l) and not re.search(r"[\u3040-\u9fff]|\. [A-Z]", l): out.append(("code", l, m.start(), m.end(), {"info": ""}))
         else: out.append(("para", t, m.start(), m.end(), {}))
