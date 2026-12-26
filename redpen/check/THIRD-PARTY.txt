@@ -5,3 +5,8 @@ Software served with this page
 - PDF.js 4.10.38, Apache-2.0 (lib/pdf)
 - sample.ipynb: Chinese version of Hugging Face's Diffusion Models Class, darcula1993/diffusion-models-class-CN, Apache-2.0
 The checker itself (engine/sps.zip): MIT, https://github.com/StarDataCraft/autonomous-research/tree/main/publishing-studio
+- ONNX Runtime Web 1.31, MIT (lib/ort, lib/tf/ort-wasm*)
+- Formula recognition: breezedeus/pix2text-mfr, MIT, weights stored as 8-bit (models/formula-*)
+- Text recognition: PaddlePaddle PP-OCRv6 small as packaged by RapidOCR 3.10.1, Apache-2.0 (models/text-*)
+- Page layout: PP-PicoDet trained on CDLA as packaged by RapidLayout 1.2.1, Apache-2.0 (models/layout.onnx)
+Loaded only on request, not stored here: Transformers.js 4.3.2, Apache-2.0, from cdn.jsdelivr.net with a fixed hash; Qwen3.5-4B, Apache-2.0, converted by onnx-community on Hugging Face
