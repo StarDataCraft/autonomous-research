@@ -66,32 +66,40 @@ if "pending" in S:  # fill the form before its widgets exist
 head, switch = st.columns([0.68, 0.32], vertical_alignment="center")
 head.title("Autonomous Research", anchor=False)
 switch.segmented_control("Language", ["中文", "English"], key="lang", required=True, label_visibility="collapsed")
-st.markdown(t("写下一个研究问题。这里会从 arXiv 找论文，标出作者说了什么、承认什么没解决，再帮你把下一步变成能跑的实验。",
-              "Write a research question. This finds papers on arXiv, marks what the authors say and what they admit is unsolved, "
-              "and helps turn the next step into an experiment you can run."))
+# Once there are results they come first; the form folds away above them.
+if S.result is None:
+    st.markdown(t("写下一个研究问题。这里会从 arXiv 找论文，标出作者说了什么、承认什么没解决，再帮你把下一步变成能跑的实验。",
+                  "Write a research question. This finds papers on arXiv, marks what the authors say and what they admit is unsolved, "
+                  "and helps turn the next step into an experiment you can run."))
+    form = st.container()
+else:
+    form = st.expander(t("改一改问题，重新检索", "Change the question and search again"))
+with form:
+    st.text_area(t("研究问题", "Research question"), key="question", on_change=on_question, height=90,
+                 placeholder=t("例如：检索增强能减少大语言模型的幻觉吗？", "For example: does retrieval reduce hallucination in language models?"))
+    st.text_input(t("检索概念（英文，逗号分隔，同义词用 | 连接）", "Concepts to search (commas between ideas, | between synonyms)"), key="concepts",
+                  placeholder="retrieval augmented generation | RAG, hallucination")
+    if S.question and has_cjk(S.question) and not S.concepts.strip():
+        st.warning(t("没认出对应的英文术语。arXiv 以英文为主，请在上面用英文写两三个关键概念。",
+                     "No English terms were recognised. Please type two or three key concepts in English above."))
 
-st.text_area(t("研究问题", "Research question"), key="question", on_change=on_question, height=90,
-             placeholder=t("例如：检索增强能减少大语言模型的幻觉吗？", "For example: does retrieval reduce hallucination in language models?"))
-st.text_input(t("检索概念（英文，逗号分隔，同义词用 | 连接）", "Concepts to search (commas between ideas, | between synonyms)"), key="concepts",
-              placeholder="retrieval augmented generation | RAG, hallucination")
-if S.question and has_cjk(S.question) and not S.concepts.strip():
-    st.warning(t("没认出对应的英文术语。arXiv 以英文为主，请在上面用英文写两三个关键概念。",
-                 "No English terms were recognised. Please type two or three key concepts in English above."))
+    with st.expander(t("更多选项", "More options")):
+        cats = st.multiselect(t("限定学科（不选就是全部）", "Limit to fields (none means all)"),
+                              ["cs.LG", "cs.CL", "cs.CV", "cs.AI", "cs.RO", "stat.ML", "math", "physics", "q-bio", "q-fin", "econ", "eess", "astro-ph",
+                               "cond-mat", "quant-ph"], key="cats", placeholder=t("全部学科", "All fields"))
+        this_year = datetime.now(timezone.utc).year
+        since = st.select_slider(t("最早年份", "Published since"), ["all"] + list(range(2000, this_year + 1)), value="all", key="since",
+                                 format_func=lambda v: t("不限", "Any year") if v == "all" else str(v))
+        st.slider(t("选出多少篇细读", "Papers to select"), 10, 60, key="k", step=5)
 
-with st.expander(t("更多选项", "More options")):
-    cats = st.multiselect(t("限定学科（不选就是全部）", "Limit to fields (none means all)"),
-                          ["cs.LG", "cs.CL", "cs.CV", "cs.AI", "cs.RO", "stat.ML", "math", "physics", "q-bio", "q-fin", "econ", "eess", "astro-ph",
-                           "cond-mat", "quant-ph"], key="cats", placeholder=t("全部学科", "All fields"))
-    this_year = datetime.now(timezone.utc).year
-    since = st.select_slider(t("最早年份", "Published since"), ["all"] + list(range(2000, this_year + 1)), value="all", key="since",
-                             format_func=lambda v: t("不限", "Any year") if v == "all" else str(v))
-    st.slider(t("选出多少篇细读", "Papers to select"), 10, 60, key="k", step=5)
-
-go = st.button(t("找论文", "Find papers"), type="primary", disabled=not (S.question.strip() or S.concepts.strip()))
+    # Never disabled: on a phone the text is only sent when the tap on this button ends the editing.
+    go = st.button(t("找论文", "Find papers"), type="primary")
 if go:
     wanted = parse_concepts(S.concepts) or extract_concepts(S.question)
-    if not wanted:
-        st.warning(t("先写至少一个英文概念。", "Write at least one concept first."))
+    if not wanted and has_cjk(S.question):
+        pass  # the form already asks for English terms
+    elif not wanted:
+        st.warning(t("先写下研究问题，或者直接填一个英文概念。", "Write a question first, or type a concept."))
     else:
         scope = [c + ".*" if "." not in c and c in {"math", "physics", "q-bio", "q-fin", "econ", "eess", "astro-ph", "cond-mat"} else c for c in cats]
         try:
@@ -113,7 +121,9 @@ if go:
                 else:
                     S.result = None
                 status.update(label=t("完成", "Done"), state="complete", expanded=False)
-            if not got.papers:
+            if got.papers:
+                st.rerun()
+            else:
                 st.warning(t("一篇都没找到。减少概念、换常见说法，或放宽学科和年份。",
                              "No papers matched. Use fewer concepts, more common wording, or wider fields and years."))
         except ArxivError as exc:

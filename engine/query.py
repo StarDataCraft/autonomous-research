@@ -214,8 +214,11 @@ def pair_query(a: Concept, b: Concept) -> str:
     return f"{clause(a, True)} AND {clause(b, True)}"
 
 
-def mentions(text: str, concept: Concept, window: int = 4) -> bool:
-    """True if any alternative occurs in one sentence, its words at most `window` extra words apart."""
+def mentions(text: str, concept: Concept, window: int = 4, slack: int = 0) -> bool:
+    """True if any alternative occurs in one sentence, its words at most `window` extra words apart.
+
+    With `slack`, phrases of three or more words may miss that many: "llm benchmark" then counts as "llm benchmark scores".
+    """
     for sent in re.split(r"(?<=[.!?])\s+", text):
         toks = [stem(w) for w in words(sent)]
         for phrase in concept:
@@ -224,11 +227,12 @@ def mentions(text: str, concept: Concept, window: int = 4) -> bool:
                 if need[0] in toks:
                     return True
                 continue
+            enough = len(need) - (slack if len(need) > 2 else 0)
             span = len(need) + window
             for i, tok in enumerate(toks):
                 if tok in need:
                     near = toks[i:i + span]
-                    if all(near.count(w) >= need.count(w) for w in need):
+                    if sum(w in near for w in need) >= enough:
                         return True
     return False
 
