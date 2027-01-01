@@ -652,3 +652,20 @@ def test_a_candidate_that_is_losing_ground_is_recorded_rather_than_dropped_in_si
     assert s.directions == []
     if s.candidates:  # a candidate was examined, and the reason it was dropped is on the record
         assert s.cooling and s.cooling[0][0]
+
+
+def test_a_failure_found_outside_the_embedded_window_is_still_reported():
+    """Embedding is capped for cost; looking for the failure sentence is not, or an older one is lost."""
+    fresh = [Paper(f"n{i}", f"Speech enhancement result {i}",
+                   "Speech enhancement is studied here. We train a model. It works well on the usual sets.",
+                   [], f"2026-07-{i % 28 + 1:02d}", "") for i in range(frontier.WORK + 40)]
+    old = Paper("old", "Speech enhancement under real noise",
+                "We study speech enhancement. We train a model on paired data. "
+                "Results show that the gain does not survive real recordings, and performance degrades sharply.",
+                [], "2025-03-01", "")
+
+    def search(q, n=80, sort="relevance"):
+        return fresh + [old], len(fresh) + 1
+
+    s = frontier.scan(["speech enhancement"], sources.wrap(search), embed.TfidfEmbedder(), TODAY)
+    assert [f.found.paper.arxiv_id for f in s.failures] == ["old"]
