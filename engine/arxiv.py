@@ -9,6 +9,7 @@ from typing import List, Tuple
 
 import requests
 
+from .errors import SearchError
 from .models import Paper
 
 API = os.getenv("ARXIV_API_URL", "https://export.arxiv.org/api/query")
@@ -23,12 +24,7 @@ _lock = threading.Lock()
 _last = 0.0
 
 
-class ArxivError(RuntimeError):
-    """kind is one of: busy, slow, network, query."""
-
-    def __init__(self, kind: str, detail: str = ""):
-        super().__init__(f"{kind}: {detail}")
-        self.kind = kind
+ArxivError = SearchError  # kept: the rest of the code and the tests name it this way
 
 
 def _get(params: dict, attempts: int = 3) -> str:

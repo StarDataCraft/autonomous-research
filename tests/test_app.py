@@ -5,7 +5,8 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from engine import arxiv, citations, embed, export
+from engine import arxiv, citations, embed, europepmc, export
+from engine.models import Paper
 
 ROOT = Path(__file__).resolve().parents[1]
 VIEWS = ["read", "map", "evidence", "gaps", "test", "report"]
@@ -17,6 +18,7 @@ def offline(monkeypatch):
     st.cache_resource.clear()
     monkeypatch.setattr(embed, "load", lambda prefer_onnx=True: embed.TfidfEmbedder())
     monkeypatch.setattr(arxiv, "search", lambda q, n=80, sort="relevance": ([], 0))
+    monkeypatch.setattr(europepmc, "search", lambda q, n=80, sort="relevance": ([], 0))  # the other library holds nothing, so arXiv is read
     monkeypatch.setattr(citations, "citation_counts", lambda ids, key="", timeout=0: {i: 7 for i in ids})
 
 
@@ -175,3 +177,30 @@ def test_directions_survive_arxiv_being_down(monkeypatch):
     at.session_state["view"] = "gaps"
     ok(at.run())
     assert "限流" in at.error[0].value
+
+
+def test_a_medical_question_is_read_in_europe_pmc(monkeypatch):
+    pool = export.load_project((ROOT / "examples/rag-hallucination.json").read_bytes())["papers"]
+    here = [Paper(f"MED:{i}", p.title, p.abstract, p.authors, p.published, p.updated, "Nature", "",
+                  source="europepmc", link=f"https://europepmc.org/article/MED/{i}") for i, p in enumerate(pool[:60])]
+    asked = []
+
+    def epmc(q, n=80, sort="relevance"):
+        asked.append(q)
+        return here[:n], 1503
+
+    monkeypatch.setattr(arxiv, "search", lambda q, n=80, sort="relevance": ([], 65))
+    monkeypatch.setattr(europepmc, "search", epmc)
+    at = ok(app())
+    at.text_input(key="concepts").set_value("ammonia synthesis").run()
+    ok(next(b for b in at.button if b.label == "找论文").click().run())
+
+    assert at.session_state["source"] == "europepmc"  # arXiv holds 65 on this, Europe PMC 1,503
+    assert asked and all("HAS_ABSTRACT:Y" in q and "ti:" not in q for q in asked)
+    assert at.session_state["result"] is not None
+    shown = " ".join(str(e.value) for group in (at.markdown, at.caption) for e in group)
+    assert "论文信息来自 Europe PMC。" in shown  # the credit names the library that was actually read
+    assert "Semantic Scholar" not in shown  # these counts are Europe PMC's own, not Semantic Scholar's
+    assert at.session_state["result"].items[0].paper.citations is None or \
+        at.session_state["result"].items[0].paper.citations != 7  # the arXiv-id lookup is not applied here
+    assert "Europe PMC 共 1,503 篇" in shown and "arXiv 共" not in shown

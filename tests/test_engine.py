@@ -7,9 +7,15 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from engine import analyze, arxiv, embed, export, frontier, gaps, ledger, llm, query, report, retrieve, sequential
+from engine import analyze, arxiv, embed, errors, europepmc, export, frontier, gaps, ledger, llm, query, report, retrieve, sequential, sources
 from engine.models import Paper
 from engine.sentences import split_sentences, tag
+
+
+def _raise(exc):
+    def boom(*a, **k):
+        raise exc
+    return boom
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -439,3 +445,101 @@ def test_errors_never_carry_the_key(monkeypatch):
     with pytest.raises(llm.LLMError) as e:
         llm.list_models("OpenAI", "sk-secret")
     assert "secret" not in str(e.value) and e.value.__cause__ is None
+
+
+# --- reading a second library ------------------------------------------------
+
+EPMC_PAGE = {
+    "hitCount": 1503,
+    "resultList": {"result": [
+        {"id": "43244518", "source": "MED", "doi": "10.1002/anie.7231787",
+         "title": "Breaking Scaling Relations by UV Photons for Efficient Ammonia Synthesis.",
+         "authorString": "Xiong L, Wang Z, Tang J.",
+         "abstractText": "Ammonia synthesis is constrained by scaling relations that limit NH<sub>3</sub> yield. "
+                         "Here UV photons overcome &lt;i&gt;this&lt;/i&gt; limitation.",
+         "firstPublicationDate": "2026-12-28", "pubYear": "2026", "citedByCount": 4,
+         "journalInfo": {"journal": {"title": "Angewandte Chemie"}}},
+        {"id": "43254653", "source": "MED", "title": "No abstract yet.", "authorString": "Chen H.",
+         "firstPublicationDate": "2026-12-14", "pubYear": "2026"},
+        {"id": "PPR1", "source": "PPR", "title": "Preprint with a year only", "authorString": "Lee A.",
+         "abstractText": "A short abstract.", "pubYear": "2025", "citedByCount": 0},
+    ]},
+}
+
+
+def test_europepmc_records_become_papers_and_ones_without_an_abstract_are_dropped():
+    papers, total = europepmc.read(EPMC_PAGE)
+    assert total == 1503
+    assert [p.arxiv_id for p in papers] == ["MED:43244518", "PPR:PPR1"]
+    first = papers[0]
+    assert first.title == "Breaking Scaling Relations by UV Photons for Efficient Ammonia Synthesis."
+    assert "<sub>" not in first.abstract and "&lt;" not in first.abstract
+    assert "NH3 yield" in first.abstract and "this limitation" in first.abstract
+    assert first.authors == ["Xiong L", "Wang Z", "Tang J"]
+    assert first.published == "2026-12-28" and first.year == 2026
+    assert first.citations == 4 and first.source == "europepmc"
+    assert first.url == "https://europepmc.org/article/MED/43244518"
+    assert first.pdf == ""  # no free full text is known, so the interface leaves the link out
+    assert papers[1].published == "2025-01-01"  # a record with only a year still sorts by date
+
+
+def test_an_unreadable_answer_is_an_error_not_an_empty_result():
+    with pytest.raises(errors.SearchError) as got:
+        europepmc.read({"oops": True})
+    assert got.value.kind == "busy"
+
+
+def test_each_library_is_asked_in_its_own_language():
+    a, e = query.ARXIV, query.EUROPEPMC
+    assert query.clause(["graph neural network"], False, a) == '(ti:"graph neural network" OR abs:"graph neural network")'
+    assert query.clause(["graph neural network"], False, e) == '(TITLE:"graph neural network" OR ABSTRACT:"graph neural network")'
+    assert a.but_not("X", "Y") == "X ANDNOT Y" and e.but_not("X", "Y") == "X NOT Y"
+    assert a.window(date(2025, 1, 2), date(2026, 3, 4)) == "submittedDate:[202501020000 TO 202603042359]"
+    assert e.window(date(2025, 1, 2), date(2026, 3, 4)) == "FIRST_PDATE:[2025-01-02 TO 2026-03-04]"
+    # Europe PMC indexes records with no abstract; they are excluded from every query, counts included
+    assert e.finish("Q") == "(Q) AND HAS_ABSTRACT:Y" and a.finish("Q") == "Q"
+
+
+def test_the_library_with_clearly_more_on_the_question_is_the_one_that_is_read(monkeypatch):
+    totals = {}
+
+    def fake(n):
+        return lambda q, k=80, sort="relevance": ([], totals[n])
+
+    monkeypatch.setattr(arxiv, "search", fake("arxiv"))
+    monkeypatch.setattr(europepmc, "search", fake("europepmc"))
+    totals.update(arxiv=65, europepmc=1503)
+    assert sources.choose([["ammonia synthesis"]])[0].key == "europepmc"
+    totals.update(arxiv=4105, europepmc=577)
+    assert sources.choose([["quantum error correction"]])[0].key == "arxiv"
+    totals.update(arxiv=300, europepmc=330)  # too close to move: arXiv is earlier and has free full text
+    assert sources.choose([["monetary policy"]])[0].key == "arxiv"
+
+
+def test_a_library_that_cannot_answer_never_wins_the_comparison(monkeypatch):
+    monkeypatch.setattr(arxiv, "search", lambda q, n=80, sort="relevance": ([], 7))
+    monkeypatch.setattr(europepmc, "search", _raise(errors.SearchError("busy")))
+    assert sources.choose([["anything"]])[0].key == "arxiv"
+
+
+def test_a_scan_of_europe_pmc_is_written_in_europe_pmc_s_language():
+    asked = []
+
+    def search(q, n=80, sort="relevance"):
+        asked.append(q)
+        return [], 0
+
+    src = sources.Source("europepmc", "", "", "", "", query.EUROPEPMC, search)
+    frontier.scan(["speech enhancement"], src, embed.TfidfEmbedder(), TODAY)
+    assert asked and all("HAS_ABSTRACT:Y" in q for q in asked)
+    assert all("ti:" not in q and "abs:" not in q and "submittedDate" not in q for q in asked)
+    assert 'TITLE:"speech enhancement"' in asked[0]
+
+
+def test_everyday_medical_words_are_not_read_as_method_names():
+    # Read against arXiv's vocabulary these look distinctive enough to be methods; in medicine they are filler.
+    for key in (("patient", "cohort"), ("clinical", "outcome")):
+        assert frontier._specific(key) is True, key
+        assert frontier._specific(key, "europepmc") is False, key
+    for key in (("conformal", "prediction"), ("post", "training", "quantization"), ("cell", "viability")):
+        assert frontier._specific(key, "europepmc") is True, key

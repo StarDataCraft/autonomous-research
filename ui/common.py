@@ -2,14 +2,17 @@ from __future__ import annotations
 
 import html
 import re
+from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
 from typing import Iterable, List
 from zoneinfo import ZoneInfo
 
 import streamlit as st
 
-from engine import arxiv, citations, embed
+from engine import citations, embed, sources
+from engine.errors import SearchError
 from engine.models import Cluster, Item, Result, Sentence
+from engine.query import clause
 
 CSS = """
 <style>
@@ -45,15 +48,49 @@ def embedder():
 
 
 @st.cache_data(ttl=3600, max_entries=400, show_spinner=False)
-def _fetched(query: str, max_results: int, sort: str):
-    return arxiv.search(query, max_results, sort), datetime.now(timezone.utc)  # errors propagate, so they are never cached
+def _fetched(where: str, query: str, max_results: int, sort: str):
+    return sources.ALL[where].client(query, max_results, sort), datetime.now(timezone.utc)  # errors propagate, so are never cached
+
+
+def live(where: str | None = None) -> sources.Source:
+    """A library as it is now. Identical requests within an hour share one answer; `asked_at` keeps the oldest time used."""
+    src = sources.get(where or st.session_state.get("source") or sources.DEFAULT.key)
+
+    def client(query: str, max_results: int = 80, sort: str = "relevance"):
+        answer, when = _fetched(src.key, query, max_results, sort)
+        st.session_state.asked_at = min(st.session_state.get("asked_at") or when, when)
+        return answer
+
+    return replace(src, client=client)
 
 
 def live_search(query: str, max_results: int = 80, sort: str = "relevance"):
-    """arXiv as it is now. Identical requests within an hour share one answer; `asked_at` keeps the oldest time used."""
-    answer, when = _fetched(query, max_results, sort)
-    st.session_state.asked_at = min(st.session_state.get("asked_at") or when, when)
-    return answer
+    """Search whichever library this session is reading."""
+    return live().search(query, max_results, sort)
+
+
+def decide(concepts) -> sources.Source:
+    """Ask both libraries how much they hold, and read the one that holds clearly more."""
+    if not concepts:
+        return live(sources.DEFAULT.key)
+    counts = {}
+    for key in sources.ALL:
+        try:
+            counts[key] = live(key).count(clause(concepts[0], loose=False, d=sources.ALL[key].dialect))
+        except SearchError:
+            counts[key] = -1
+    st.session_state.weighed = counts
+    mine = counts.get(sources.DEFAULT.key, 0)
+    other = max((k for k in counts if k != sources.DEFAULT.key), key=lambda k: counts[k], default=None)
+    if other and counts[other] > 0 and counts[other] > max(mine, 0) * 1.5:
+        return live(other)
+    return live(sources.DEFAULT.key)
+
+
+def where() -> str:
+    """The library this session is reading, named the way a reader would say it."""
+    src = sources.get(st.session_state.get("source"))
+    return (src.zh if zh() else src.en).split("（")[0].split(" (")[0]
 
 
 def forget_answers() -> None:
@@ -161,7 +198,9 @@ def paper_card(result: Result, it: Item, where: str) -> None:
         st.markdown('<span class="abstract">' + " … ".join(highlight(s) for s in shown[:2]) + "</span>", unsafe_allow_html=True)
     with st.expander(t("完整摘要", "Full abstract")):
         st.markdown('<span class="abstract">' + " ".join(highlight(s) for s in it.sentences) + "</span>", unsafe_allow_html=True)
-        st.markdown(f"[PDF]({p.pdf})　[{t('全文网页版', 'HTML version')}](https://arxiv.org/html/{p.arxiv_id})")
+        links = [f"[PDF]({p.pdf})", f"[{t('全文网页版', 'HTML version')}](https://arxiv.org/html/{p.arxiv_id})"] if p.pdf \
+            else [f"[{t('文献页', 'Record')}]({p.url})"] + ([f"[DOI](https://doi.org/{p.doi})"] if p.doi else [])
+        st.markdown("　".join(links))
         note = st.text_area(t("我的笔记", "My note"), value=st.session_state.notes.get(p.arxiv_id, ""),
                             key=f"note_{where}_{p.arxiv_id}", height=80)
         if note.strip():
@@ -171,15 +210,17 @@ def paper_card(result: Result, it: Item, where: str) -> None:
 
 
 def error_text(kind: str) -> str:
+    where = sources.get(st.session_state.get("source")).zh if zh() else sources.get(st.session_state.get("source")).en
+    where = where.split("（")[0].split(" (")[0]
     return {
-        "busy": t("arXiv 正在限流，几分钟后再试。首页的示例不需要联网检索，可以先看。",
-                  "arXiv is limiting requests. Try again in a few minutes. The examples on the start page need no search."),
-        "slow": t("arXiv 现在响应很慢，这次等超时了。过几分钟再试，通常就好。",
-                  "arXiv is responding slowly and this request timed out. It usually recovers within minutes."),
-        "query": t("arXiv 无法识别这次检索。检查“检索概念”里是否只有英文词语和逗号。",
-                   "arXiv could not read this search. Use only English words and commas in the concepts field."),
-    }.get(kind, t("连不上 arXiv。过几分钟再试，或先看首页的示例。",
-                  "Could not reach arXiv. Try again in a few minutes, or open an example on the start page."))
+        "busy": t(f"{where} 正在限流，几分钟后再试。首页的示例不需要联网检索，可以先看。",
+                  f"{where} is limiting requests. Try again in a few minutes. The examples on the start page need no search."),
+        "slow": t(f"{where} 现在响应很慢，这次等超时了。过几分钟再试，通常就好。",
+                  f"{where} is responding slowly and this request timed out. It usually recovers within minutes."),
+        "query": t(f"{where} 无法识别这次检索。检查“检索概念”里是否只有英文词语和逗号。",
+                   f"{where} could not read this search. Use only English words and commas in the concepts field."),
+    }.get(kind, t(f"连不上 {where}。过几分钟再试，或先看首页的示例。",
+                  f"Could not reach {where}. Try again in a few minutes, or open an example on the start page."))
 
 
 def unique(items: Iterable) -> list:

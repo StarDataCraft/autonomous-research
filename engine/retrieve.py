@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Callable, List, Sequence, Tuple
 
-from . import arxiv
+from . import arxiv, sources
 from .models import Paper
 from .query import Concept, plan_queries, relax
 
@@ -18,14 +18,16 @@ class Retrieval:
     log: List[Tuple[str, int]] = field(default_factory=list)  # (query, total matches on arXiv)
     failed: List[str] = field(default_factory=list)  # kinds of error met
     relaxed: bool = False
+    source: str = "arxiv"
 
 
 def retrieve(concepts: Sequence[Concept], categories: Sequence[str] = (), since: int | None = None, per_query: int = 80,
              search: Search = arxiv.search, progress: Callable[[int, int], None] | None = None) -> Retrieval:
-    """Raises ArxivError only when nothing at all could be fetched."""
-    out = Retrieval([], [list(c) for c in concepts])
+    """`search` is a Source, or a plain search function read as arXiv. Raises only when nothing at all could be fetched."""
+    src = sources.wrap(search)
+    out = Retrieval([], [list(c) for c in concepts], source=src.key)
     for _ in range(2):
-        plan = [(q, "relevance") for q in plan_queries(out.concepts, categories, since)]
+        plan = [(q, "relevance") for q in plan_queries(out.concepts, categories, since, d=src.dialect)]
         if plan:  # relevance order buries this month's papers, so ask for the newest as well
             plan.insert(1, (plan[0][0], "submittedDate"))
         last = None
@@ -33,7 +35,7 @@ def retrieve(concepts: Sequence[Concept], categories: Sequence[str] = (), since:
             if progress:
                 progress(i, len(plan))
             try:
-                papers, total = search(q, per_query if sort == "relevance" else 50, sort)
+                papers, total = src.search(q, per_query if sort == "relevance" else 50, sort)
             except arxiv.ArxivError as exc:
                 last = exc
                 out.failed.append(exc.kind)

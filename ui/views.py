@@ -11,13 +11,13 @@ import streamlit as st
 
 from engine import export, frontier, gaps, ledger, llm, sequential
 from engine.analyze import second_cluster, top_bridges
-from engine.arxiv import ArxivError
+from engine.errors import SearchError as ArxivError
 from engine.models import Result
 from engine.query import pair_query
 from engine.report import against_text, direction_text, failure_text, markdown
 
-from .common import (cite_link, clock, embedder, error_text, forget_answers, group_name, highlight, legend, live_search, paper_card, plain,
-                     rich, secret, t, zh)
+from .common import (cite_link, clock, embedder, error_text, forget_answers, group_name, highlight, legend, live, live_search, paper_card,
+                     plain, rich, secret, t, where, zh)
 
 
 def _palette() -> dict:
@@ -163,11 +163,11 @@ def _quote(text: str, kind: str, p) -> None:
 
 def _run_scan(concept: list, key: tuple) -> None:
     S = st.session_state
-    bar = st.progress(0.0, t("正在读 arXiv 上的最新论文…", "Reading the newest papers on arXiv…"))
+    bar = st.progress(0.0, t(f"正在读 {where()} 上的最新论文…", f"Reading the newest papers on {where()}…"))
     S.asked_at = None
     try:
         found = frontier.scan(concept, live_search, embedder(), datetime.now(timezone.utc).date(), progress=lambda i, n: bar.progress(
-            (i + 1) / (n + 1), t(f"实时查询 arXiv：第 {i + 1} 步，共 {n} 步", f"Querying arXiv live: step {i + 1} of {n}")))
+            (i + 1) / (n + 1), t(f"实时查询 {where()}：第 {i + 1} 步，共 {n} 步", f"Querying {where()} live: step {i + 1} of {n}")))
         S.scans[key] = (found, S.asked_at)
     except ArxivError as exc:
         st.error(error_text(exc.kind))
@@ -181,8 +181,8 @@ def _ledger():
 
 
 def _check_row(e) -> None:
-    try:
-        st.session_state.checked[(e.problem, e.method)] = live_search(ledger.count_query(e.problem, e.method), 1)[1]
+    try:  # the ledger's pairings were registered and scored on arXiv, so they are always counted there
+        st.session_state.checked[(e.problem, e.method)] = live("arxiv").count(ledger.count_query(e.problem, e.method))
     except ArxivError as exc:
         st.session_state.checked[(e.problem, e.method)] = exc.kind
 
@@ -210,6 +210,9 @@ def _record() -> None:
         st.caption(t(f"登记时这些组合在 arXiv 上最多 {ledger.HIT - 1} 篇。计数每周自动从 arXiv 刷新，也可以点“现查”当场核对。",
                      f"Each pairing had at most {ledger.HIT - 1} papers on arXiv when registered. Counts refresh from arXiv weekly; "
                      "Check queries one row now."))
+        if st.session_state.get("source", "arxiv") != "arxiv":
+            st.caption(t("战绩是在 arXiv 上测的。它说明这套找法本身管用，不说明在这个文献库上一样准。",
+                         "This record was measured on arXiv. It says the method works, not that it holds as well on this library."))
 
 
 def directions(result: Result) -> None:
@@ -229,7 +232,7 @@ def directions(result: Result) -> None:
     S.scan = scan
     left = st.container(horizontal=True, vertical_alignment="center")
     left.caption(t(f"查询时间 {clock(asked)}，最新一篇 {scan.newest}。读了 {scan.read} 篇这个问题的论文（全库 {scan.total:,} 篇）和 {scan.outside} 篇其他领域的论文。",
-                   f"Queried {clock(asked)}, newest paper {scan.newest}. Read {scan.read} papers on this problem ({scan.total:,} on arXiv) and "
+                   f"Queried {clock(asked)}, newest paper {scan.newest}. Read {scan.read} papers on this problem ({scan.total:,} on {where()}) and "
                    f"{scan.outside} from other fields."))
     if left.button(t("重新查", "Query again"), type="tertiary"):
         forget_answers()
@@ -237,8 +240,8 @@ def directions(result: Result) -> None:
         st.rerun()
     _record()
     if scan.partial:
-        st.warning(t("arXiv 中途变慢，有些查询没完成，下面的结果可能不全。过几分钟点“重新查”。",
-                     "arXiv slowed down partway, so some queries did not finish and results may be incomplete. Query again in a few minutes."))
+        st.warning(t(f"{where()} 中途变慢，有些查询没完成，下面的结果可能不全。过几分钟点“重新查”。",
+                     f"{where()} slowed down partway, so some queries did not finish and results may be incomplete. Query again in a few minutes."))
     if scan.recent < 12:
         st.info(t(f"近两年只有 {scan.recent} 篇论文提到 {scan.problem}，太少，看不出规律。换一个更常见的说法，或选另一个概念。",
                   f"Only {scan.recent} papers from the last two years mention {scan.problem}, too few to see a pattern. Try a more common phrase "
@@ -265,7 +268,7 @@ def directions(result: Result) -> None:
         st.markdown(t("同样的毛病，别的领域正用这个方法对付；在这个问题上几乎还没人试过。",
                       "Other fields are using this method on the same trouble, and almost nobody has tried it on this problem."))
         for i, d in enumerate(scan.directions):
-            x = direction_text(d, scan.problem, zh())
+            x = direction_text(d, scan.problem, zh(), where())
             n = dict(scan.complaints).get(d.complaint, 0)
             kind = frontier.complaints()[d.complaint]["zh" if zh() else "en"]
             with st.container(border=True):
@@ -277,7 +280,7 @@ def directions(result: Result) -> None:
                 _quote(d.wanted.text, "problem", d.wanted.paper)
                 st.markdown(t(f"别处怎么用：在 {d.sampled} 篇谈同样毛病、同样用到 {rich(d.shared)} 的论文里，{d.uses} 篇用了它。它还在升温：近一年全库 {d.now:,} 篇，两年前同期 {d.before:,} 篇。",
                               f"Elsewhere: {d.uses} of {d.sampled} papers that raise the same trouble and also use {rich(d.shared)} use it."
-                              f" It is gaining ground: {d.now:,} papers on arXiv last year, {d.before:,} two years earlier."))
+                              f" It is gaining ground: {d.now:,} papers on {where()} last year, {d.before:,} two years earlier."))
                 _quote(d.offer.text, "claim", d.offer.paper)
                 st.markdown("**" + rich(against_text(d, zh())) + "**")
                 for qz in (d.against.here + d.against.elsewhere if d.against else []):
@@ -297,13 +300,13 @@ def directions(result: Result) -> None:
         return
     st.subheader(t("概念两两组合，各有多少论文", "How many papers cover each pair of concepts"))
     counts = st.session_state.counts
-    table = [t("| 组合 | 本次取回 | arXiv 全库 |", "| Pair | Retrieved here | All of arXiv |"), "|---|---:|---:|"]
+    table = [t(f"| 组合 | 本次取回 | {where()} 全库 |", f"| Pair | Retrieved here | All of {where()} |"), "|---|---:|---:|"]
     for p in pairs:
         total = counts.get(pair_query(result.concepts[p.a], result.concepts[p.b]))
         table.append(f"| {result.concepts[p.a][0]} × {result.concepts[p.b][0]} | {p.both} | {'' if total is None else f'{total:,}'} |")
     st.markdown("\n".join(table))
     missing = [q for p in pairs if (q := pair_query(result.concepts[p.a], result.concepts[p.b])) not in counts]
-    if missing and st.button(t(f"去 arXiv 查全库篇数（约 {len(missing) * 4} 秒）", f"Count across all of arXiv (about {len(missing) * 4} s)")):
+    if missing and st.button(t(f"去 {where()} 查全库篇数（约 {len(missing) * 4} 秒）", f"Count across all of {where()} (about {len(missing) * 4} s)")):
         bar = st.progress(0.0)
         for i, q in enumerate(missing):
             try:
@@ -465,7 +468,7 @@ def report(result: Result, today: str) -> None:
         st.caption(t(f"引用了 {len(valid)} 篇。编号存在不等于说法准确，请点开原文核对。",
                      f"Cites {len(valid)} papers. A real number does not make the statement right, so check the sources."))
     s = st.session_state
-    text = markdown(result, zh(), s.starred, s.notes, brief, s.plan, today, s.scan)
+    text = markdown(result, zh(), s.starred, s.notes, brief, s.plan, today, s.scan, where())
     st.subheader(t("带走这次的成果", "Take it with you"))
     if s.scan is None:
         st.caption(t("还没打开过“方向”，报告里暂时没有这一部分。", "Open Directions once to include that part in the report."))
