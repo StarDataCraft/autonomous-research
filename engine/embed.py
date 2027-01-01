@@ -1,9 +1,14 @@
 """Sentence embeddings on ONNX (no PyTorch), with a TF-IDF fallback that needs no download."""
 from __future__ import annotations
 
+import math
+import zlib
+from collections import Counter
 from typing import Sequence
 
 import numpy as np
+
+from .query import _BREAKS, stem, words
 
 MODEL = "sentence-transformers/all-MiniLM-L6-v2"  # 160 abstracts in about 5 s on two CPU cores
 
@@ -25,15 +30,24 @@ class OnnxEmbedder:
 
 
 class TfidfEmbedder:
-    """Fitted afresh on every call set, so it must see all texts that will be compared."""
+    """Shared words, weighted by how rare they are on arXiv, hashed into a fixed space so separate calls are comparable."""
 
     name = "TF-IDF"
+    size = 4096
 
     def __call__(self, texts: Sequence[str]) -> np.ndarray:
-        from sklearn.feature_extraction.text import TfidfVectorizer
+        from .analyze import _background  # imported late: analyze does not need embeddings to load
 
-        m = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True, max_features=20000).fit_transform(list(texts))
-        return _unit(np.asarray(m.todense(), dtype=np.float32))
+        df = _background()
+        out = np.zeros((len(texts), self.size), dtype=np.float32)
+        for row, text in zip(out, texts):
+            toks = [stem(w) for w in words(text) if w not in _BREAKS and len(w) > 2]
+            grams = Counter(toks)
+            grams.update(" ".join(p) for p in zip(toks, toks[1:]))
+            for gram, n in grams.items():
+                rarity = min(math.log(1e4 / max(1, df.get(w, 1))) for w in gram.split())
+                row[zlib.crc32(gram.encode()) % self.size] += (1 + math.log(n)) * max(0.1, rarity)
+        return _unit(out)
 
 
 def load(prefer_onnx: bool = True):

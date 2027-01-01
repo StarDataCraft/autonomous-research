@@ -144,9 +144,23 @@ A rule matching “SLA” inside “translation” can produce a misleading risk
 
 **[打开应用 / Open the app](https://autonomous-research-6d9ziskdbxl5nc5mphsnbg.streamlit.app/)**
 
-写下研究问题（中文或英文），应用会检索 arXiv，把相关论文分组，标出摘要里的问题、结论和数字，找出较少被一起研究的概念组合，并算出你的实验每组要跑几次。不需要密钥。AI 综述是可选的，用你自己的密钥。 / Write a question in Chinese or English. The app searches arXiv, groups the papers, highlights problems, claims and numbers in the abstracts, points to thinly covered combinations of concepts, and works out how many runs your experiment needs. No key required; an AI brief is optional and uses your own.
+写下研究问题（中文或英文），应用会实时检索 arXiv，把相关论文分组，标出摘要里的问题、结论和数字，从最新论文里找可以做的方向，并算出你的实验每组要跑几次。每次都显示查询时间和最新一篇论文的日期。不需要密钥。AI 综述是可选的，用你自己的密钥。 / Write a question in Chinese or English. The app queries arXiv live, groups the papers, highlights problems, claims and numbers in the abstracts, looks for directions in the newest papers, and works out how many runs your experiment needs. Every result shows when it was queried and how recent the newest paper is. No key required; an AI brief is optional and uses your own.
 
-**它的局限 / Limits.** 只读标题和摘要，不读全文。句子按措辞规则分类：在 120 句盲测样本上，识别“问题句”的查准率和查全率都是 13/21（约 62%），旧版分别是 6/13 和 6/21；样本由 AI 标注，数量不大。“空白”是线索，不是没人做过的证明。 / It reads titles and abstracts, not full papers. Sentences are sorted by wording rules: on a blind sample of 120 sentences, labelled by an AI, precision and recall for problem statements were both 13/21 (about 62%), against 6/13 and 6/21 for the previous rules. Gaps are leads, not proof that nobody has done the work.
+**方向从哪来，靠得住吗 / Do the directions hold up?** 应用不带任何预置的方法名单，全部从当时取回的论文里读出来。 / No list of methods is stored; everything is read from the papers fetched at that moment.
+
+1. **刚被测出来的失败 / Failures just measured.** 作者做完实验后报告的坏消息，并附上之后最接近的论文。“X 尚未被研究”这类句子不算，因为它通常就是那篇论文自己要填的空。 / Bad news authors report after running the experiment, with the closest later paper. Sentences such as "X remains unexplored" are left out: that is usually the gap the same paper fills.
+2. **别处在用、这里还没试的方法 / Used elsewhere, untried here.** 条件有三个：两边都抱怨同一个毛病；arXiv 全库里最多 2 篇同时提到两者；这个方法仍在升温。 / Three conditions: both sides raise the same complaint, at most 2 papers on all of arXiv mention both, and the method is still gaining ground.
+
+第二类做过历史回测：只读截止日以前的论文来推荐，再数之后 1030 天里同时提到两者的论文是否达到 3 篇。 / The second kind was backtested: propose from papers before a cutoff, then count whether at least 3 papers mention both in the next 1,030 days.
+
+| 截止日 / Cutoff | 推荐 / Proposed | 后来被跟进 / Followed up | 同一方法配规模相近的其他问题 / Same method, other problems of similar size |
+|---|---:|---:|---:|
+| 2022-12, 2023-12（用来选定规则 / used to choose the rule） | 64 | 41% | 24% |
+| 2021-12（选定后才测 / tested afterwards） | 14 | 43% | 26% |
+
+优势真实但不大，142 个问题里多数得不到推荐。有人跟进不等于值得做。语料是约 106 万篇计算机、统计、定量生物和电子工程论文的元数据。另一种做法，用句子相似度从别的领域借一篇论文，在 26 条推荐上与随机无异（p = 0.90），已经删除。第一类没有做过这种回测。 / The edge is real but modest, and most of the 142 problems got no proposal. Followed up does not mean worthwhile. The corpus was metadata for about 1.06 million computer science, statistics, quantitative biology and electrical engineering papers. Another approach, borrowing a single paper from another field by sentence similarity, did no better than chance on 26 proposals (p = 0.90) and was removed. The first kind has not been backtested this way.
+
+**它的局限 / Limits.** 只读标题和摘要，不读全文。句子按措辞规则分类：在 120 句盲测样本上，识别“问题句”的查准率和查全率都是 13/21（约 62%），旧版分别是 6/13 和 6/21；样本由 AI 标注，数量不大。方向是待检验的想法，不是结论。 / It reads titles and abstracts, not full papers. Sentences are sorted by wording rules: on a blind sample of 120 sentences, labelled by an AI, precision and recall for problem statements were both 13/21 (about 62%), against 6/13 and 6/21 for the previous rules. Directions are ideas to test, not conclusions.
 
 ```bash
 pip install -r requirements.txt
@@ -162,4 +176,4 @@ python -m pytest tests        # no network needed
 | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | AI 综述。没有设置口令时不会启用，避免访客花你的钱 / For the AI brief. Ignored unless a passcode is set, so visitors cannot spend your credit |
 | `S2_API_KEY` | Semantic Scholar 被引数，不设也能用 / Citation counts; works without it, less reliably |
 
-`examples/` 与 `engine/background.json` 取自 CC0 的 arXiv 元数据。 / `examples/` and `engine/background.json` are derived from CC0 arXiv metadata.
+`examples/`、`engine/background.json` 与 `engine/topics.json` 取自 CC0 的 arXiv 元数据。 / `examples/`, `engine/background.json` and `engine/topics.json` are derived from CC0 arXiv metadata.

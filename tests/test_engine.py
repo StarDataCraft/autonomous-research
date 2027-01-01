@@ -1,11 +1,12 @@
 import json
 import math
 import re
+from datetime import date
 from pathlib import Path
 
 import pytest
 
-from engine import analyze, arxiv, embed, export, gaps, llm, query, report, retrieve, stats
+from engine import analyze, arxiv, embed, export, frontier, gaps, llm, query, report, retrieve, stats
 from engine.models import Paper
 from engine.sentences import split_sentences, tag
 
@@ -96,7 +97,7 @@ def _paper(i, text="Graph models fold proteins. However, they fail on long chain
 def test_partial_failure_keeps_results():
     calls = []
 
-    def search(q, n):
+    def search(q, n, sort):
         calls.append(q)
         if len(calls) == 2:
             raise arxiv.ArxivError("network")
@@ -107,7 +108,7 @@ def test_partial_failure_keeps_results():
 
 
 def test_too_specific_concept_is_widened():
-    def search(q, n):
+    def search(q, n, sort):
         return ([_paper(i) for i in range(9)], 9) if '"beta gamma"' in q else ([], 0)
 
     got = retrieve.retrieve([["alpha beta gamma"]], search=search)
@@ -157,40 +158,104 @@ def test_tiny_and_duplicate_pools():
     for n in (1, 2, 3, 7):
         r = analyze.analyze("fold proteins", [["protein"]], [_paper(i % 5) for i in range(n)], embed.TfidfEmbedder())
         assert len(r.items) == min(n, 5)
-        gaps.leads(r, embed.TfidfEmbedder())
     assert analyze.analyze("q", [["x"]], [], embed.TfidfEmbedder()).items == []
-
-
-def test_leads_come_from_the_papers(protein):
-    """The first version proposed the same gradient-variance studies whatever the question was."""
-    found = gaps.leads(protein, embed.TfidfEmbedder())
-    assert found
-    for lead in found:
-        for n, quote in lead.quotes:
-            assert quote in [s.text for s in protein.item(n).sentences]
-        if lead.kind == "transfer":
-            first, second = (protein.item(n).paper.published for n in lead.cites)
-            assert first <= second
-    text = report.markdown(protein, False, embed=embed.TfidfEmbedder())
-    for stale in ("gradient variance", "FID", "flow matching", "CIFAR"):
-        assert not re.search(rf"\b{stale}\b", text, re.I)
-
-
-def test_wording_differences_are_not_reported_as_gaps():
-    a = [_paper(i, "We measure data contamination of LLM benchmark suites in detail.") for i in range(8)]
-    b = [_paper(i + 50, "We study LLM benchmark scores and how they vary.") for i in range(4)]
-    r = analyze.analyze("contamination", [["data contamination"], ["llm benchmark scores"]], a + b, embed.TfidfEmbedder())
-    assert gaps.coverage(r)[1][0].both == 0
-    assert not [lead for lead in gaps.leads(r) if lead.kind == "pair"]
-    c = [_paper(i + 70, "Protein folding with long chains.") for i in range(8)]
-    r = analyze.analyze("x", [["data contamination"], ["protein folding"]], a + c, embed.TfidfEmbedder())
-    assert [lead for lead in gaps.leads(r) if lead.kind == "pair"]
 
 
 def test_coverage_counts(protein):
     single, pairs = gaps.coverage(protein)
     for p in pairs:
         assert p.both + p.only_a == single[p.a] and p.both + p.only_b == single[p.b]
+
+
+# --- live directions
+
+TODAY = date(2026, 10, 20)
+
+
+def _at(i, day, title, text):
+    return Paper(f"2610.{i:05d}", title, text, ["A B"], day, day, "cs.SD")
+
+
+def world():
+    """A small field whose papers complain about slow sampling, and one outside paper that fixes it."""
+    here = [_at(i, f"2026-0{1 + i % 9}-10", f"Speech enhancement with diffusion models, part {i}",
+                "We study speech enhancement with diffusion models. However, diffusion models for speech enhancement suffer from high computational "
+                f"cost because sampling needs many steps in setting {i}.") for i in range(24)]
+    here.append(_at(90, "2026-10-01", "Testing speech enhancement", "We evaluate speech enhancement with diffusion models in cars. We find that the "
+                    "denoiser fails on whispered speech and that larger models are worse."))
+    here.append(_at(91, "2026-10-02", "A gap we fill", "Whispered speech enhancement remains unexplored. We propose a method for it with diffusion models."))
+    outside = [_at(500 + i, "2026-09-01", f"Faster image synthesis via token pruning, part {i}",
+                   f"We apply token pruning with diffusion models. Token pruning lowers the high computational cost of sampling in case {i}.") for i in range(40)]
+    return here, outside
+
+
+def _search(here, outside, log, both=0, growing=True):
+    ends = []
+
+    def search(q, n=80, sort="relevance"):
+        log.append((q, sort))
+        if "ANDNOT" in q:
+            return outside, len(outside)
+        if '"token pruning"' in q and "submittedDate" in q:
+            end = re.search(r"TO (\d{8})", q).group(1)
+            ends.append(end)
+            return [], 90 if (end == max(ends)) == growing else 10  # the later window is the last year
+        if '"token pruning"' in q:
+            return here[:both], both
+        return here, len(here)
+    return search
+
+
+def test_scan_reads_everything_from_the_search_it_is_given():
+    here, outside = world()
+    log = []
+    s = frontier.scan(["speech enhancement"], _search(here, outside, log), embed.TfidfEmbedder(), TODAY)
+    assert len(log) <= 20 and ("submittedDate" in {sort for _, sort in log})
+    assert any("20261021" in q for q, _ in log)  # the window ends today, whatever today is
+    assert s.newest == "2026-10-02" and s.outside == 40
+    d = s.directions[0]
+    assert d.method == "token pruning" and d.complaint == "cost" and d.shared == "diffusion models" and (d.both, d.now, d.before) == (0, 90, 10)
+    assert d.offer.paper in outside and d.wanted.paper in here and "problem" in tag(d.wanted.text)
+    assert [f.found.paper.arxiv_id for f in s.failures] == ["2610.00090"]
+
+
+def test_a_gap_the_paper_fills_itself_is_not_a_direction():
+    here, outside = world()
+    s = frontier.scan(["speech enhancement"], _search(here, outside, []), embed.TfidfEmbedder(), TODAY)
+    assert not any("unexplored" in f.found.text for f in s.failures)
+
+
+def test_what_the_field_already_has_is_not_offered():
+    here, outside = world()
+    known = [_at(92 + i, "2026-08-01", "Token pruning in practice", "We use token pruning for speech enhancement.") for i in range(2)]
+    s = frontier.scan(["speech enhancement"], _search(here + known, outside, []), embed.TfidfEmbedder(), TODAY)
+    assert s.directions == []
+    s = frontier.scan(["speech enhancement"], _search(here, outside, [], both=9), embed.TfidfEmbedder(), TODAY)  # only arXiv as a whole knows
+    assert s.directions == [] and s.tried == [("token pruning", 9)]
+    s = frontier.scan(["speech enhancement"], _search(here, outside, [], growing=False), embed.TfidfEmbedder(), TODAY)  # past its peak
+    assert s.directions == []
+
+
+def test_thin_fields_return_nothing():
+    here, outside = world()
+    s = frontier.scan(["speech enhancement"], _search(here[:5], outside, []), embed.TfidfEmbedder(), TODAY)
+    assert s.directions == [] and s.failures == [] and s.recent == 5
+
+
+def test_report_contains_only_what_was_found(protein):
+    """The first version proposed the same gradient-variance studies whatever the question was."""
+    here, outside = world()
+    s = frontier.scan(["speech enhancement"], _search(here, outside, []), embed.TfidfEmbedder(), TODAY)
+    for zh in (True, False):
+        text = report.markdown(protein, zh, scan=s)
+        assert s.failures[0].found.text in text and "token pruning" in text
+        for stale in ("gradient variance", "FID", "flow matching", "CIFAR"):
+            assert not re.search(rf"\b{stale}\b", text, re.I)
+
+
+def test_complaint_table_is_complete():
+    for c in frontier.complaints().values():
+        assert c["search"] and all(c[k][lang] for k in ("measure", "risk") for lang in ("zh", "en")) and c["zh"] and c["en"]
 
 
 # --- statistics

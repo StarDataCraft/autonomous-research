@@ -86,10 +86,10 @@ def parse_feed(xml: str) -> Tuple[List[Paper], int]:
     return papers, total
 
 
-def search(query: str, max_results: int = 80) -> Tuple[List[Paper], int]:
-    """Return (papers, total number of matches on arXiv)."""
+def search(query: str, max_results: int = 80, sort: str = "relevance") -> Tuple[List[Paper], int]:
+    """Return (papers, total number of matches on arXiv). `sort` is relevance or submittedDate (newest first)."""
     return parse_feed(_get({"search_query": query, "start": 0, "max_results": max_results,
-                            "sortBy": "relevance", "sortOrder": "descending"}))
+                            "sortBy": sort, "sortOrder": "descending"}))
 
 
 def count(query: str) -> int:

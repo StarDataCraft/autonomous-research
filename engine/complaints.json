@@ -1,0 +1,272 @@
+{
+ "cost": {
+  "zh": "计算太慢或太贵",
+  "en": "slow or costly computation",
+  "pattern": "comput\\w* (cost|expens|burden|overhead|demand|intens|complex)\\w*|time-consuming|(slow|costly|expensive) (sampling|inference|simulation|training|generation)|inference (time|latency|speed|cost)|high latency|prohibitive\\w*|memory (footprint|cost|usage)",
+  "search": [
+   "computational cost",
+   "computational overhead",
+   "inference latency",
+   "memory usage"
+  ],
+  "measure": {
+   "zh": "同等质量下的耗时和显存",
+   "en": "time and memory at equal quality"
+  },
+  "risk": {
+   "zh": "省下的时间其实是用质量换来的",
+   "en": "the saving is paid for in quality"
+  }
+ },
+ "steps": {
+  "zh": "生成要迭代很多步",
+  "en": "many iterative sampling steps",
+  "pattern": "sampling (steps?|speed|process|time|efficien\\w+)|denoising steps|iterative (sampling|denoising|generation|refinement)|slow sampling|number of (function evaluations|steps)|few-step|one-step",
+  "search": [
+   "sampling steps",
+   "few step",
+   "one step"
+  ],
+  "measure": {
+   "zh": "步数减半时的质量",
+   "en": "quality at half the steps"
+  },
+  "risk": {
+   "zh": "步数一少，细节最先变差",
+   "en": "detail is lost first as steps drop"
+  }
+ },
+ "length": {
+  "zh": "长序列、长程依赖难处理",
+  "en": "long sequences and long-range dependence",
+  "pattern": "long[- ](range|term) (dependenc|temporal|context|correlation|interaction)\\w*|long (sequence|context|horizon|video|document)s?|quadratic (complexity|cost)|high[- ]resolution",
+  "search": [
+   "long range dependencies",
+   "long sequence",
+   "long context"
+  ],
+  "measure": {
+   "zh": "长度翻倍后的精度和耗时",
+   "en": "accuracy and time at twice the length"
+  },
+  "risk": {
+   "zh": "真实数据没有那么长，优势体现不出来",
+   "en": "real inputs are too short for the gain to show"
+  }
+ },
+ "trust": {
+  "zh": "没有可靠的不确定性",
+  "en": "no dependable uncertainty",
+  "pattern": "uncertaint\\w+|overconfiden\\w+|(mis)?calibrat\\w+|safety-critical|confidence (interval|estimate|score)s?|coverage guarantee\\w*",
+  "search": [
+   "uncertainty quantification",
+   "calibration",
+   "overconfident"
+  ],
+  "measure": {
+   "zh": "校准误差，以及区间的实际覆盖率",
+   "en": "calibration error and actual coverage"
+  },
+  "risk": {
+   "zh": "数据分布一变，原来的校准就失效",
+   "en": "calibration breaks once the data shifts"
+  }
+ },
+ "labels": {
+  "zh": "标注数据少",
+  "en": "few labelled examples",
+  "pattern": "(limited|scarce|few|lack of|insufficient|small) (\\w+ ){0,2}(label|annotat|data|sample|training)\\w*|data scarcity|annotation (cost|burden)|labell?ed data (is|are)|expensive to (label|annotate)|labor-intensive",
+  "search": [
+   "limited labeled data",
+   "label efficient",
+   "data scarcity",
+   "few shot"
+  ],
+  "measure": {
+   "zh": "只给 1%、5%、10% 标注时的精度",
+   "en": "accuracy with 1, 5 and 10% of the labels"
+  },
+  "risk": {
+   "zh": "两个领域的无标注数据差别太大",
+   "en": "unlabelled data differs too much between the two fields"
+  }
+ },
+ "shift": {
+  "zh": "换个环境就失灵",
+  "en": "breaks when conditions change",
+  "pattern": "distribution(al)? shift|domain (shift|gap)|out-of-distribution|(poor|limited|lack of) generali[sz]\\w+|generali[sz]\\w* (to|across) (unseen|new|different)|unseen (domain|environment|condition|data)\\w*|sim-to-real",
+  "search": [
+   "distribution shift",
+   "domain shift",
+   "generalize to unseen"
+  ],
+  "measure": {
+   "zh": "在没见过的来源上的精度",
+   "en": "accuracy on unseen sources"
+  },
+  "risk": {
+   "zh": "方法只对原论文那种变化有效",
+   "en": "it only handles the kind of shift in the original paper"
+  }
+ },
+ "blackbox": {
+  "zh": "看不懂模型为什么这样判断",
+  "en": "cannot see why the model decides",
+  "pattern": "interpretab\\w+|explainab\\w+|black[- ]box|transparen\\w+|opaque|opacity",
+  "search": [
+   "interpretable",
+   "explainable"
+  ],
+  "measure": {
+   "zh": "按解释改动输入后，预测是否跟着变",
+   "en": "whether predictions follow when inputs are changed as explained"
+  },
+  "risk": {
+   "zh": "解释看着合理，但模型并没有真的在用",
+   "en": "explanations look right but the model does not use them"
+  }
+ },
+ "multimodal": {
+  "zh": "答案不止一个，平均会糊掉",
+  "en": "several valid answers that get averaged away",
+  "pattern": "multi-?modal (distribution|action|behavio)\\w*|over-?smooth\\w*|blurr\\w+|mode collapse|one-to-many|divers(e|ity) (of )?(sample|output|solution|prediction|generation)\\w*|unstable training|training instability",
+  "search": [
+   "mode collapse",
+   "diverse samples",
+   "over smoothing"
+  ],
+  "measure": {
+   "zh": "多样性，以及最差一成样本的质量",
+   "en": "diversity, and quality of the worst tenth"
+  },
+  "risk": {
+   "zh": "多样性提高了，但不合理的结果也多了",
+   "en": "more variety brings more implausible results"
+  }
+ },
+ "facts": {
+  "zh": "内容过时或不符合事实",
+  "en": "outdated or unsupported facts",
+  "pattern": "hallucinat\\w+|factual\\w*|outdated|up-to-date|domain[- ]specific knowledge|external knowledge|knowledge (gap|cutoff)",
+  "search": [
+   "hallucination",
+   "factuality",
+   "outdated"
+  ],
+  "measure": {
+   "zh": "有据可查的回答比例",
+   "en": "share of outputs supported by a source"
+  },
+  "risk": {
+   "zh": "错误变少，是因为模型更常拒绝回答",
+   "en": "fewer errors only because it refuses more often"
+  }
+ },
+ "confound": {
+  "zh": "混杂因素多，因果难分清",
+  "en": "confounding",
+  "pattern": "confound\\w+|selection bias|observational (data|stud)\\w*|causal (effect|inference)\\w*|spurious correlation\\w*",
+  "search": [
+   "confounding",
+   "selection bias",
+   "causal effect"
+  ],
+  "measure": {
+   "zh": "在已知真值的半合成数据上的误差",
+   "en": "error on semi-synthetic data with a known effect"
+  },
+  "risk": {
+   "zh": "没有测量到的混杂因素仍然存在",
+   "en": "unmeasured confounders remain"
+  }
+ },
+ "resolution": {
+  "zh": "网格或分辨率一变就要重来",
+  "en": "tied to one grid or resolution",
+  "pattern": "mesh\\w*|discreti[sz]ation|high-fidelity|numerical (solver|simulation|method)s?|resolution|parametric|surrogate",
+  "search": [
+   "mesh",
+   "surrogate",
+   "discretization"
+  ],
+  "measure": {
+   "zh": "换一种分辨率或网格后的误差",
+   "en": "error on a different resolution or grid"
+  },
+  "risk": {
+   "zh": "只在训练过的参数范围内有效",
+   "en": "it only holds inside the trained parameter range"
+  }
+ },
+ "render": {
+  "zh": "重建慢，不能实时渲染",
+  "en": "slow reconstruction or rendering",
+  "pattern": "render\\w*|real-time|reconstruction (time|speed|quality)|novel view",
+  "search": [
+   "real time rendering",
+   "novel view"
+  ],
+  "measure": {
+   "zh": "帧率和几何误差",
+   "en": "frame rate and geometric error"
+  },
+  "risk": {
+   "zh": "画面好看，但几何不准",
+   "en": "images look right while geometry is off"
+  }
+ },
+ "reward": {
+  "zh": "要的效果难写成训练目标",
+  "en": "the goal is hard to write as a loss",
+  "pattern": "reward (design|engineering|function|sparsity)\\w*|sparse reward\\w*|human (preference|feedback)\\w*|perceptual quality",
+  "search": [
+   "reward design",
+   "reward function",
+   "human preferences"
+  ],
+  "measure": {
+   "zh": "人工盲评的胜率",
+   "en": "blind human win rate"
+  },
+  "risk": {
+   "zh": "模型钻了评分规则的空子",
+   "en": "the model exploits the scoring rule"
+  }
+ },
+ "eval": {
+  "zh": "人工评估贵且不一致",
+  "en": "human evaluation is costly and inconsistent",
+  "pattern": "human (evaluat|annotat|judg|rater)\\w*|manual(ly)? (evaluat|annotat|assess|grad|scor|review)\\w*|subjective",
+  "search": [
+   "human evaluation",
+   "human judgment"
+  ],
+  "measure": {
+   "zh": "与人工评分的一致性",
+   "en": "agreement with human ratings"
+  },
+  "risk": {
+   "zh": "自动评分有自己的偏好，和人不一致",
+   "en": "the automatic score has its own preferences"
+  }
+ },
+ "planning": {
+  "zh": "误差会一步步累积",
+  "en": "errors compound step by step",
+  "pattern": "compounding error\\w*|error accumulat\\w+|accumulat\\w+ error|long-horizon|sample[- ](inefficien|efficien)\\w+|covariate shift|partial observab\\w+",
+  "search": [
+   "compounding errors",
+   "error accumulation",
+   "long horizon",
+   "sample efficiency"
+  ],
+  "measure": {
+   "zh": "步数拉长后的成功率",
+   "en": "success rate as the horizon grows"
+  },
+  "risk": {
+   "zh": "误差只是推迟出现，并没有消失",
+   "en": "errors are delayed, not removed"
+  }
+ }
+}
