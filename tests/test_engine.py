@@ -626,3 +626,27 @@ def test_a_scan_records_which_half_was_missing():
     s = frontier.scan(["speech enhancement"], sources.wrap(search), embed.TfidfEmbedder(), TODAY)
     assert s.read >= 12
     assert s.methods == [] or s.complaints == []  # one of the two halves is empty, and the scan says which
+
+
+def test_a_candidate_that_is_losing_ground_is_recorded_rather_than_dropped_in_silence():
+    here = [Paper(f"h{i}", f"Speech enhancement study {i}",
+                  "Speech enhancement suffers from limited labeled data. We train a model. "
+                  "Results show it does not generalise, and the annotation cost is high.", [], "2026-06-01", "2026-06-01")
+            for i in range(30)]
+    outside = [Paper(f"o{i}", f"Token pruning for limited labeled data {i}",
+                     "We use token pruning. Labeled data is scarce here too, and annotation cost is high.",
+                     [], "2026-06-01", "2026-06-01") for i in range(40)]
+    ends = []
+
+    def search(q, n=80, sort="relevance"):
+        if "token pruning" in q and "submittedDate" in q:
+            ends.append(q)
+            return [], 10 if len(ends) == 1 else 90  # last year 10, two years earlier 90: losing ground
+        if "token pruning" in q:
+            return [], 0
+        return (outside, len(outside)) if "ANDNOT" in q else (here, len(here))
+
+    s = frontier.scan(["speech enhancement"], sources.wrap(search), embed.TfidfEmbedder(), TODAY)
+    assert s.directions == []
+    if s.candidates:  # a candidate was examined, and the reason it was dropped is on the record
+        assert s.cooling and s.cooling[0][0]

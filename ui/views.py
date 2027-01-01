@@ -261,11 +261,19 @@ def directions(result: Result) -> None:
             st.caption(t(f"读到的论文用了 {'、'.join(scan.methods[:3])} 这些方法，但没有三篇以上抱怨同一件事，所以配不出组合。",
                          f"The papers read use {', '.join(scan.methods[:3])}, but no three of them raise the same complaint, "
                          "so there is nothing to pair a method against."))
-        elif scan.outside:
+        elif scan.outside and not scan.candidates:
             st.caption(t(f"方法和毛病两边都有（{'、'.join(scan.methods[:3])}），也读了 {scan.outside} 篇其他领域的论文，"
-                         "但候选组合都没通过检验：要么这里已经有人试过，要么那个方法本身正在降温。",
+                         "但没有一个方法同时满足“别处在用、这里没试过”。",
                          f"Both halves were there ({', '.join(scan.methods[:3])}) and {scan.outside} papers from other fields were read, "
-                         "but no candidate pairing passed: each was either already tried here, or the method itself is cooling off."))
+                         "but no method was both used elsewhere and untried here."))
+    if scan.cooling:
+        with st.expander(t(f"查过但没通过的组合（{len(scan.cooling)} 个）", f"Checked and not offered ({len(scan.cooling)})")):
+            st.caption(t("这些方法别处在用、这里也没人试过，但它们自己在降温，所以不提。数字是全库近一年和两年前同期的论文数。",
+                         "Used elsewhere and untried here, but each is losing ground rather than gaining, so none is offered. "
+                         "The numbers are papers in the whole library over the last year, against the same stretch two years earlier."))
+            for name, now, before in scan.cooling:
+                st.markdown(t(f"- {rich(name)}：近一年 {now:,} 篇，两年前同期 {before:,} 篇",
+                              f"- {rich(name)}: {now:,} last year, {before:,} two years earlier"))
 
     if scan.failures:
         st.subheader(t("刚被测出来的失败", "Failures just measured"))

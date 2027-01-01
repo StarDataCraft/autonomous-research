@@ -137,9 +137,11 @@ class Scan:
     read: int  # papers on the problem
     recent: int  # of those, from the last two years
     outside: int  # papers read outside the problem
-    total: int  # papers on the problem on all of arXiv
+    total: int  # papers on the problem in the whole library
     newest: str
     tried: List[Tuple[str, int]] = field(default_factory=list)  # (method, papers) that turned out to be taken already
+    cooling: List[Tuple[str, int, int]] = field(default_factory=list)  # (method, papers last year, two years earlier)
+    candidates: int = 0  # pairings examined before any of these checks
     partial: bool = False  # some requests failed, so something may be missing
 
 
@@ -439,13 +441,16 @@ def _pairings(out: Scan, about: Sequence[Paper], used: Sequence[Method], raised:
     target = clause(problem, loose=False, d=d)
     outside = read_outside(list(raised), used, problem, call, today, d, reach)
     out.outside = len({p.arxiv_id for v in outside.values() for p in v})
-    for kind, shared, m in untried(about, outside, used, problem)[:checks]:
+    found = untried(about, outside, used, problem)[:checks]
+    out.candidates = len(found)
+    for kind, shared, m in found:
         papers, both = call(f"{clause([m.name], loose=False, d=d)} AND {target}", 5, "submittedDate")
         if both > BLANK:
             out.tried.append((m.name, both))
             continue
         now, before = (call(f"{clause([m.name], loose=False, d=d)} AND {span(today, a, b, d)}", 1)[1] for a, b in ((0, 365), (730, 1095)))
         if now + 1 <= GROWTH * (before + 1):
+            out.cooling.append((m.name, now, before))  # the method itself is not gaining ground, so it is not offered
             continue
         wants = [q for q in sorted(raised[kind], key=lambda q: q.paper.published, reverse=True)
                  if not mentions(_text(q.paper), [m.name], window=0)][:60]  # let someone who has not tried it speak
