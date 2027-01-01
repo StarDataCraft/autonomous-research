@@ -204,3 +204,30 @@ def test_a_medical_question_is_read_in_europe_pmc(monkeypatch):
     assert at.session_state["result"].items[0].paper.citations is None or \
         at.session_state["result"].items[0].paper.citations != 7  # the arXiv-id lookup is not applied here
     assert "Europe PMC 共 1,503 篇" in shown and "arXiv 共" not in shown
+
+
+def test_a_live_scan_is_written_in_the_language_of_the_library_it_reads(monkeypatch):
+    """The interface hands frontier.scan a Source. Handing it the bare search function instead sent
+    arXiv's `ti:` and `abs:` to Europe PMC, which answered something rather than refusing."""
+    pool = export.load_project((ROOT / "examples/rag-hallucination.json").read_bytes())["papers"]
+    here = [Paper(f"MED:{i}", p.title, p.abstract, p.authors, p.published, p.updated, "Nature", "",
+                  source="europepmc", link=f"https://europepmc.org/article/MED/{i}") for i, p in enumerate(pool)]
+    asked = []
+
+    def epmc(q, n=80, sort="relevance"):
+        asked.append((q, n))
+        return here[:n], 1503
+
+    monkeypatch.setattr(arxiv, "search", lambda q, n=80, sort="relevance": ([], 65))
+    monkeypatch.setattr(europepmc, "search", epmc)
+    at = ok(app())
+    at.text_input(key="concepts").set_value("hallucination").run()
+    ok(next(b for b in at.button if b.label == "找论文").click().run())
+    asked.clear()
+    at.session_state["view"] = "gaps"
+    ok(at.run())
+
+    assert asked, "the scan made no request"
+    assert all("ti:" not in q and "abs:" not in q and "ANDNOT" not in q for q, _ in asked), asked[0][0]
+    assert all("HAS_ABSTRACT:Y" in q for q, _ in asked)
+    assert asked[0][1] == 1000  # and it reads as much as this library allows, not arXiv's 250

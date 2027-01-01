@@ -166,7 +166,8 @@ def _run_scan(concept: list, key: tuple) -> None:
     bar = st.progress(0.0, t(f"正在读 {where()} 上的最新论文…", f"Reading the newest papers on {where()}…"))
     S.asked_at = None
     try:
-        found = frontier.scan(concept, live_search, embedder(), datetime.now(timezone.utc).date(), progress=lambda i, n: bar.progress(
+        # The Source, not the bare search function: a scan builds its own queries and must write them in this library's language.
+        found = frontier.scan(concept, live(), embedder(), datetime.now(timezone.utc).date(), progress=lambda i, n: bar.progress(
             (i + 1) / (n + 1), t(f"实时查询 {where()}：第 {i + 1} 步，共 {n} 步", f"Querying {where()} live: step {i + 1} of {n}")))
         S.scans[key] = (found, S.asked_at)
     except ArxivError as exc:
