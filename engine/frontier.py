@@ -115,6 +115,16 @@ class Direction:
     both_papers: List[Paper]
     now: int  # papers on the method in the last year, on all of arXiv
     before: int  # the same, two years earlier
+    against: Against | None = None
+
+
+@dataclass
+class Against:
+    """Evidence found while trying to kill a direction."""
+
+    here: List[Quote]  # someone already tried the method on this problem and reported trouble
+    elsewhere: List[Quote]  # someone using it on this complaint, in another field, reported trouble
+    looked_at: int
 
 
 @dataclass
@@ -250,7 +260,8 @@ _FAILS = re.compile(
 _GOOD_NEWS = re.compile(
     r"\b(resilient|outperform\w*|remains? (effective|stable|robust)|graceful\w*|compensat\w+|superior|state-of-the-art|surpass\w*|effectively|"
     r"significantly (improv|reduc|better)\w*|our (method|framework|approach|model|system)|can reveal|coach\w*|mitigat\w+|without (degrad|sacrific)\w+|"
-    r"degradation severity|(rather than|instead of|not) (\w+ )?(degrad|fail|collaps|drop)\w*|only (small|minor|slight|modest|minimal)|(small|minor|slight|modest|minimal|negligible) (degrad|drop|loss)\w*|prevents?)\b", re.I)
+    r"degradation severity|(rather than|instead of|not) (\w+ )?(degrad|fail|collaps|drop)\w*|only (small|minor|slight|modest|minimal)|"
+    r"(small|minor|slight|modest|minimal|negligible) (degrad|drop|loss)\w*|prevents?)\b", re.I)
 RECENT_DAYS, OUTSIDE_DAYS = 730, 540
 FOLLOWED_UP = 0.5
 GROWTH = 1.2  # papers on the method in the last year over two years earlier; arXiv as a whole grows about this much
@@ -305,6 +316,28 @@ def untried(about: Sequence[Paper], outside: Dict[str, List[Paper]], used: Seque
             if shared and (m.key not in found or share > found[m.key][0]):
                 found[m.key] = (share, kind, shared.most_common(1)[0][0], m)
     return [(kind, shared, m) for _, kind, shared, m in sorted(found.values(), key=lambda f: -f[0])]
+
+
+def refute(method: str, here: Sequence[Paper], elsewhere: Sequence[Paper], kind: str, limit: int = 2) -> Against:
+    """Look for the method failing, first where it was already tried on this problem, then on this complaint elsewhere.
+
+    Costs no extra request: both sets were already fetched. An empty result is not evidence that the idea is sound.
+    """
+    pattern = complaints()[kind]["re"]
+
+    def bad(papers: Sequence[Paper], need_complaint: bool) -> List[Quote]:
+        out = []
+        for p in sorted(papers, key=lambda p: p.published, reverse=True):
+            for x in _sentences(p):
+                if (mentions(x, [method], window=2) and "problem" in tag(x) and not _GOOD_NEWS.search(x)
+                        and (pattern.search(x) or not need_complaint)):
+                    out.append(Quote(x, p))
+                    break
+            if len(out) == limit:
+                break
+        return out
+
+    return Against(bad(here, False), bad(elsewhere, True), len(here) + len(elsewhere))
 
 
 def _pair_quotes(wants: Sequence[Quote], m: Method, kind: str, embed: Callable, problem: Concept) -> Tuple[Quote, Quote]:
@@ -405,6 +438,6 @@ def _pairings(out: Scan, about: Sequence[Paper], used: Sequence[Method], raised:
                  if not mentions(_text(q.paper), [m.name], window=0)][:60]  # let someone who has not tried it speak
         wanted, offer = _pair_quotes(wants, m, kind, embed, problem)
         out.directions.append(Direction(m.name, kind, wanted, offer, shared, len(m.docs), len(outside[kind]), both, papers[:both],
-                                        now, before))
+                                        now, before, refute(m.name, papers[:both], m.docs, kind)))
         if len(out.directions) == limit:
             break

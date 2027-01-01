@@ -20,11 +20,11 @@ st.markdown(CSS, unsafe_allow_html=True)
 EXAMPLES = Path(__file__).with_name("examples")
 S = st.session_state
 for name, value in {"lang": "中文", "question": "", "concepts": "", "k": 30, "result": None, "log": None, "starred": set(), "notes": {},
-                    "counts": {}, "brief": "", "plan": "", "view": "read", "hypothesis": "", "origin": "", "scans": {}, "scan": None, "asked_at": None,
+                    "counts": {}, "brief": "", "plan": "", "view": "read", "hypothesis": "", "origin": "", "scans": {}, "scan": None, "asked_at": None, "checked": {},
                     "searched": None}.items():
     S.setdefault(name, value)
 # Streamlit drops the value of any widget that is not on screen; writing it back keeps the other views' inputs.
-for name in ("hypothesis", "arm_a", "arm_b", "metric", "better", "effect", "sd", "runs_a", "runs_b"):
+for name in ("hypothesis", "arm_a", "arm_b", "metric", "better", "effect", "runs_a", "runs_b"):
     if name in S:
         S[name] = S[name]
 
@@ -43,7 +43,7 @@ def on_question() -> None:
 
 def show(result, origin: str, log=None, starred=(), notes=None) -> None:
     S.update(result=result, origin=origin, log=log, starred=set(starred), notes=dict(notes or {}), counts={}, brief="", plan="",
-             view="read", more=10, scans={}, scan=None, searched=None, hypothesis="", scope="all", group=0)
+             view="read", more=10, scans={}, scan=None, searched=None, hypothesis="", scope="all", group=0, checked={})
     S.pop("problem", None)
     for key in [k for k in S if str(k).startswith(("star_", "note_"))]:
         del S[key]

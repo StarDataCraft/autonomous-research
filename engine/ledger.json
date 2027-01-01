@@ -1,0 +1,1488 @@
+{
+ "about": "Pairings this app proposed, with controls that were equally untried at the time. A pairing counts as taken up when at least 3 papers on arXiv mention both. Rows marked backtest were produced by running the shipped procedure on papers up to the registration date and nothing later; their counts start from a CC0 arXiv metadata snapshot and are refreshed from arXiv weekly.",
+ "refreshed": "2026-10-27",
+ "entries": [
+  {
+   "registered": "2021-12-20",
+   "problem": "additive manufacturing",
+   "method": "preconditioners",
+   "complaint": "resolution",
+   "at_registration": 0,
+   "controls": [
+    "power grid",
+    "text summarization",
+    "graph classification"
+   ],
+   "now": 1,
+   "control_counts": [
+    1,
+    0,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2021-12-20",
+   "problem": "battery",
+   "method": "uncertainty quantification",
+   "complaint": "trust",
+   "at_registration": 2,
+   "controls": [
+    "electronic health record",
+    "code generation",
+    "ct reconstruction"
+   ],
+   "now": 24,
+   "control_counts": [
+    6,
+    7,
+    3
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2021-12-20",
+   "problem": "chest x ray",
+   "method": "self supervision",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "satellite",
+    "handwriting",
+    "fraud detection"
+   ],
+   "now": 6,
+   "control_counts": [
+    22,
+    2,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2021-12-20",
+   "problem": "chest x ray",
+   "method": "contrastive self",
+   "complaint": "labels",
+   "at_registration": 0,
+   "controls": [
+    "essay scoring",
+    "hyperspectral image",
+    "recommender system"
+   ],
+   "now": 2,
+   "control_counts": [
+    0,
+    0,
+    5
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2021-12-20",
+   "problem": "ecg",
+   "method": "meta learning",
+   "complaint": "labels",
+   "at_registration": 0,
+   "controls": [
+    "handwriting",
+    "slam",
+    "stock prediction"
+   ],
+   "now": 3,
+   "control_counts": [
+    4,
+    1,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2021-12-20",
+   "problem": "ecg",
+   "method": "contrastive self",
+   "complaint": "labels",
+   "at_registration": 0,
+   "controls": [
+    "text to image",
+    "radar",
+    "portfolio optimization"
+   ],
+   "now": 5,
+   "control_counts": [
+    0,
+    4,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2021-12-20",
+   "problem": "emotion recognition",
+   "method": "contrastive learning",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "information extraction",
+    "combinatorial optimization",
+    "knowledge tracing"
+   ],
+   "now": 86,
+   "control_counts": [
+    26,
+    5,
+    11
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2021-12-20",
+   "problem": "emotion recognition",
+   "method": "self supervision",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "weather forecasting",
+    "satellite",
+    "single cell"
+   ],
+   "now": 7,
+   "control_counts": [
+    0,
+    22,
+    2
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2021-12-20",
+   "problem": "fluid dynamics",
+   "method": "unfitted finite element",
+   "complaint": "resolution",
+   "at_registration": 1,
+   "controls": [
+    "speech enhancement",
+    "speech recognition",
+    "ct reconstruction"
+   ],
+   "now": 1,
+   "control_counts": [
+    0,
+    0,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2021-12-20",
+   "problem": "hyperspectral image",
+   "method": "contrastive learning",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "speech synthesis",
+    "digital twin",
+    "code generation"
+   ],
+   "now": 25,
+   "control_counts": [
+    20,
+    4,
+    21
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2021-12-20",
+   "problem": "hyperspectral image",
+   "method": "meta learning",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "long context",
+    "image captioning",
+    "animation"
+   ],
+   "now": 2,
+   "control_counts": [
+    5,
+    2,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2021-12-20",
+   "problem": "hyperspectral image",
+   "method": "contrastive self",
+   "complaint": "labels",
+   "at_registration": 0,
+   "controls": [
+    "named entity recognition",
+    "human activity recognition",
+    "dialogue system"
+   ],
+   "now": 0,
+   "control_counts": [
+    1,
+    2,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2021-12-20",
+   "problem": "long tailed",
+   "method": "contrastive self",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "video generation",
+    "node classification",
+    "text summarization"
+   ],
+   "now": 4,
+   "control_counts": [
+    1,
+    2,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2021-12-20",
+   "problem": "tabular data",
+   "method": "disentanglement",
+   "complaint": "blackbox",
+   "at_registration": 0,
+   "controls": [
+    "ecg",
+    "named entity recognition",
+    "video understanding"
+   ],
+   "now": 8,
+   "control_counts": [
+    4,
+    0,
+    6
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "animation",
+   "method": "contrastive learning",
+   "complaint": "labels",
+   "at_registration": 0,
+   "controls": [
+    "education",
+    "intrusion detection",
+    "sepsis"
+   ],
+   "now": 11,
+   "control_counts": [
+    16,
+    15,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "animation",
+   "method": "self supervision",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "time series forecasting",
+    "education",
+    "combinatorial optimization"
+   ],
+   "now": 2,
+   "control_counts": [
+    2,
+    2,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "battery",
+   "method": "multi fidelity",
+   "complaint": "resolution",
+   "at_registration": 1,
+   "controls": [
+    "missing data",
+    "wind power",
+    "fairness"
+   ],
+   "now": 3,
+   "control_counts": [
+    1,
+    0,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "battery",
+   "method": "active learning",
+   "complaint": "resolution",
+   "at_registration": 1,
+   "controls": [
+    "camouflage",
+    "3d reconstruction",
+    "legged locomotion"
+   ],
+   "now": 10,
+   "control_counts": [
+    0,
+    3,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "combinatorial optimization",
+   "method": "sampler",
+   "complaint": "cost",
+   "at_registration": 2,
+   "controls": [
+    "out of distribution detection",
+    "mri reconstruction",
+    "adversarial robustness"
+   ],
+   "now": 10,
+   "control_counts": [
+    3,
+    9,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "earthquake",
+   "method": "multi fidelity",
+   "complaint": "resolution",
+   "at_registration": 0,
+   "controls": [
+    "low resource language",
+    "pose estimation",
+    "ecg"
+   ],
+   "now": 0,
+   "control_counts": [
+    0,
+    0,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "earthquake",
+   "method": "active learning",
+   "complaint": "resolution",
+   "at_registration": 1,
+   "controls": [
+    "missing data",
+    "protein design",
+    "job shop scheduling"
+   ],
+   "now": 2,
+   "control_counts": [
+    5,
+    3,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "ecg",
+   "method": "counterfactual explanations",
+   "complaint": "blackbox",
+   "at_registration": 1,
+   "controls": [
+    "hyperspectral image",
+    "out of distribution detection",
+    "trajectory prediction"
+   ],
+   "now": 5,
+   "control_counts": [
+    0,
+    3,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "fluid dynamics",
+   "method": "unfitted finite element",
+   "complaint": "resolution",
+   "at_registration": 1,
+   "controls": [
+    "hate speech",
+    "satellite",
+    "medical image segmentation"
+   ],
+   "now": 1,
+   "control_counts": [
+    0,
+    0,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "hyperspectral image",
+   "method": "self training",
+   "complaint": "labels",
+   "at_registration": 0,
+   "controls": [
+    "speech enhancement",
+    "time series forecasting",
+    "sign language"
+   ],
+   "now": 3,
+   "control_counts": [
+    2,
+    0,
+    2
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "image captioning",
+   "method": "prompt tuning",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "partial differential equation",
+    "chest x ray",
+    "text to image"
+   ],
+   "now": 3,
+   "control_counts": [
+    0,
+    7,
+    21
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "information extraction",
+   "method": "prompt tuning",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "handwriting",
+    "protein structure",
+    "video generation"
+   ],
+   "now": 3,
+   "control_counts": [
+    1,
+    0,
+    2
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "information extraction",
+   "method": "self supervised learning",
+   "complaint": "labels",
+   "at_registration": 2,
+   "controls": [
+    "ocr",
+    "education",
+    "session based recommendation"
+   ],
+   "now": 5,
+   "control_counts": [
+    3,
+    5,
+    3
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "malware detection",
+   "method": "shapley",
+   "complaint": "blackbox",
+   "at_registration": 0,
+   "controls": [
+    "weather forecasting",
+    "protein structure",
+    "depth estimation"
+   ],
+   "now": 6,
+   "control_counts": [
+    0,
+    0,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "malware detection",
+   "method": "counterfactual explanations",
+   "complaint": "blackbox",
+   "at_registration": 0,
+   "controls": [
+    "robot navigation",
+    "video generation",
+    "intrusion detection"
+   ],
+   "now": 0,
+   "control_counts": [
+    0,
+    0,
+    2
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "medical image segmentation",
+   "method": "prompt tuning",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "partial differential equation",
+    "wind power",
+    "power grid"
+   ],
+   "now": 4,
+   "control_counts": [
+    0,
+    0,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "ocr",
+   "method": "prompt tuning",
+   "complaint": "labels",
+   "at_registration": 0,
+   "controls": [
+    "image restoration",
+    "camouflage",
+    "clinical note"
+   ],
+   "now": 1,
+   "control_counts": [
+    4,
+    1,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "speech recognition",
+   "method": "swin",
+   "complaint": "cost",
+   "at_registration": 0,
+   "controls": [
+    "industrial defect",
+    "financial risk",
+    "traffic forecasting"
+   ],
+   "now": 2,
+   "control_counts": [
+    0,
+    0,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "speech recognition",
+   "method": "prompt tuning",
+   "complaint": "labels",
+   "at_registration": 2,
+   "controls": [
+    "knowledge graph completion",
+    "financial risk",
+    "vulnerability detection"
+   ],
+   "now": 12,
+   "control_counts": [
+    1,
+    0,
+    6
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2022-12-20",
+   "problem": "text summarization",
+   "method": "prompt tuning",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "graph classification",
+    "community detection",
+    "mathematical reasoning"
+   ],
+   "now": 5,
+   "control_counts": [
+    4,
+    1,
+    2
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "3d reconstruction",
+   "method": "latent diffusion",
+   "complaint": "resolution",
+   "at_registration": 2,
+   "controls": [
+    "intrusion detection",
+    "fluid dynamics",
+    "traffic forecasting"
+   ],
+   "now": 19,
+   "control_counts": [
+    1,
+    2,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "3d reconstruction",
+   "method": "post training quantization",
+   "complaint": "cost",
+   "at_registration": 0,
+   "controls": [
+    "additive manufacturing",
+    "partial differential equation",
+    "ocr"
+   ],
+   "now": 2,
+   "control_counts": [
+    0,
+    0,
+    2
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "additive manufacturing",
+   "method": "error estimates",
+   "complaint": "resolution",
+   "at_registration": 0,
+   "controls": [
+    "fraud detection",
+    "sepsis",
+    "single cell"
+   ],
+   "now": 2,
+   "control_counts": [
+    0,
+    0,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "animation",
+   "method": "post training quantization",
+   "complaint": "cost",
+   "at_registration": 0,
+   "controls": [
+    "hallucination",
+    "particle physics",
+    "mathematical reasoning"
+   ],
+   "now": 0,
+   "control_counts": [
+    2,
+    0,
+    5
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "beamforming",
+   "method": "surrogate model",
+   "complaint": "resolution",
+   "at_registration": 0,
+   "controls": [
+    "financial risk",
+    "video understanding",
+    "causal effect"
+   ],
+   "now": 3,
+   "control_counts": [
+    1,
+    1,
+    2
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "ct reconstruction",
+   "method": "latent diffusion",
+   "complaint": "resolution",
+   "at_registration": 0,
+   "controls": [
+    "traffic forecasting",
+    "speech enhancement",
+    "autonomous driving"
+   ],
+   "now": 8,
+   "control_counts": [
+    0,
+    6,
+    35
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "ct reconstruction",
+   "method": "post training quantization",
+   "complaint": "cost",
+   "at_registration": 0,
+   "controls": [
+    "indoor localization",
+    "predictive maintenance",
+    "game playing"
+   ],
+   "now": 0,
+   "control_counts": [
+    0,
+    0,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "depth estimation",
+   "method": "post training quantization",
+   "complaint": "trust",
+   "at_registration": 0,
+   "controls": [
+    "trajectory prediction",
+    "continual learning",
+    "camouflage"
+   ],
+   "now": 2,
+   "control_counts": [
+    0,
+    1,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "document understanding",
+   "method": "cross attention",
+   "complaint": "length",
+   "at_registration": 1,
+   "controls": [
+    "text to sql",
+    "sentiment analysis",
+    "load forecasting"
+   ],
+   "now": 4,
+   "control_counts": [
+    0,
+    17,
+    4
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "document understanding",
+   "method": "prompt tuning",
+   "complaint": "labels",
+   "at_registration": 0,
+   "controls": [
+    "satellite",
+    "session based recommendation",
+    "audio classification"
+   ],
+   "now": 0,
+   "control_counts": [
+    1,
+    0,
+    3
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "drug discovery",
+   "method": "foundation models",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "ct reconstruction",
+    "mathematical reasoning",
+    "earthquake"
+   ],
+   "now": 66,
+   "control_counts": [
+    3,
+    30,
+    12
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "drug discovery",
+   "method": "prompt tuning",
+   "complaint": "labels",
+   "at_registration": 0,
+   "controls": [
+    "medical image classification",
+    "hyperspectral image",
+    "hate speech"
+   ],
+   "now": 0,
+   "control_counts": [
+    10,
+    0,
+    2
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "histopathology",
+   "method": "denoising diffusion",
+   "complaint": "resolution",
+   "at_registration": 1,
+   "controls": [
+    "wind power",
+    "vehicle routing",
+    "medical image classification"
+   ],
+   "now": 4,
+   "control_counts": [
+    1,
+    0,
+    2
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "hyperspectral image",
+   "method": "foundation model",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "load forecasting",
+    "quantum chemistry",
+    "image denoising"
+   ],
+   "now": 20,
+   "control_counts": [
+    15,
+    10,
+    5
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "image captioning",
+   "method": "post training quantization",
+   "complaint": "cost",
+   "at_registration": 0,
+   "controls": [
+    "text summarization",
+    "machine translation",
+    "partial differential equation"
+   ],
+   "now": 0,
+   "control_counts": [
+    0,
+    5,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "image denoising",
+   "method": "post training quantization",
+   "complaint": "cost",
+   "at_registration": 0,
+   "controls": [
+    "handwriting",
+    "image super resolution",
+    "copyright"
+   ],
+   "now": 0,
+   "control_counts": [
+    0,
+    7,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "image restoration",
+   "method": "post training quantization",
+   "complaint": "cost",
+   "at_registration": 0,
+   "controls": [
+    "named entity recognition",
+    "text to sql",
+    "game playing"
+   ],
+   "now": 1,
+   "control_counts": [
+    0,
+    1,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "inverse problem",
+   "method": "post training quantization",
+   "complaint": "trust",
+   "at_registration": 0,
+   "controls": [
+    "video understanding",
+    "histopathology",
+    "knowledge tracing"
+   ],
+   "now": 0,
+   "control_counts": [
+    1,
+    0,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "load forecasting",
+   "method": "surrogate model",
+   "complaint": "resolution",
+   "at_registration": 0,
+   "controls": [
+    "action recognition",
+    "causal effect",
+    "visual question answering"
+   ],
+   "now": 0,
+   "control_counts": [
+    2,
+    2,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "malware detection",
+   "method": "shap",
+   "complaint": "blackbox",
+   "at_registration": 1,
+   "controls": [
+    "music generation",
+    "molecule generation",
+    "earthquake"
+   ],
+   "now": 9,
+   "control_counts": [
+    0,
+    1,
+    4
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "malware detection",
+   "method": "diffusion models",
+   "complaint": "cost",
+   "at_registration": 0,
+   "controls": [
+    "action recognition",
+    "handwriting",
+    "click through rate"
+   ],
+   "now": 0,
+   "control_counts": [
+    15,
+    14,
+    4
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "materials discovery",
+   "method": "diffusion models",
+   "complaint": "cost",
+   "at_registration": 1,
+   "controls": [
+    "audio classification",
+    "traffic forecasting",
+    "low resource language"
+   ],
+   "now": 18,
+   "control_counts": [
+    3,
+    2,
+    2
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "mri reconstruction",
+   "method": "latent diffusion",
+   "complaint": "resolution",
+   "at_registration": 1,
+   "controls": [
+    "jailbreak",
+    "person re identification",
+    "long context"
+   ],
+   "now": 6,
+   "control_counts": [
+    0,
+    0,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "mri reconstruction",
+   "method": "post training quantization",
+   "complaint": "cost",
+   "at_registration": 0,
+   "controls": [
+    "text summarization",
+    "single cell",
+    "education"
+   ],
+   "now": 0,
+   "control_counts": [
+    0,
+    0,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "named entity recognition",
+   "method": "self supervised learning",
+   "complaint": "labels",
+   "at_registration": 2,
+   "controls": [
+    "community detection",
+    "particle physics",
+    "ct reconstruction"
+   ],
+   "now": 3,
+   "control_counts": [
+    2,
+    2,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "novel view synthesis",
+   "method": "post training quantization",
+   "complaint": "cost",
+   "at_registration": 0,
+   "controls": [
+    "machine translation",
+    "single cell",
+    "crop"
+   ],
+   "now": 0,
+   "control_counts": [
+    5,
+    0,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "ocr",
+   "method": "prompt tuning",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "survival analysis",
+    "additive manufacturing",
+    "face recognition"
+   ],
+   "now": 1,
+   "control_counts": [
+    1,
+    1,
+    2
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "ocr",
+   "method": "prompt learning",
+   "complaint": "labels",
+   "at_registration": 0,
+   "controls": [
+    "machine translation",
+    "person re identification",
+    "hallucination"
+   ],
+   "now": 0,
+   "control_counts": [
+    2,
+    7,
+    4
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "partial differential equation",
+   "method": "uncertainty estimation",
+   "complaint": "trust",
+   "at_registration": 0,
+   "controls": [
+    "text to sql",
+    "vulnerability detection",
+    "legal"
+   ],
+   "now": 6,
+   "control_counts": [
+    0,
+    0,
+    3
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "person re identification",
+   "method": "diffusion models",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "industrial defect",
+    "sepsis",
+    "text to sql"
+   ],
+   "now": 9,
+   "control_counts": [
+    4,
+    1,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "protein structure",
+   "method": "surrogate models",
+   "complaint": "resolution",
+   "at_registration": 1,
+   "controls": [
+    "program repair",
+    "industrial defect",
+    "named entity recognition"
+   ],
+   "now": 3,
+   "control_counts": [
+    1,
+    0,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "protein structure",
+   "method": "latent diffusion",
+   "complaint": "resolution",
+   "at_registration": 1,
+   "controls": [
+    "financial risk",
+    "missing data",
+    "long tailed"
+   ],
+   "now": 4,
+   "control_counts": [
+    0,
+    2,
+    3
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "protein structure",
+   "method": "galerkin",
+   "complaint": "resolution",
+   "at_registration": 0,
+   "controls": [
+    "continual learning",
+    "electronic health record",
+    "portfolio optimization"
+   ],
+   "now": 0,
+   "control_counts": [
+    0,
+    0,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "sentiment analysis",
+   "method": "codex",
+   "complaint": "labels",
+   "at_registration": 0,
+   "controls": [
+    "continual learning",
+    "hyperspectral image",
+    "electronic health record"
+   ],
+   "now": 0,
+   "control_counts": [
+    2,
+    0,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "speech enhancement",
+   "method": "radiance fields",
+   "complaint": "render",
+   "at_registration": 0,
+   "controls": [
+    "essay scoring",
+    "program repair",
+    "session based recommendation"
+   ],
+   "now": 0,
+   "control_counts": [
+    0,
+    0,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "speech recognition",
+   "method": "prompt learning",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "fairness",
+    "medical image classification",
+    "speech synthesis"
+   ],
+   "now": 2,
+   "control_counts": [
+    2,
+    3,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "tabular data",
+   "method": "denoising diffusion",
+   "complaint": "cost",
+   "at_registration": 2,
+   "controls": [
+    "speaker verification",
+    "camouflage",
+    "recommender system"
+   ],
+   "now": 15,
+   "control_counts": [
+    2,
+    0,
+    3
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "tabular data",
+   "method": "post training quantization",
+   "complaint": "cost",
+   "at_registration": 0,
+   "controls": [
+    "fairness",
+    "jailbreak",
+    "pose estimation"
+   ],
+   "now": 0,
+   "control_counts": [
+    2,
+    0,
+    2
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "vehicle routing",
+   "method": "uncertainty quantification",
+   "complaint": "trust",
+   "at_registration": 0,
+   "controls": [
+    "game playing",
+    "indoor localization",
+    "image captioning"
+   ],
+   "now": 2,
+   "control_counts": [
+    0,
+    1,
+    3
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "video generation",
+   "method": "post training quantization",
+   "complaint": "cost",
+   "at_registration": 0,
+   "controls": [
+    "mri reconstruction",
+    "visual question answering",
+    "clinical note"
+   ],
+   "now": 14,
+   "control_counts": [
+    0,
+    3,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "wearable",
+   "method": "foundation model",
+   "complaint": "labels",
+   "at_registration": 1,
+   "controls": [
+    "copyright",
+    "chip design",
+    "essay scoring"
+   ],
+   "now": 116,
+   "control_counts": [
+    24,
+    5,
+    0
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "wearable",
+   "method": "masked autoencoders",
+   "complaint": "labels",
+   "at_registration": 0,
+   "controls": [
+    "drug discovery",
+    "radar",
+    "digital twin"
+   ],
+   "now": 10,
+   "control_counts": [
+    3,
+    9,
+    1
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "weather forecasting",
+   "method": "latent diffusion",
+   "complaint": "resolution",
+   "at_registration": 0,
+   "controls": [
+    "document understanding",
+    "clinical note",
+    "hallucination"
+   ],
+   "now": 7,
+   "control_counts": [
+    1,
+    0,
+    10
+   ],
+   "source": "backtest"
+  },
+  {
+   "registered": "2023-12-20",
+   "problem": "weather forecasting",
+   "method": "post training quantization",
+   "complaint": "cost",
+   "at_registration": 0,
+   "controls": [
+    "medical image segmentation",
+    "channel estimation",
+    "load forecasting"
+   ],
+   "now": 1,
+   "control_counts": [
+    1,
+    0,
+    1
+   ],
+   "source": "backtest"
+  }
+ ]
+}

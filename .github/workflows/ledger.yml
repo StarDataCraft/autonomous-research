@@ -1,0 +1,34 @@
+name: Refresh the ledger
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ledger
+jobs:
+  refresh:
+    if: github.repository == 'StarDataCraft/autonomous-research'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r requirements.txt
+      - id: day
+        run: |
+          if [ "$(date -u +%-d)" -le 7 ]; then echo "first=yes" >> "$GITHUB_OUTPUT"; else echo "first=no" >> "$GITHUB_OUTPUT"; fi
+      - run: python tools/refresh_ledger.py
+      - name: Register new predictions, once a month
+        if: github.event_name == 'workflow_dispatch' || steps.day.outputs.first == 'yes'
+        run: python tools/register.py
+      - name: Commit the new counts
+        run: |
+          if git diff --quiet engine/ledger.json; then echo "nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the ledger from arXiv" engine/ledger.json
+          git push

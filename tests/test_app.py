@@ -86,18 +86,21 @@ def test_unknown_chinese_terms_ask_for_english():
     assert "英文" in at.warning[0].value
 
 
-def test_experiment_plan_and_verdict():
+def test_experiment_settles_when_the_evidence_does():
     at = ok(app())
     ok(at.button(key="ex_rag-hallucination").click().run())
     at.session_state["view"] = "test"
     ok(at.run())
     at.text_area(key="hypothesis").set_value("B beats A")
-    at.number_input(key="effect").set_value(1.0)
-    at.number_input(key="sd").set_value(1.0)
-    at.text_area(key="runs_a").set_value("10, 10.1, 9.9")
-    at.text_area(key="runs_b").set_value("13, 13.1, 12.9")
+    at.number_input(key="effect").set_value(0.0)
+    at.text_area(key="runs_a").set_value("10, 10, 10, 10")
+    at.text_area(key="runs_b").set_value("11, 11, 11, 11")
     ok(at.run())
-    assert "17" in text(at) and "支持" in at.success[0].value
+    assert "还不够" in at.info[0].value  # four wins is not yet enough to stop
+    at.text_area(key="runs_a").set_value(", ".join(["10"] * 14))
+    at.text_area(key="runs_b").set_value(", ".join(["11"] * 14))
+    ok(at.run())
+    assert at.success and "支持" in at.success[0].value
     at.session_state["view"] = "report"
     ok(at.run())
     assert "B beats A" in at.session_state["plan"]
@@ -106,10 +109,34 @@ def test_experiment_plan_and_verdict():
     assert at.text_area(key="hypothesis").value == "B beats A"  # inputs survive leaving the view
 
 
-def test_empty_search_says_what_to_do():
+def test_experiment_rejects_text_and_uneven_arms():
     at = ok(app())
-    ok(next(b for b in at.button if b.label == "找论文").click().run())
-    assert "研究问题" in at.warning[0].value
+    ok(at.button(key="ex_rag-hallucination").click().run())
+    at.session_state["view"] = "test"
+    ok(at.run())
+    at.text_area(key="runs_a").set_value("10, oops")
+    ok(at.run())
+    assert at.error and "只填数字" in at.error[0].value
+    at.text_area(key="runs_a").set_value("10, 11, 12")
+    at.text_area(key="runs_b").set_value("11")
+    ok(at.run())
+    assert not at.exception and any("配对" in c.value for c in at.caption)
+
+
+def test_track_record_is_shown_and_one_row_can_be_checked(monkeypatch):
+    from test_engine import _search, world
+
+    here, outside = world()
+    log = []
+    monkeypatch.setattr(arxiv, "search", _search(here, outside, log))
+    at = ok(app())
+    ok(at.button(key="ex_protein-gnn").click().run())
+    at.session_state["view"] = "gaps"
+    ok(at.run())
+    assert any("战绩" in e.label for e in at.expander)
+    row = next(b for b in at.button if (b.key or "").startswith("chk_"))
+    ok(row.click().run())
+    assert at.session_state["checked"] and any("现查" in m.value for m in at.markdown)
 
 
 def test_directions_are_live_and_can_be_refreshed(monkeypatch):
