@@ -15,14 +15,17 @@ class Paper:
     category: str = ""
     doi: str = ""
     citations: Optional[int] = None
+    source: str = "arxiv"  # which library this came from
+    link: str = ""  # its page there, when the id alone does not give one
 
     @property
     def url(self) -> str:
-        return f"https://arxiv.org/abs/{self.arxiv_id}"
+        return self.link or f"https://arxiv.org/abs/{self.arxiv_id}"
 
     @property
     def pdf(self) -> str:
-        return f"https://arxiv.org/pdf/{self.arxiv_id}"
+        """Empty when no free full text is known, so the interface can leave the link out."""
+        return "" if self.source != "arxiv" else f"https://arxiv.org/pdf/{self.arxiv_id}"
 
     @property
     def year(self) -> int:
@@ -45,6 +48,8 @@ class Paper:
             category=str(d.get("category") or ""),
             doi=str(d.get("doi") or ""),
             citations=int(cites) if isinstance(cites, (int, float)) else None,
+            source=str(d.get("source") or "arxiv"),
+            link=str(d.get("link") or ""),
         )
 
 

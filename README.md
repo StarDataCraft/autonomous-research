@@ -144,12 +144,14 @@ A rule matching “SLA” inside “translation” can produce a misleading risk
 
 **[打开应用 / Open the app](https://autonomous-research-6d9ziskdbxl5nc5mphsnbg.streamlit.app/)**
 
-写下研究问题（中文或英文），应用会实时检索 arXiv，把相关论文分组，标出摘要里的问题、结论和数字，从最新论文里找可以做的方向，并算出你的实验每组要跑几次。每次都显示查询时间和最新一篇论文的日期。不需要密钥。AI 综述是可选的，用你自己的密钥。 / Write a question in Chinese or English. The app queries arXiv live, groups the papers, highlights problems, claims and numbers in the abstracts, looks for directions in the newest papers, and works out how many runs your experiment needs. Every result shows when it was queried and how recent the newest paper is. No key required; an AI brief is optional and uses your own.
+写下研究问题（中文或英文），应用会先问 arXiv 和 Europe PMC 哪边收的论文多，再实时检索那一边，把相关论文分组，标出摘要里的问题、结论和数字，从最新论文里找可以做的方向，并算出你的实验每组要跑几次。每次都显示查询时间和最新一篇论文的日期。不需要密钥。AI 综述是可选的，用你自己的密钥。 / Write a question in Chinese or English. The app asks arXiv and Europe PMC which holds more on it, queries that one live, groups the papers, highlights problems, claims and numbers in the abstracts, looks for directions in the newest papers, and works out how many runs your experiment needs. Every result shows when it was queried and how recent the newest paper is. No key required; an AI brief is optional and uses your own.
 
 **方向从哪来 / Where the directions come from.** 应用不带任何预置的方法名单，全部从当时取回的论文里读出来。 / No list of methods is stored; everything is read from the papers fetched at that moment.
 
 1. **刚被测出来的失败 / Failures just measured.** 作者做完实验后报告的坏消息，并附上之后最接近的论文。“X 尚未被研究”这类句子不算，因为它通常就是那篇论文自己要填的空。 / Bad news authors report after running the experiment, with the closest later paper. Sentences such as "X remains unexplored" are left out: that is usually the gap the same paper fills.
-2. **别处在用、这里还没试的方法 / Used elsewhere, untried here.** 条件有三个：两边都抱怨同一个毛病；arXiv 全库里最多 2 篇同时提到两者；这个方法仍在升温。每条都附一段**反证**：它在别处失败过吗，已经试过的那几篇怎么说。 / Three conditions: both sides raise the same complaint, at most 2 papers on all of arXiv mention both, and the method is still gaining ground. Each one carries **evidence against it**: has it failed elsewhere, and what do the few papers that already tried it say.
+2. **别处在用、这里还没试的方法 / Used elsewhere, untried here.** 条件有三个：两边都抱怨同一个毛病；全库里最多 2 篇同时提到两者；这个方法仍在升温。每条都附一段**反证**：它在别处失败过吗，已经试过的那几篇怎么说。 / Three conditions: both sides raise the same complaint, at most 2 papers in the whole library mention both, and the method is still gaining ground. Each one carries **evidence against it**: has it failed elsewhere, and what do the few papers that already tried it say.
+
+**它在哪些题目上管用 / Where it works.** 要同时满足三件事：论文在 arXiv 或 Europe PMC 上（物理、数学、计算机、统计、医学、生物、化学；人文和大部分社科不在）；近两年至少 12 篇用同一说法；论文会点名方法、也会用可识别的英文句式抱怨。三条缺一条，应用会说“这次没有找到证据够硬的方向”，而不是硬凑一个。 / Three things have to hold: the papers are on arXiv or Europe PMC (physics, maths, computing, statistics, medicine, biology, chemistry — the humanities and most social science are on neither); at least 12 papers in the last two years use the same wording; and the papers name their methods and complain in recognisable English. When any one fails, the app says it found nothing solid rather than inventing something.
 
 **它自己的战绩 / Its own record.** 每条推荐都写进 [`engine/ledger.json`](engine/ledger.json)：登记日期、配平的对照问题、以及此后论文数的变化。计数每周由 GitHub Action 从 arXiv 刷新，每月再登记一批新预测，所以这份记录会自己长大、自己打分，也可以在页面上逐条当场核对。 / Every proposal goes into [`engine/ledger.json`](engine/ledger.json) with its date, matched control problems, and the paper counts since. A GitHub Action refreshes the counts from arXiv weekly and registers a fresh batch monthly, so the record grows and scores itself, and any row can be checked live from the page.
 
@@ -183,4 +185,4 @@ python tools/refresh_ledger.py  # update the record from arXiv
 | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | AI 综述。没有设置口令时不会启用，避免访客花你的钱 / For the AI brief. Ignored unless a passcode is set, so visitors cannot spend your credit |
 | `S2_API_KEY` | Semantic Scholar 被引数，不设也能用 / Citation counts; works without it, less reliably |
 
-`examples/`、`engine/background.json` 与 `engine/topics.json` 取自 CC0 的 arXiv 元数据。 / `examples/`, `engine/background.json` and `engine/topics.json` are derived from CC0 arXiv metadata.
+`examples/`、`engine/background.json` 与 `engine/topics.json` 取自 CC0 的 arXiv 元数据；`engine/background_europepmc.json` 是从 11,000 篇 Europe PMC 摘要里数出来的词频。 / `examples/`, `engine/background.json` and `engine/topics.json` are derived from CC0 arXiv metadata; `engine/background_europepmc.json` counts word stems across 11,000 Europe PMC abstracts.

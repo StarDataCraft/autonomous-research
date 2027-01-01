@@ -7,12 +7,13 @@ from pathlib import Path
 import streamlit as st
 
 from engine.analyze import analyze
-from engine.arxiv import ArxivError
+from engine import sources
+from engine.errors import SearchError as ArxivError
 from engine.export import load_project
 from engine.query import extract_concepts, format_concepts, has_cjk, parse_concepts
 from engine.retrieve import retrieve
 from ui import views
-from ui.common import CSS, cached_citations, clock, embedder, error_text, forget_answers, live_search, rich, secret, t
+from ui.common import CSS, cached_citations, clock, decide, embedder, error_text, forget_answers, live, live_search, rich, secret, t, where
 
 st.set_page_config(page_title="Autonomous Research", page_icon="🔎", layout="centered")
 st.markdown(CSS, unsafe_allow_html=True)
@@ -21,7 +22,7 @@ EXAMPLES = Path(__file__).with_name("examples")
 S = st.session_state
 for name, value in {"lang": "中文", "question": "", "concepts": "", "k": 30, "result": None, "log": None, "starred": set(), "notes": {},
                     "counts": {}, "brief": "", "plan": "", "view": "read", "hypothesis": "", "origin": "", "scans": {}, "scan": None, "asked_at": None, "checked": {},
-                    "searched": None}.items():
+                    "searched": None, "source": "arxiv", "library": "Auto", "weighed": {}}.items():
     S.setdefault(name, value)
 # Streamlit drops the value of any widget that is not on screen; writing it back keeps the other views' inputs.
 for name in ("hypothesis", "arm_a", "arm_b", "metric", "better", "effect", "runs_a", "runs_b"):
@@ -70,9 +71,9 @@ head.title("Autonomous Research", anchor=False)
 switch.segmented_control("Language", ["中文", "English"], key="lang", required=True, label_visibility="collapsed")
 # Once there are results they come first; the form folds away above them.
 if S.result is None:
-    st.markdown(t("写下一个研究问题。这里会从 arXiv 找论文，标出作者说了什么、承认什么没解决，再帮你把下一步变成能跑的实验。",
-                  "Write a research question. This finds papers on arXiv, marks what the authors say and what they admit is unsolved, "
-                  "and helps turn the next step into an experiment you can run."))
+    st.markdown(t("写下一个研究问题。这里会从 arXiv 或 Europe PMC 找论文，标出作者说了什么、承认什么没解决，再帮你把下一步变成能跑的实验。",
+                  "Write a research question. This finds papers on arXiv or Europe PMC, marks what the authors say and what they admit "
+                  "is unsolved, and helps turn the next step into an experiment you can run."))
     form = st.container()
 else:
     form = st.expander(t("改一改问题，重新检索", "Change the question and search again"))
@@ -82,11 +83,16 @@ with form:
     st.text_input(t("检索概念（英文，逗号分隔，同义词用 | 连接）", "Concepts to search (commas between ideas, | between synonyms)"), key="concepts",
                   placeholder="retrieval augmented generation | RAG, hallucination")
     if S.question and has_cjk(S.question) and not S.concepts.strip():
-        st.warning(t("没认出对应的英文术语。arXiv 以英文为主，请在上面用英文写两三个关键概念。",
+        st.warning(t("没认出对应的英文术语。这些文献库以英文为主，请在上面用英文写两三个关键概念。",
                      "No English terms were recognised. Please type two or three key concepts in English above."))
 
     with st.expander(t("更多选项", "More options")):
-        cats = st.multiselect(t("限定学科（不选就是全部）", "Limit to fields (none means all)"),
+        # The options are the same words in both languages, so switching language cannot strand the stored choice.
+        st.radio(t("文献库", "Library"), ["Auto", "arXiv", "Europe PMC"], key="library", horizontal=True)
+        st.caption(t("arXiv 收物理、数学、计算机、统计；Europe PMC 收医学、生物、化学。自动会先问两边哪个收得多。",
+                     "arXiv holds physics, maths, computing and statistics; Europe PMC holds medicine, biology and chemistry. "
+                     "Automatic asks both which holds more."))
+        cats = st.multiselect(t("限定学科（只对 arXiv 有效，不选就是全部）", "Limit to fields (arXiv only; none means all)"),
                               ["cs.LG", "cs.CL", "cs.CV", "cs.AI", "cs.RO", "stat.ML", "math", "physics", "q-bio", "q-fin", "econ", "eess", "astro-ph",
                                "cond-mat", "quant-ph"], key="cats", placeholder=t("全部学科", "All fields"))
         this_year = datetime.now(timezone.utc).year
@@ -109,19 +115,30 @@ if go:
         scope = [c + ".*" if "." not in c and c in {"math", "physics", "q-bio", "q-fin", "econ", "eess", "astro-ph", "cond-mat"} else c for c in cats]
         try:
             S.asked_at = None
-            with st.status(t("正在检索 arXiv…", "Searching arXiv…"), expanded=True) as status:
+            with st.status(t("正在检索…", "Searching…"), expanded=True) as status:
                 note = st.empty()
-                got = retrieve(wanted, scope, None if since == "all" else since, search=live_search, progress=lambda i, n: note.markdown(
-                    t(f"第 {i + 1} 次检索，共 {n} 次。arXiv 要求每次间隔 3 秒。", f"Search {i + 1} of {n}. arXiv asks for 3 seconds between requests.")))
+                if S.library == "Auto":
+                    note.markdown(t("正在比较 arXiv 与 Europe PMC 哪边论文更多…", "Checking which of arXiv and Europe PMC holds more…"))
+                    src = decide(wanted)
+                else:
+                    src = live({"arXiv": "arxiv", "Europe PMC": "europepmc"}[S.library])
+                S.source = src.key
+                here = where()
+                status.update(label=t(f"正在检索 {here}…", f"Searching {here}…"))
+                got = retrieve(wanted, scope, None if since == "all" else since, search=src, progress=lambda i, n: note.markdown(
+                    t(f"在 {here} 第 {i + 1} 次检索，共 {n} 次。", f"Search {i + 1} of {n} on {here}.")))
                 if got.papers:
                     note.markdown(t(f"取回 {len(got.papers)} 篇，正在读摘要并分组…", f"{len(got.papers)} papers retrieved. Reading and grouping…"))
-                    found = analyze(S.question.strip() or format_concepts(got.concepts), got.concepts, got.papers, embedder(), k=S.k)
-                    try:
-                        cites = cached_citations(tuple(it.paper.arxiv_id for it in found.items), secret("S2_API_KEY"))
-                        for it in found.items:
-                            it.paper.citations = cites.get(it.paper.arxiv_id)
-                    except LookupError:
-                        pass
+                    found = analyze(S.question.strip() or format_concepts(got.concepts), got.concepts, got.papers, embedder(), k=S.k,
+                                    background=src.key)
+                    # Europe PMC reports its own citation counts; only arXiv ids mean anything to Semantic Scholar.
+                    if src.key == "arxiv":
+                        try:
+                            cites = cached_citations(tuple(it.paper.arxiv_id for it in found.items), secret("S2_API_KEY"))
+                            for it in found.items:
+                                it.paper.citations = cites.get(it.paper.arxiv_id)
+                        except LookupError:
+                            pass
                     asked = S.asked_at
                     show(found, "", got)
                     S.searched = asked
@@ -176,7 +193,8 @@ def search_again() -> None:
     S.again = True
 
 
-st.button(t("用 arXiv 现在的数据重搜", "Search arXiv again now"), on_click=search_again, type="tertiary")
+_where = where()
+st.button(t(f"用 {_where} 现在的数据重搜", f"Search {_where} again now"), on_click=search_again, type="tertiary")
 if S.log:
     if S.log.failed:
         st.warning(t("有些检索没有成功，结果可能不全。过几分钟再搜一次会更完整。", "Some searches failed, so results may be incomplete. Searching again later may fill them in."))
@@ -185,7 +203,7 @@ if S.log:
     with st.expander(t("这次检索了什么", "What was searched")):
         for query, total in S.log.log:
             st.code(query, language=None, wrap_lines=True)
-            st.caption(t(f"arXiv 共 {total:,} 篇", f"{total:,} on arXiv"))
+            st.caption(t(f"{_where} 共 {total:,} 篇", f"{total:,} on {_where}"))
 
 labels = {"read": t("论文", "Papers"), "map": t("地图", "Map"), "evidence": t("证据", "Evidence"), "gaps": t("方向", "Directions"),
           "test": t("实验", "Test"), "report": t("导出", "Export")}
@@ -196,8 +214,8 @@ today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 st.divider()
 st.button(t("换一个问题", "Start over"), on_click=restart)
-credit = t("论文信息来自 arXiv。感谢 arXiv 开放其互操作接口。", "Paper data from arXiv. Thank you to arXiv for use of its open access interoperability.")
-if any(it.paper.citations is not None for it in result.items):
+credit = t(sources.get(S.source).credit_zh, sources.get(S.source).credit_en)
+if S.source == "arxiv" and any(it.paper.citations is not None for it in result.items):
     credit += t(" 被引数来自 [Semantic Scholar](https://www.semanticscholar.org/?utm_source=api)。",
                 " Citation counts from [Semantic Scholar](https://www.semanticscholar.org/?utm_source=api).")
 st.caption(credit)

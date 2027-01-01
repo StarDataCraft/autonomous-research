@@ -28,7 +28,7 @@ import numpy as np
 from .analyze import _background
 from .arxiv import ArxivError
 from .models import Paper
-from .query import Concept, _BREAKS, _GENERIC, clause, mentions, stem, words
+from .query import ARXIV, Concept, Dialect, _BREAKS, _GENERIC, clause, mentions, stem, words
 from .sentences import split_sentences, tag
 
 Key = Tuple[str, ...]
@@ -178,9 +178,9 @@ def _phrases(papers: Sequence[Paper]) -> Tuple[Dict[Key, set], Counter, Counter,
     return docs, as_method, as_problem, spelled
 
 
-def _specific(key: Key) -> bool:
+def _specific(key: Key, which: str = "arxiv") -> bool:
     """Technical enough to name a method: not built from everyday words of scientific prose."""
-    common = _background()
+    common = _background(which)
     if key[-1] in _DANGLING or key[0] in _HEADS or any(len(w) < 2 or w in _NOT_TRANSFERABLE for w in key) or " ".join(key) in _topics():
         return False
     naming = [w for w in key if w not in _STOCK and w not in _HEADS and len(w) > 2]
@@ -220,12 +220,12 @@ def _title_slots(key: Key, papers: Sequence[Paper], where: set) -> int:
     return hits
 
 
-def established(pool: Sequence[Paper], problem: Concept, k: int = 5) -> List[Method]:
+def established(pool: Sequence[Paper], problem: Concept, k: int = 5, which: str = "arxiv") -> List[Method]:
     """Methods that papers on this problem already rely on."""
     docs, as_method, as_problem, spelled = _phrases(pool)
     own = {stem(w) for alt in problem for w in words(alt)}
     keys = [key for key, where in docs.items()
-            if len(where) >= max(5, 0.025 * len(pool)) and _specific(key) and not set(key) & own
+            if len(where) >= max(5, 0.025 * len(pool)) and _specific(key, which) and not set(key) & own
             and as_method[key] >= 4 and as_method[key] >= 1.5 * as_problem[key] and _title_slots(key, pool, where) >= 2]
     kept = _drop_fragments(keys, docs)
     kept.sort(key=lambda key: -len(docs[key]) * (1.5 if len(key) > 1 else 1.0))
@@ -352,18 +352,20 @@ def _pair_quotes(wants: Sequence[Quote], m: Method, kind: str, embed: Callable, 
     return wants[i], offers[j]
 
 
-def span(today: date, newest: int, oldest: int) -> str:
-    """Submission window, in days before today. It reaches into tomorrow so that time zones cannot hide today's papers."""
+def span(today: date, newest: int, oldest: int, d: Dialect = ARXIV) -> str:
+    """Publication window, in days before today. It reaches into tomorrow so that time zones cannot hide today's papers."""
     end = today + timedelta(days=1) if newest == 0 else today - timedelta(days=newest)
-    return f"submittedDate:[{today - timedelta(days=oldest):%Y%m%d}0000 TO {end:%Y%m%d}2359]"
+    return d.window(today - timedelta(days=oldest), end)
 
 
-def read_outside(top: Sequence[str], used: Sequence[Method], problem: Concept, call: Callable, today: date) -> Dict[str, List[Paper]]:
-    context = " OR ".join(clause([u.name], loose=False) for u in used)
+def read_outside(top: Sequence[str], used: Sequence[Method], problem: Concept, call: Callable, today: date,
+                 d: Dialect = ARXIV) -> Dict[str, List[Paper]]:
+    context = " OR ".join(clause([u.name], loose=False, d=d) for u in used)
     out = {}
     for kind in top:
-        terms = " OR ".join(f'abs:"{t}"' for t in complaints()[kind]["search"])
-        papers, _ = call(f"({terms}) AND ({context}) ANDNOT {clause(problem, loose=False)} AND {span(today, 0, OUTSIDE_DAYS)}", 250)
+        terms = " OR ".join(d.in_abstract(t) for t in complaints()[kind]["search"])
+        keep = f"({terms}) AND ({context})"
+        papers, _ = call(f"{d.but_not(keep, clause(problem, loose=False, d=d))} AND {span(today, 0, OUTSIDE_DAYS, d)}", 250)
         out[kind] = [p for p in papers if not mentions(_text(p), problem)]
     return {k: v for k, v in out.items() if len(v) >= 30}
 
@@ -380,8 +382,14 @@ def recurring(recent: Sequence[Paper]) -> Dict[str, List[Quote]]:
 
 def scan(problem: Concept, search: Search, embed: Callable, today: date, limit: int = 3, checks: int = 5, patience: float = 120.0,
          progress: Callable[[int, int], None] | None = None) -> Scan:
-    """One live pass: five arXiv requests, plus up to three per candidate."""
-    target = clause(problem, loose=False)
+    """One live pass over one library: five requests, plus up to three per candidate.
+
+    `search` is a Source, or a plain search function read as arXiv.
+    """
+    from . import sources
+    src = sources.wrap(search)
+    d = src.dialect
+    target = clause(problem, loose=False, d=d)
     done = 0
     deadline = time.monotonic() + patience
 
@@ -392,7 +400,7 @@ def scan(problem: Concept, search: Search, embed: Callable, today: date, limit: 
         if progress:
             progress(min(done, 4 + checks), 5 + checks)
         done += 1
-        return search(query, n, sort)
+        return src.search(query, n, sort)
 
     relevant, total = call(target, 250)
     missed = False
@@ -408,30 +416,30 @@ def scan(problem: Concept, search: Search, embed: Callable, today: date, limit: 
     if len(recent) < 12:
         return out
     out.failures = _failures(recent, embed([_text(p) for p in recent]), embed, problem)
-    used, raised = established(about, problem), recurring(recent)
+    used, raised = established(about, problem, which=src.key), recurring(recent)
     out.methods = [u.name for u in used]
     out.complaints = [(k, len({q.paper.arxiv_id for q in v})) for k, v in raised.items()]
     if not used or not raised:
         return out
 
     try:
-        _pairings(out, about, used, raised, problem, call, embed, today, limit, checks)
+        _pairings(out, about, used, raised, problem, call, embed, today, limit, checks, d)
     except ArxivError:
         out.partial = True  # keep what was verified; a pairing whose count could not be checked is never shown
     return out
 
 
 def _pairings(out: Scan, about: Sequence[Paper], used: Sequence[Method], raised: Dict[str, List[Quote]], problem: Concept, call: Callable,
-              embed: Callable, today: date, limit: int, checks: int) -> None:
-    target = clause(problem, loose=False)
-    outside = read_outside(list(raised), used, problem, call, today)
+              embed: Callable, today: date, limit: int, checks: int, d: Dialect = ARXIV) -> None:
+    target = clause(problem, loose=False, d=d)
+    outside = read_outside(list(raised), used, problem, call, today, d)
     out.outside = len({p.arxiv_id for v in outside.values() for p in v})
     for kind, shared, m in untried(about, outside, used, problem)[:checks]:
-        papers, both = call(f"{clause([m.name], loose=False)} AND {target}", 5, "submittedDate")
+        papers, both = call(f"{clause([m.name], loose=False, d=d)} AND {target}", 5, "submittedDate")
         if both > BLANK:
             out.tried.append((m.name, both))
             continue
-        now, before = (call(f"{clause([m.name], loose=False)} AND {span(today, a, b)}", 1)[1] for a, b in ((0, 365), (730, 1095)))
+        now, before = (call(f"{clause([m.name], loose=False, d=d)} AND {span(today, a, b, d)}", 1)[1] for a, b in ((0, 365), (730, 1095)))
         if now + 1 <= GROWTH * (before + 1):
             continue
         wants = [q for q in sorted(raised[kind], key=lambda q: q.paper.published, reverse=True)

@@ -22,16 +22,16 @@ def against_text(d: Direction, zh: bool) -> str:
     return ("先看反证：" if zh else "Evidence against, read it first: ") + ("；".join(bits) if zh else "; ".join(bits)) + ("。" if zh else ".")
 
 
-def direction_text(d: Direction, problem: str, zh: bool) -> Dict[str, str]:
+def direction_text(d: Direction, problem: str, zh: bool, where: str = "arXiv") -> Dict[str, str]:
     """Claim to test, how untried it is, what to measure and the likeliest way to fail."""
     k, lang = complaints()[d.complaint], "zh" if zh else "en"
     if zh:
         return {"claim": f"在 {problem} 上用 {d.method}，能减轻“{k['zh']}”。",
-                "blank": "arXiv 全库里没有论文同时提到两者。" if not d.both else f"arXiv 全库里只有 {d.both} 篇同时提到两者，动手前先读。",
+                "blank": f"{where} 全库里没有论文同时提到两者。" if not d.both else f"{where} 全库里只有 {d.both} 篇同时提到两者，动手前先读。",
                 "measure": k["measure"][lang], "risk": k["risk"][lang]}
     return {"claim": f"Using {d.method} for {problem} reduces {k['en']}.",
-            "blank": "No paper on arXiv mentions both." if not d.both else
-            f"Only {d.both} {'paper' if d.both == 1 else 'papers'} on arXiv {'mentions' if d.both == 1 else 'mention'} both. Read before starting.",
+            "blank": f"No paper on {where} mentions both." if not d.both else
+            f"Only {d.both} {'paper' if d.both == 1 else 'papers'} on {where} {'mentions' if d.both == 1 else 'mention'} both. Read before starting.",
             "measure": k["measure"][lang], "risk": k["risk"][lang]}
 
 
@@ -52,7 +52,7 @@ def failure_text(f: Failure, zh: bool) -> Tuple[str, str]:
 
 
 def markdown(result: Result, zh: bool, starred: Iterable[str] = (), notes: Dict[str, str] | None = None, brief: str = "",
-             plan: str = "", today: str = "", scan: Scan | None = None) -> str:
+             plan: str = "", today: str = "", scan: Scan | None = None, where: str = "arXiv") -> str:
     starred, notes = set(starred), notes or {}
 
     def t(a: str, b: str) -> str:
@@ -60,8 +60,8 @@ def markdown(result: Result, zh: bool, starred: Iterable[str] = (), notes: Dict[
 
     out = [f"# {result.question}", "",
            t(f"{today}　检索概念：{format_concepts(result.concepts)}", f"{today}. Concepts searched: {format_concepts(result.concepts)}"), "",
-           t(f"从 arXiv 取回 {len(result.pool)} 篇，选出 {len(result.items)} 篇。全部内容只依据标题和摘要，没有读全文。句子按措辞自动归类，可能有错。",
-             f"{len(result.pool)} papers retrieved from arXiv, {len(result.items)} selected. Based on titles and abstracts only, not full texts. "
+           t(f"从 {where} 取回 {len(result.pool)} 篇，选出 {len(result.items)} 篇。全部内容只依据标题和摘要，没有读全文。句子按措辞自动归类，可能有错。",
+             f"{len(result.pool)} papers retrieved from {where}, {len(result.items)} selected. Based on titles and abstracts only, not full texts. "
              "Sentences were sorted automatically from their wording and may be misfiled."), ""]
     if brief:
         out += [t("## AI 综述", "## AI brief"), "", brief, ""]
@@ -85,7 +85,7 @@ def markdown(result: Result, zh: bool, starred: Iterable[str] = (), notes: Dict[
         for f in scan.failures:
             out += [f"- {t('刚被测出来的失败', 'Failure just measured')}: {failure_text(f, zh)[0]}", f"  > {f.found.text} ({f.found.paper.title}, {f.found.paper.url})"]
         for d in scan.directions:
-            x = direction_text(d, scan.problem, zh)
+            x = direction_text(d, scan.problem, zh, where)
             out += [f"- {x['claim']} {x['blank']}", f"  > {d.wanted.text} ({d.wanted.paper.url})", "", f"  > {d.offer.text} ({d.offer.paper.url})", ""]
             for q in (d.against.here + d.against.elsewhere if d.against else []):
                 out += [t(f"  反证：> {q.text} ({q.paper.url})", f"  Against: > {q.text} ({q.paper.url})")]

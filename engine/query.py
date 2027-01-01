@@ -7,6 +7,8 @@ Every clause built here is therefore fielded and joined explicitly.
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
+from datetime import date
 from itertools import combinations
 from typing import Iterable, List, Sequence, Tuple
 
@@ -173,45 +175,81 @@ def format_concepts(concepts: Iterable[Concept]) -> str:
     return ", ".join(" | ".join(c) for c in concepts)
 
 
-def clause(concept: Concept, loose: bool) -> str:
-    """One concept as an arXiv clause. `loose` also accepts the words apart from each other."""
+@dataclass(frozen=True)
+class Dialect:
+    """How one library spells a query. Everything else in the engine is library-agnostic."""
+
+    title: str  # field name for the title
+    abstract: str  # field name for the abstract
+    not_op: str  # how "but not" is spelled
+    date_field: str
+    lo: str  # start of a date window, as a format string
+    hi: str
+    always: str = ""  # ANDed into every query this library is sent
+    categories: bool = False  # understands subject categories
+
+    def phrase(self, text: str) -> str:
+        return f'{self.title}:"{text}" OR {self.abstract}:"{text}"'
+
+    def words(self, text: str) -> str:
+        return "(" + " AND ".join(f"{self.abstract}:{w}" for w in text.split()) + ")"
+
+    def in_abstract(self, text: str) -> str:
+        return f'{self.abstract}:"{text}"'
+
+    def window(self, start: date, end: date) -> str:
+        return f"{self.date_field}:[{self.lo.format(start)} TO {self.hi.format(end)}]"
+
+    def but_not(self, keep: str, drop: str) -> str:
+        return f"{keep} {self.not_op} {drop}"
+
+    def finish(self, query: str) -> str:
+        return f"({query}) AND {self.always}" if self.always else query
+
+
+ARXIV = Dialect("ti", "abs", "ANDNOT", "submittedDate", "{:%Y%m%d}0000", "{:%Y%m%d}2359", categories=True)
+# Europe PMC indexes records with no abstract; they cannot be read, so they are never counted either.
+EUROPEPMC = Dialect("TITLE", "ABSTRACT", "NOT", "FIRST_PDATE", "{:%Y-%m-%d}", "{:%Y-%m-%d}", always="HAS_ABSTRACT:Y")
+
+
+def clause(concept: Concept, loose: bool, d: Dialect = ARXIV) -> str:
+    """One concept as a query clause. `loose` also accepts the words apart from each other."""
     parts = []
     for phrase in concept:
-        parts += [f'ti:"{phrase}"', f'abs:"{phrase}"']
-        toks = phrase.split()
-        if loose and len(toks) > 1:
-            parts.append("(" + " AND ".join(f"abs:{w}" for w in toks) + ")")
+        parts.append(d.phrase(phrase))
+        if loose and len(phrase.split()) > 1:
+            parts.append(d.words(phrase))
     return "(" + " OR ".join(parts) + ")"
 
 
-def _scope(categories: Sequence[str], since: int | None) -> str:
+def _scope(categories: Sequence[str], since: int | None, d: Dialect) -> str:
     extra = ""
-    if categories:
+    if categories and d.categories:
         extra += " AND (" + " OR ".join(f"cat:{c}" for c in categories) + ")"
     if since:
-        extra += f" AND submittedDate:[{since}01010000 TO 209912312359]"
+        extra += " AND " + d.window(date(since, 1, 1), date(2099, 12, 31))
     return extra
 
 
 def plan_queries(concepts: Sequence[Concept], categories: Sequence[str] = (), since: int | None = None,
-                 limit: int = 6) -> List[str]:
+                 limit: int = 6, d: Dialect = ARXIV) -> List[str]:
     """All concepts together, then pairs led by the first concept, then single concepts.
 
     Four or more concepts almost never share one abstract, so that query is skipped.
     """
     if not concepts:
         return []
-    scope = _scope(categories, since)
-    plans = [" AND ".join(clause(c, loose=True) for c in concepts)] if 1 < len(concepts) < 4 else []
+    scope = _scope(categories, since, d)
+    plans = [" AND ".join(clause(c, True, d) for c in concepts)] if 1 < len(concepts) < 4 else []
     if len(concepts) > 2:
-        plans += [f"{clause(a, True)} AND {clause(b, True)}" for a, b in combinations(concepts, 2)]
+        plans += [f"{clause(a, True, d)} AND {clause(b, True, d)}" for a, b in combinations(concepts, 2)]
     plans = plans[: limit - 1] if len(concepts) > 1 else plans
-    plans += [clause(c, loose=False) for c in concepts]
+    plans += [clause(c, loose=False, d=d) for c in concepts]
     return [p + scope for p in dict.fromkeys(plans)][:limit]
 
 
-def pair_query(a: Concept, b: Concept) -> str:
-    return f"{clause(a, True)} AND {clause(b, True)}"
+def pair_query(a: Concept, b: Concept, d: Dialect = ARXIV) -> str:
+    return f"{clause(a, True, d)} AND {clause(b, True, d)}"
 
 
 def mentions(text: str, concept: Concept, window: int = 4) -> bool:

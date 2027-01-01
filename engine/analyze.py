@@ -18,15 +18,23 @@ from .sentences import read_abstract
 _LABEL_STOP = _BREAKS | _GENERIC
 
 
-@lru_cache(maxsize=1)
-def _background() -> dict:
-    """How common each word stem is across arXiv, so group labels avoid stock vocabulary."""
-    return json.loads(Path(__file__).with_name("background.json").read_text())["df"]
+@lru_cache(maxsize=4)
+def _background(which: str = "arxiv") -> dict:
+    """How common each word stem is in one library, so labels and method names avoid its stock vocabulary.
+
+    Medicine writes `patient` and `cohort` as often as computing writes `model`; one table
+    would call the other library's everyday words rare, and turn them into method names.
+    """
+    name = "background.json" if which == "arxiv" else f"background_{which}.json"
+    path = Path(__file__).with_name(name)
+    if not path.exists():
+        path = Path(__file__).with_name("background.json")
+    return json.loads(path.read_text(encoding="utf-8"))["df"]
 
 
-def _rarity(key: Sequence[str]) -> float:
+def _rarity(key: Sequence[str], which: str = "arxiv") -> float:
     """0 for words in a tenth of all abstracts or more, 1 for words in one of a thousand."""
-    df = _background()
+    df = _background(which)
     return float(np.mean([min(1.0, max(0.0, math.log10(1000 / max(10, df.get(w, 10))) / 2)) for w in key]))
 
 
@@ -84,7 +92,7 @@ def _cluster(vecs: np.ndarray) -> np.ndarray:
     return max(options, key=lambda o: o[:4])[4] if options else np.zeros(n, dtype=int)
 
 
-def _terms(groups: List[List[Paper]], concepts: Sequence[Concept], k: int = 3) -> List[List[str]]:
+def _terms(groups: List[List[Paper]], concepts: Sequence[Concept], k: int = 3, which: str = "arxiv") -> List[List[str]]:
     """Title words and word pairs that set each group apart from the others and from arXiv at large."""
     asked = {stem(w) for c in concepts for alt in c for w in words(alt)}
     surface: dict = {}
@@ -123,7 +131,7 @@ def _terms(groups: List[List[Paper]], concepts: Sequence[Concept], k: int = 3) -
                 continue
             others = sum(c[key] for j, c in enumerate(counts) if j != gi)
             lift = (n / size) / (others / rest + 0.08)
-            weight = n / size * math.log1p(lift) * _rarity(key)
+            weight = n / size * math.log1p(lift) * _rarity(key, which)
             weight *= (1.5 if len(key) == 2 else 1.0) * (1.0 if key in titled[gi] else 0.35)
             scored.append((weight, key))
         picked: List[tuple] = []
@@ -137,7 +145,7 @@ def _terms(groups: List[List[Paper]], concepts: Sequence[Concept], k: int = 3) -
 
 
 def analyze(question: str, concepts: Sequence[Concept], pool: Sequence[Paper], embed: Callable, k: int = 30,
-            lam: float = 0.75, max_embed: int = 160) -> Result:
+            lam: float = 0.75, max_embed: int = 160, background: str = "arxiv") -> Result:
     pool = list({p.arxiv_id: p for p in reversed(pool) if p.title and p.abstract}.values())[::-1]
     if not pool:
         return Result(question, list(concepts), [], [], [], getattr(embed, "name", "?"))
@@ -185,7 +193,7 @@ def analyze(question: str, concepts: Sequence[Concept], pool: Sequence[Paper], e
                   sentences=read_abstract(considered[i].abstract), x=float(xy[pos, 0]), y=float(xy[pos, 1]))
              for pos, i in enumerate(picked)]
     groups = [[it.paper for it in items if it.cluster == c] for c in range(kinds)]
-    names = _terms(groups, concepts)
+    names = _terms(groups, concepts, which=background)
     clusters = []
     for c in range(kinds):
         members = [pos for pos in range(len(items)) if labels[pos] == c]
