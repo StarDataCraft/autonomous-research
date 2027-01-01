@@ -1,37 +1,45 @@
 """The whole result as one Markdown document."""
 from __future__ import annotations
 
-from typing import Dict, Iterable, Sequence
+from typing import Dict, Iterable, Tuple
 
-from .gaps import Lead, coverage, leads, tagged
+from .frontier import Direction, Failure, Scan, complaints
+from .gaps import coverage, tagged
 from .models import Result
 from .query import format_concepts
 
 
-def lead_text(result: Result, lead: Lead, zh: bool) -> tuple[str, str]:
-    """(headline, what to check first) for one lead."""
-    if lead.kind == "pair":
-        a, b = (result.concepts[i][0] for i in lead.concepts)
-        if zh:
-            return (f"很少有论文同时谈到 {a} 和 {b}", f"这次取回的 {len(result.pool)} 篇里只有 {lead.both} 篇同时提到两者。先换同义词再搜一次，"
-                    "确认是真的少，还是说法不同。然后从两边各读一篇，看条件能不能对上。")
-        return (f"Few papers discuss {a} and {b} together", f"Only {lead.both} of the {len(result.pool)} papers retrieved mention both. Search "
-                "again with synonyms to rule out a wording difference, then read one paper from each side and check that the settings match.")
-    if lead.kind == "transfer":
-        x, y = lead.cites
-        if zh:
-            return (f"[{x}] 指出的问题，[{y}] 可能碰得到", f"两句话语义接近，但不代表 [{y}] 解决了它。先查 [{y}] 的实验条件是否覆盖 [{x}] 描述的情形。")
-        return (f"[{y}] may bear on the problem raised in [{x}]", f"The two sentences are close in meaning, which does not show that [{y}] solves it. "
-                f"Check whether the experiments in [{y}] cover the case described in [{x}].")
-    n = lead.cites[0]
-    when = result.item(n).paper.published[:7]
+def direction_text(d: Direction, problem: str, zh: bool) -> Dict[str, str]:
+    """Claim to test, how untried it is, what to measure and the likeliest way to fail."""
+    k, lang = complaints()[d.complaint], "zh" if zh else "en"
     if zh:
-        return f"[{n}] 的作者说这里还没弄清楚", f"这句话写于 {when}。先查引用 [{n}] 的后续论文，看有没有人已经回答。"
-    return f"The authors of [{n}] call this unresolved", f"Written in {when}. Check papers citing [{n}] first, in case someone has answered it since."
+        return {"claim": f"在 {problem} 上用 {d.method}，能减轻“{k['zh']}”。",
+                "blank": "arXiv 全库里没有论文同时提到两者。" if not d.both else f"arXiv 全库里只有 {d.both} 篇同时提到两者，动手前先读。",
+                "measure": k["measure"][lang], "risk": k["risk"][lang]}
+    return {"claim": f"Using {d.method} for {problem} reduces {k['en']}.",
+            "blank": "No paper on arXiv mentions both." if not d.both else
+            f"Only {d.both} {'paper' if d.both == 1 else 'papers'} on arXiv {'mentions' if d.both == 1 else 'mention'} both. Read before starting.",
+            "measure": k["measure"][lang], "risk": k["risk"][lang]}
 
 
-def markdown(result: Result, zh: bool, starred: Iterable[str] = (), notes: Dict[str, str] | None = None, embed=None,
-             brief: str = "", plan: str = "", today: str = "", found: Sequence[Lead] | None = None) -> str:
+def failure_text(f: Failure, zh: bool) -> Tuple[str, str]:
+    """(what came after it, claim to test)"""
+    when = f.found.paper.published
+    if f.followed:
+        after = (f"之后最接近的论文是《{f.followed.title}》（{f.followed.published}），先看它是否已经解决。" if zh else
+                 f"The closest later paper is \"{f.followed.title}\" ({f.followed.published}). Check whether it already solves this.")
+    elif f.later:
+        after = (f"在读到的 {f.later} 篇更晚的论文里，没有找到相近的后续。" if zh else
+                 f"None of the {f.later} later papers read here comes close to it.")
+    else:
+        after = "这是读到的最新一篇，还来不及有后续。" if zh else "This is the newest paper read, so nothing could follow yet."
+    claim = (f"《{f.found.paper.title}》（{when}）报告的失败，在我的条件下也会出现，并且【写下你的改动】能减轻它。" if zh else
+             f"The failure reported in \"{f.found.paper.title}\" ({when}) also appears in my setting, and [your change] reduces it.")
+    return after, claim
+
+
+def markdown(result: Result, zh: bool, starred: Iterable[str] = (), notes: Dict[str, str] | None = None, brief: str = "",
+             plan: str = "", today: str = "", scan: Scan | None = None) -> str:
     starred, notes = set(starred), notes or {}
 
     def t(a: str, b: str) -> str:
@@ -57,10 +65,16 @@ def markdown(result: Result, zh: bool, starred: Iterable[str] = (), notes: Dict[
     if pairs:
         out += ["", t("## 概念组合的覆盖", "## Coverage of concept pairs"), "", t("| 组合 | 同时提到的论文 |", "| Pair | Papers mentioning both |"), "|---|---:|"]
         out += [f"| {result.concepts[p.a][0]} × {result.concepts[p.b][0]} | {p.both} / {len(result.pool)} |" for p in pairs]
-    out += ["", t("## 可以追的线索", "## Leads to follow"), ""]
-    for lead in (leads(result, embed) if found is None else found):
-        head, check = lead_text(result, lead, zh)
-        out += [f"- **{head}**. {check}" if not zh else f"- **{head}**。{check}"] + [f"  > {q} [{n}]" for n, q in lead.quotes]
+    if scan and (scan.failures or scan.directions):
+        out += ["", t(f"## 方向：{scan.problem}", f"## Directions: {scan.problem}"), "",
+                t(f"实时读了 {scan.read} 篇这个问题的论文和 {scan.outside} 篇外部论文，最新一篇 {scan.newest}。这些是待检验的想法，不是结论。",
+                  f"Read live: {scan.read} papers on this problem and {scan.outside} from outside, newest {scan.newest}. Ideas to test, not conclusions."), ""]
+        for f in scan.failures:
+            out += [f"- {t('刚被测出来的失败', 'Failure just measured')}: {failure_text(f, zh)[0]}", f"  > {f.found.text} ({f.found.paper.title}, {f.found.paper.url})"]
+        for d in scan.directions:
+            x = direction_text(d, scan.problem, zh)
+            out += [f"- {x['claim']} {x['blank']}", f"  > {d.wanted.text} ({d.wanted.paper.url})", "", f"  > {d.offer.text} ({d.offer.paper.url})", "",
+                    "  " + t(f"看什么：{x['measure']}。最可能的失败：{x['risk']}。", f"Measure: {x['measure']}. Likeliest failure: {x['risk']}.")]
     if plan:
         out += ["", plan]
     out += ["", t("## 论文", "## Papers"), ""]

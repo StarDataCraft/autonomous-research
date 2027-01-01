@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import html
 import re
+from datetime import date, datetime, timedelta, timezone
 from typing import Iterable, List
+from zoneinfo import ZoneInfo
 
 import streamlit as st
 
@@ -42,9 +44,29 @@ def embedder():
     return embed.load()
 
 
-@st.cache_data(ttl=86400, max_entries=400, show_spinner=False)
-def cached_search(query: str, max_results: int):
-    return arxiv.search(query, max_results)  # errors propagate, so they are never cached
+@st.cache_data(ttl=3600, max_entries=400, show_spinner=False)
+def _fetched(query: str, max_results: int, sort: str):
+    return arxiv.search(query, max_results, sort), datetime.now(timezone.utc)  # errors propagate, so they are never cached
+
+
+def live_search(query: str, max_results: int = 80, sort: str = "relevance"):
+    """arXiv as it is now. Identical requests within an hour share one answer; `asked_at` keeps the oldest time used."""
+    answer, when = _fetched(query, max_results, sort)
+    st.session_state.asked_at = min(st.session_state.get("asked_at") or when, when)
+    return answer
+
+
+def forget_answers() -> None:
+    _fetched.clear()
+
+
+def clock(when: datetime) -> str:
+    try:
+        zone = st.context.timezone
+        local = when.astimezone(ZoneInfo(zone)) if zone else when
+    except Exception:  # unknown zone name or no browser context
+        local = when
+    return f"{local:%Y-%m-%d %H:%M}" + ("" if local is not when else " UTC")
 
 
 @st.cache_data(ttl=86400, max_entries=200, show_spinner=False)
@@ -124,7 +146,8 @@ def paper_card(result: Result, it: Item, where: str) -> None:
     on = p.arxiv_id in st.session_state.starred
     row.button("★" if on else "☆", key=f"star_{where}_{p.arxiv_id}", on_click=toggle_star, args=(p.arxiv_id,), type="tertiary",
                  help=t("取消收藏", "Remove star") if on else t("收藏", "Star"))
-    bits = [authors([plain(a) for a in p.authors]), p.published[:7], p.category]
+    fresh = p.published >= str(date.today() - timedelta(days=30))
+    bits = [authors([plain(a) for a in p.authors]), p.published + (t("（30 天内）", " (last 30 days)") if fresh else ""), p.category]
     if p.citations is not None:
         bits.append(t(f"被引 {p.citations}", f"{p.citations} citations"))
     st.markdown(f'<div class="meta">{html.escape("　".join(b for b in bits if b))}</div>', unsafe_allow_html=True)

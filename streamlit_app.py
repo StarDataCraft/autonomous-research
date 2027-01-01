@@ -12,7 +12,7 @@ from engine.export import load_project
 from engine.query import extract_concepts, format_concepts, has_cjk, parse_concepts
 from engine.retrieve import retrieve
 from ui import views
-from ui.common import CSS, cached_citations, cached_search, embedder, error_text, rich, secret, t
+from ui.common import CSS, cached_citations, clock, embedder, error_text, forget_answers, live_search, rich, secret, t
 
 st.set_page_config(page_title="Autonomous Research", page_icon="🔎", layout="centered")
 st.markdown(CSS, unsafe_allow_html=True)
@@ -20,7 +20,8 @@ st.markdown(CSS, unsafe_allow_html=True)
 EXAMPLES = Path(__file__).with_name("examples")
 S = st.session_state
 for name, value in {"lang": "中文", "question": "", "concepts": "", "k": 30, "result": None, "log": None, "starred": set(), "notes": {},
-                    "counts": {}, "brief": "", "plan": "", "view": "read", "hypothesis": "", "origin": ""}.items():
+                    "counts": {}, "brief": "", "plan": "", "view": "read", "hypothesis": "", "origin": "", "scans": {}, "scan": None, "asked_at": None,
+                    "searched": None}.items():
     S.setdefault(name, value)
 # Streamlit drops the value of any widget that is not on screen; writing it back keeps the other views' inputs.
 for name in ("hypothesis", "arm_a", "arm_b", "metric", "better", "effect", "sd", "runs_a", "runs_b"):
@@ -42,7 +43,8 @@ def on_question() -> None:
 
 def show(result, origin: str, log=None, starred=(), notes=None) -> None:
     S.update(result=result, origin=origin, log=log, starred=set(starred), notes=dict(notes or {}), counts={}, brief="", plan="",
-             view="read", more=10, leads_for=None, hypothesis="", scope="all", group=0)
+             view="read", more=10, scans={}, scan=None, searched=None, hypothesis="", scope="all", group=0)
+    S.pop("problem", None)
     for key in [k for k in S if str(k).startswith(("star_", "note_"))]:
         del S[key]
 
@@ -94,6 +96,9 @@ with form:
 
     # Never disabled: on a phone the text is only sent when the tap on this button ends the editing.
     go = st.button(t("找论文", "Find papers"), type="primary")
+if S.pop("again", False):  # asked for from the results below
+    forget_answers()
+    go = True
 if go:
     wanted = parse_concepts(S.concepts) or extract_concepts(S.question)
     if not wanted and has_cjk(S.question):
@@ -103,9 +108,10 @@ if go:
     else:
         scope = [c + ".*" if "." not in c and c in {"math", "physics", "q-bio", "q-fin", "econ", "eess", "astro-ph", "cond-mat"} else c for c in cats]
         try:
+            S.asked_at = None
             with st.status(t("正在检索 arXiv…", "Searching arXiv…"), expanded=True) as status:
                 note = st.empty()
-                got = retrieve(wanted, scope, None if since == "all" else since, search=cached_search, progress=lambda i, n: note.markdown(
+                got = retrieve(wanted, scope, None if since == "all" else since, search=live_search, progress=lambda i, n: note.markdown(
                     t(f"第 {i + 1} 次检索，共 {n} 次。arXiv 要求每次间隔 3 秒。", f"Search {i + 1} of {n}. arXiv asks for 3 seconds between requests.")))
                 if got.papers:
                     note.markdown(t(f"取回 {len(got.papers)} 篇，正在读摘要并分组…", f"{len(got.papers)} papers retrieved. Reading and grouping…"))
@@ -116,7 +122,9 @@ if go:
                             it.paper.citations = cites.get(it.paper.arxiv_id)
                     except LookupError:
                         pass
+                    asked = S.asked_at
                     show(found, "", got)
+                    S.searched = asked
                     st.query_params.update({"q": found.question[:500], "c": format_concepts(wanted)[:300], "lang": "zh" if S.lang == "中文" else "en"})
                 else:
                     S.result = None
@@ -154,11 +162,21 @@ st.header(rich(result.question), anchor=False)
 parts = [t(f"取回 {len(result.pool)} 篇，选出最值得看的 {len(result.items)} 篇，分成 {len(result.clusters)} 组。",
            f"{len(result.pool)} papers retrieved, {len(result.items)} selected, in {len(result.clusters)} groups.")]
 if S.origin:
-    parts.append(t("示例数据截至 2026 年 10 月。", "Example data as of October 2026.") if S.origin == "example"
-                 else t(f"项目保存于 {S.origin}。", f"Project saved {S.origin}."))
+    parts.append(t("这是示例，论文截至 2026 年 10 月；“方向”一栏仍会实时查询。", "An example with papers up to October 2026; Directions still queries live.")
+                 if S.origin == "example" else t(f"项目保存于 {S.origin}。", f"Project saved {S.origin}."))
+if S.searched:
+    newest = max(p.published for p in result.pool)
+    parts.append(t(f"检索于 {clock(S.searched)}，最新一篇 {newest}。", f"Searched {clock(S.searched)}; newest paper {newest}."))
 if result.embedder == "TF-IDF":
     parts.append(t("语义模型没能加载，这次按词语重合排序，结果会粗糙一些。", "The semantic model did not load, so papers are ranked by shared words, which is rougher."))
 st.markdown(" ".join(parts))
+
+
+def search_again() -> None:
+    S.again = True
+
+
+st.button(t("用 arXiv 现在的数据重搜", "Search arXiv again now"), on_click=search_again, type="tertiary")
 if S.log:
     if S.log.failed:
         st.warning(t("有些检索没有成功，结果可能不全。过几分钟再搜一次会更完整。", "Some searches failed, so results may be incomplete. Searching again later may fill them in."))
@@ -169,11 +187,11 @@ if S.log:
             st.code(query, language=None, wrap_lines=True)
             st.caption(t(f"arXiv 共 {total:,} 篇", f"{total:,} on arXiv"))
 
-labels = {"read": t("论文", "Papers"), "map": t("地图", "Map"), "evidence": t("证据", "Evidence"), "gaps": t("空白", "Gaps"),
+labels = {"read": t("论文", "Papers"), "map": t("地图", "Map"), "evidence": t("证据", "Evidence"), "gaps": t("方向", "Directions"),
           "test": t("实验", "Test"), "report": t("导出", "Export")}
 view = st.segmented_control(t("视图", "View"), list(labels), format_func=labels.get, key="view", required=True, label_visibility="collapsed")
 today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-{"read": views.reading, "map": views.landscape, "evidence": views.evidence, "gaps": views.openings, "test": views.experiment,
+{"read": views.reading, "map": views.landscape, "evidence": views.evidence, "gaps": views.directions, "test": views.experiment,
  "report": lambda r: views.report(r, today)}[view](result)
 
 st.divider()

@@ -16,6 +16,7 @@ def offline(monkeypatch):
     st.cache_data.clear()
     st.cache_resource.clear()
     monkeypatch.setattr(embed, "load", lambda prefer_onnx=True: embed.TfidfEmbedder())
+    monkeypatch.setattr(arxiv, "search", lambda q, n=80, sort="relevance": ([], 0))
     monkeypatch.setattr(citations, "citation_counts", lambda ids, key="", timeout=0: {i: 7 for i in ids})
 
 
@@ -50,7 +51,7 @@ def test_every_view_of_an_example(lang):
 
 def test_search_star_note_and_restart(monkeypatch):
     pool = export.load_project((ROOT / "examples/rag-hallucination.json").read_bytes())["papers"]
-    monkeypatch.setattr(arxiv, "search", lambda q, n=80: (pool[:80], 1234))
+    monkeypatch.setattr(arxiv, "search", lambda q, n=80, sort="relevance": (pool[:80], 1234))
     at = ok(app())
     at.text_area(key="question").set_value("检索增强能减少大语言模型的幻觉吗？").run()
     assert at.session_state["concepts"] == "retrieval augmented, large language model, hallucination"
@@ -68,7 +69,7 @@ def test_search_star_note_and_restart(monkeypatch):
 
 
 def test_arxiv_down_is_explained(monkeypatch):
-    def down(q, n=80):
+    def down(q, n=80, sort="relevance"):
         raise arxiv.ArxivError("busy")
 
     monkeypatch.setattr(arxiv, "search", down)
@@ -109,3 +110,41 @@ def test_empty_search_says_what_to_do():
     at = ok(app())
     ok(next(b for b in at.button if b.label == "找论文").click().run())
     assert "研究问题" in at.warning[0].value
+
+
+def test_directions_are_live_and_can_be_refreshed(monkeypatch):
+    from test_engine import _search, world
+
+    here, outside = world()
+    log = []
+    monkeypatch.setattr(arxiv, "search", _search(here, outside, log))
+    at = ok(app())
+    at.text_area(key="question").set_value("speech enhancement").run()
+    ok(next(b for b in at.button if b.label == "找论文").click().run())
+    at.session_state["view"] = "gaps"
+    ok(at.run())
+    assert any("查询时间" in c.value for c in at.caption) and "fails on whispered speech" in text(at)
+    before = len(log)
+    ok(at.run())
+    assert len(log) == before  # looking again costs nothing
+    ok(next(b for b in at.button if b.label == "重新查").click().run())
+    assert len(log) > before
+    assert "token pruning" in text(at)
+    ok(at.button(key="dir_0").click().run())
+    assert at.text_input(key="arm_b").value == "token pruning"
+    at.session_state["view"] = "gaps"
+    ok(at.run())
+    ok(at.button(key="fail_0").click().run())
+    assert at.session_state["view"] == "test" and "Testing speech enhancement" in at.text_area(key="hypothesis").value
+
+
+def test_directions_survive_arxiv_being_down(monkeypatch):
+    def down(q, n=80, sort="relevance"):
+        raise arxiv.ArxivError("busy")
+
+    at = ok(app())
+    ok(at.button(key="ex_protein-gnn").click().run())
+    monkeypatch.setattr(arxiv, "search", down)
+    at.session_state["view"] = "gaps"
+    ok(at.run())
+    assert "限流" in at.error[0].value

@@ -8,7 +8,7 @@ from . import arxiv
 from .models import Paper
 from .query import Concept, plan_queries, relax
 
-Search = Callable[[str, int], Tuple[List[Paper], int]]
+Search = Callable[..., Tuple[List[Paper], int]]
 
 
 @dataclass
@@ -25,22 +25,25 @@ def retrieve(concepts: Sequence[Concept], categories: Sequence[str] = (), since:
     """Raises ArxivError only when nothing at all could be fetched."""
     out = Retrieval([], [list(c) for c in concepts])
     for _ in range(2):
-        plan = plan_queries(out.concepts, categories, since)
+        plan = [(q, "relevance") for q in plan_queries(out.concepts, categories, since)]
+        if plan:  # relevance order buries this month's papers, so ask for the newest as well
+            plan.insert(1, (plan[0][0], "submittedDate"))
         last = None
-        for i, q in enumerate(plan):
+        for i, (q, sort) in enumerate(plan):
             if progress:
                 progress(i, len(plan))
             try:
-                papers, total = search(q, per_query)
+                papers, total = search(q, per_query if sort == "relevance" else 50, sort)
             except arxiv.ArxivError as exc:
                 last = exc
                 out.failed.append(exc.kind)
                 if exc.kind == "busy" and len(out.failed) >= 2:
                     break  # stop knocking when arXiv is overloaded
                 continue
-            out.log.append((q, total))
+            if sort == "relevance":
+                out.log.append((q, total))
             out.papers += papers
-        if last and not out.log:
+        if last and not out.papers and not out.log:
             raise last
         loose = [relax(c) for c in out.concepts]
         if len({p.arxiv_id for p in out.papers}) >= 5 or loose == out.concepts or out.failed:

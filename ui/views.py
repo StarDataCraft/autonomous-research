@@ -1,18 +1,21 @@
 """The six views of a finished search."""
 from __future__ import annotations
 
+from datetime import datetime, timezone
+
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-from engine import export, gaps, llm, stats
+from engine import export, frontier, gaps, llm, stats
 from engine.analyze import second_cluster, top_bridges
 from engine.arxiv import ArxivError
 from engine.models import Result
 from engine.query import pair_query
-from engine.report import lead_text, markdown
+from engine.report import direction_text, failure_text, markdown
 
-from .common import cached_search, cite_link, embedder, error_text, group_name, highlight, legend, paper_card, plain, rich, secret, t, zh
+from .common import (cite_link, clock, embedder, error_text, forget_answers, group_name, highlight, legend, live_search, paper_card, plain,
+                     rich, secret, t, zh)
 
 
 def _palette() -> dict:
@@ -142,42 +145,111 @@ def evidence(result: Result) -> None:
         st.info(t("没有符合的句子。换个筛选词，或看另一类。", "No matching sentences. Try another word or another type."))
 
 
-# ---------------------------------------------------------------- gaps
+# ---------------------------------------------------------------- directions
 
-def _use_lead(text: str) -> None:
-    st.session_state.hypothesis = text
-    st.session_state.view = "test"
-
-
-def cached_leads(result: Result):
-    key = id(result)
-    if st.session_state.get("leads_for") != key:
-        with st.spinner(t("正在比对各篇论文的说法…", "Comparing what the papers say…")):
-            st.session_state.leads, st.session_state.leads_for = gaps.leads(result, embedder()), key
-    return st.session_state.leads
+def _design(claim: str, arm_a: str = "", arm_b: str = "", metric: str = "") -> None:
+    st.session_state.update(hypothesis=claim, arm_a=arm_a, arm_b=arm_b, metric=metric, view="test")
 
 
-def openings(result: Result) -> None:
-    found = cached_leads(result)
-    st.markdown(t("这些是线索，不是结论。每条都写了先查什么，能最快排除它。",
-                  "These are leads, not conclusions. Each says what to check first to rule it out quickly."))
-    if not found:
-        st.info(t("这批论文里没有找到像样的线索。把概念写得更具体，或多取几篇再试。",
-                  "No usable leads in this set. Try more specific concepts or a larger selection."))
-    for i, lead in enumerate(found):
-        head, check = lead_text(result, lead, zh())
-        with st.container(border=True):
-            st.markdown(f"**{rich(head)}**")
-            for n, quote in lead.quotes:
-                s = next(x for x in result.item(n).sentences if x.text == quote)
-                st.markdown(f'{highlight(s)}  \n<span class="meta">{cite_link(result.item(n))}</span>', unsafe_allow_html=True)
-            if lead.kind == "pair":
-                st.markdown("\n".join(f"- {cite_link(result.item(n))}" for n in lead.cites))
-            st.markdown(t("先查：", "Check first: ") + rich(check))
-            seed = lead.quotes[0][1] if lead.quotes else head
-            st.button(t("拿去设计实验", "Design a test for this"), key=f"lead_{i}", on_click=_use_lead, args=(plain(seed),))
+def _paper_line(p) -> str:
+    return f'<span class="meta">[{rich(p.title)}]({p.url})　{p.published}</span>'
 
-    single, pairs = gaps.coverage(result)
+
+def _quote(text: str, kind: str, p) -> None:
+    st.markdown(f'<mark class="{kind}">{rich(text)}</mark>  \n{_paper_line(p)}', unsafe_allow_html=True)
+
+
+def _run_scan(concept: list, key: tuple) -> None:
+    S = st.session_state
+    bar = st.progress(0.0, t("正在读 arXiv 上的最新论文…", "Reading the newest papers on arXiv…"))
+    S.asked_at = None
+    try:
+        found = frontier.scan(concept, live_search, embedder(), datetime.now(timezone.utc).date(), progress=lambda i, n: bar.progress(
+            (i + 1) / (n + 1), t(f"实时查询 arXiv：第 {i + 1} 步，共 {n} 步", f"Querying arXiv live: step {i + 1} of {n}")))
+        S.scans[key] = (found, S.asked_at)
+    except ArxivError as exc:
+        st.error(error_text(exc.kind))
+    finally:
+        bar.empty()
+
+
+def directions(result: Result) -> None:
+    S = st.session_state
+    names = [c[0] for c in result.concepts]
+    if "problem" not in S or S.problem not in range(len(names)):
+        S.problem = frontier.problem_concept(result.concepts, result.pool)
+    if len(names) > 1:
+        st.pills(t("为哪个问题找方向", "Find directions for"), range(len(names)), format_func=names.__getitem__, key="problem", required=True)
+    key = tuple(result.concepts[S.problem])
+    if key not in S.scans:
+        _run_scan(result.concepts[S.problem], key)
+    if key not in S.scans:
+        st.button(t("再试一次", "Try again"))
+        return
+    scan, asked = S.scans[key]
+    S.scan = scan
+    left = st.container(horizontal=True, vertical_alignment="center")
+    left.caption(t(f"查询时间 {clock(asked)}，最新一篇 {scan.newest}。读了 {scan.read} 篇这个问题的论文（全库 {scan.total:,} 篇）和 {scan.outside} 篇其他领域的论文。",
+                   f"Queried {clock(asked)}, newest paper {scan.newest}. Read {scan.read} papers on this problem ({scan.total:,} on arXiv) and "
+                   f"{scan.outside} from other fields."))
+    if left.button(t("重新查", "Query again"), type="tertiary"):
+        forget_answers()
+        S.scans.pop(key)
+        st.rerun()
+    if scan.recent < 12:
+        st.info(t(f"近两年只有 {scan.recent} 篇论文提到 {scan.problem}，太少，看不出规律。换一个更常见的说法，或选另一个概念。",
+                  f"Only {scan.recent} papers from the last two years mention {scan.problem}, too few to see a pattern. Try a more common phrase "
+                  "or another concept."))
+        return
+    if not scan.failures and not scan.directions:
+        st.info(t("这次没有找到证据够硬的方向，所以不硬凑。可以换一个概念，或过几天再查。",
+                  "Nothing here had strong enough evidence, so nothing is shown. Try another concept, or come back in a few days."))
+
+    if scan.failures:
+        st.subheader(t("刚被测出来的失败", "Failures just measured"))
+        st.markdown(t("作者做完实验后报告的坏消息。弄清原因或把它修好，就是一个新方向。",
+                      "Bad news that authors report after running the experiment. Explaining it or fixing it is a direction."))
+        for i, f in enumerate(scan.failures):
+            after, claim = failure_text(f, zh())
+            with st.container(border=True):
+                _quote(f.found.text, "problem", f.found.paper)
+                st.markdown(rich(after) + (f" [{t('打开', 'Open')}]({f.followed.url})" if f.followed else ""))
+                st.button(t("拿去设计实验", "Design a test for this"), key=f"fail_{i}", on_click=_design,
+                          args=(claim, t("原来的做法", "the original setup"), t("你的改动", "your change")))
+
+    if scan.directions:
+        st.subheader(t("别处在用、这里还没试的方法", "Used elsewhere, untried here"))
+        st.markdown(t("同样的毛病，别的领域正用这个方法对付；在这个问题上几乎还没人试过。",
+                      "Other fields are using this method on the same trouble, and almost nobody has tried it on this problem."))
+        for i, d in enumerate(scan.directions):
+            x = direction_text(d, scan.problem, zh())
+            n = dict(scan.complaints).get(d.complaint, 0)
+            kind = frontier.complaints()[d.complaint]["zh" if zh() else "en"]
+            with st.container(border=True):
+                st.markdown(f"**{rich(scan.problem)} × {rich(d.method)}**  \n" + rich(x["blank"]))
+                for p in d.both_papers:
+                    st.markdown(_paper_line(p), unsafe_allow_html=True)
+                st.markdown(t(f"这里的毛病：{kind}。近两年 {scan.recent} 篇里有 {n} 篇提到。",
+                              f"The trouble here: {kind}, raised in {n} of {scan.recent} recent papers."))
+                _quote(d.wanted.text, "problem", d.wanted.paper)
+                st.markdown(t(f"别处怎么用：在 {d.sampled} 篇谈同样毛病、同样用到 {rich(d.shared)} 的论文里，{d.uses} 篇用了它。它还在升温：近一年全库 {d.now:,} 篇，两年前同期 {d.before:,} 篇。",
+                              f"Elsewhere: {d.uses} of {d.sampled} papers that raise the same trouble and also use {rich(d.shared)} use it."
+                              f" It is gaining ground: {d.now:,} papers on arXiv last year, {d.before:,} two years earlier."))
+                _quote(d.offer.text, "claim", d.offer.paper)
+                st.markdown(t(f"看什么：{x['measure']}。  \n最可能的失败：{x['risk']}。", f"Measure: {x['measure']}.  \nLikeliest failure: {x['risk']}."))
+                st.button(t("拿去设计实验", "Design a test for this"), key=f"dir_{i}", on_click=_design,
+                          args=(x["claim"], t(f"现有的 {d.shared} 做法", f"current {d.shared} approach"), d.method, x["measure"]))
+        st.caption(t("这套找法用旧论文检验过：只读 2021 到 2023 年底以前的论文提出 78 个组合，之后不到三年里有 41% 出现了至少 3 篇论文；"
+                     "同样的方法配上规模相近的其他问题，是 24%。有人跟进不等于值得做。",
+                     "Checked against the past: reading only papers up to the ends of 2021, 2022 and 2023, this proposed 78 pairings, and 41% had at least "
+                     "3 papers within three years. The same methods paired with other problems of similar size: 24%. Followed up does not mean worthwhile."))
+    elif scan.tried:
+        st.caption(t("别处常用的方法这里都试过了：", "Methods common elsewhere have been tried here: ")
+                   + t("、", ", ").join(t(f"{rich(m)}（{n} 篇）", f"{rich(m)} ({n})") for m, n in scan.tried))
+    st.caption(t("这些是待检验的想法，由规则从摘要里找出，没有读全文，也没有判断值不值得做。",
+                 "Ideas to test, found by rules in abstracts. Full texts were not read, and nothing here judges whether an idea is worth it."))
+
+    _, pairs = gaps.coverage(result)
     if not pairs:
         return
     st.subheader(t("概念两两组合，各有多少论文", "How many papers cover each pair of concepts"))
@@ -192,7 +264,7 @@ def openings(result: Result) -> None:
         bar = st.progress(0.0)
         for i, q in enumerate(missing):
             try:
-                counts[q] = cached_search(q, 1)[1]
+                counts[q] = live_search(q, 1)[1]
             except ArxivError as exc:
                 st.warning(error_text(exc.kind))
                 break
@@ -343,10 +415,11 @@ def report(result: Result, today: str) -> None:
                 st.markdown("\n".join(f"- {rich(s)}" for s in bare))
         st.caption(t(f"引用了 {len(valid)} 篇。编号存在不等于说法准确，请点开原文核对。",
                      f"Cites {len(valid)} papers. A real number does not make the statement right, so check the sources."))
-    found = cached_leads(result)
     s = st.session_state
-    text = markdown(result, zh(), s.starred, s.notes, None, brief, s.plan, today, found)
+    text = markdown(result, zh(), s.starred, s.notes, brief, s.plan, today, s.scan)
     st.subheader(t("带走这次的成果", "Take it with you"))
+    if s.scan is None:
+        st.caption(t("还没打开过“方向”，报告里暂时没有这一部分。", "Open Directions once to include that part in the report."))
     a, b = st.columns(2)
     a.download_button(t("研究报告 (.md)", "Report (.md)"), text, "research-report.md", "text/markdown", width="stretch")
     picked = [it for it in result.items if it.paper.arxiv_id in s.starred] or result.items
