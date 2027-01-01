@@ -265,6 +265,7 @@ _GOOD_NEWS = re.compile(
     r"degradation severity|(rather than|instead of|not) (\w+ )?(degrad|fail|collaps|drop)\w*|only (small|minor|slight|modest|minimal)|"
     r"(small|minor|slight|modest|minimal|negligible) (degrad|drop|loss)\w*|prevents?|(no|without|minimal|negligible|low) (\w+ ){0,2}(toxicit|side[- ]effect|adverse (event|effect))\w*|well[- ]tolerated)\b", re.I)
 RECENT_DAYS, OUTSIDE_DAYS = 730, 540
+WORK = 600  # papers given the sentence-by-sentence reading, newest first
 FOLLOWED_UP = 0.5
 GROWTH = 1.2  # papers on the method in the last year over two years earlier; arXiv as a whole grows about this much
 BLANK = 2  # a pairing counts as untried when at most this many papers mention both
@@ -422,6 +423,10 @@ def scan(problem: Concept, search: Search, embed: Callable, today: date, limit: 
     out = Scan(problem[0], [], [], [], [], len(about), len(recent), 0, total, last, partial=missed)
     if len(recent) < 12:
         return out
+    # Reading a paper sentence by sentence costs far more than fetching it, and the host this runs on is
+    # small, so the close reading stops at the newest WORK papers while the counts above stay honest.
+    about = sorted(about, key=lambda p: p.published, reverse=True)[:WORK]
+    recent = sorted(recent, key=lambda p: p.published, reverse=True)[:WORK]
     out.failures = _failures(recent, embed([_text(p) for p in recent]), embed, problem)
     used, raised = established(about, problem, which=src.key), recurring(recent)
     out.methods = [u.name for u in used]

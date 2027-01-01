@@ -53,7 +53,7 @@ EUROPEPMC_SOURCE = Source(
     "europepmc", "Europe PMC（医学、生物、化学）", "Europe PMC (medicine, biology, chemistry)",
     "论文信息来自 Europe PMC。",
     "Paper records from Europe PMC.",
-    EUROPEPMC, lambda q, n=80, sort="relevance": europepmc.search(q, n, sort), reach=1000, reach_newest=1000,
+    EUROPEPMC, lambda q, n=80, sort="relevance": europepmc.search(q, n, sort), reach=600, reach_newest=600,
 )
 ALL: Dict[str, Source] = {s.key: s for s in (ARXIV_SOURCE, EUROPEPMC_SOURCE)}
 DEFAULT = ARXIV_SOURCE
