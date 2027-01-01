@@ -543,3 +543,51 @@ def test_everyday_medical_words_are_not_read_as_method_names():
         assert frontier._specific(key, "europepmc") is False, key
     for key in (("conformal", "prediction"), ("post", "training", "quantization"), ("cell", "viability")):
         assert frontier._specific(key, "europepmc") is True, key
+
+
+# --- complaints outside machine learning -------------------------------------
+
+COMPLAINTS = [
+    ("mechanism", True, "However, the intracellular mechanism underlying NET formation in NSAID-induced gastric injury remains unclear."),
+    ("mechanism", True, "The contribution of axonemal dynein components to sperm-head abnormalities remains unclear."),
+    ("resistance", True, "Acquired drug resistance emerges within months and is the main cause of treatment failure."),
+    ("toxicity", True, "The clinical translation of STING agonist-based immunotherapy is limited by inefficient intracellular delivery and systemic toxicity."),
+    ("toxicity", False, "In prostate cancer models the nanosystem suppresses tumour progression and shows no overt systemic toxicity."),
+    ("toxicity", False, "Because THG does not require fluorescent labeling and induces minimal phototoxicity, it enables imaging of living cells."),
+    ("yield", True, "Although many systems achieve high olefin conversion, cyclic carbonate selectivity remains limited in a number of cases."),
+    ("yield", True, "Yet, the field remains challenged by poor selectivity and sluggish kinetics."),
+    ("yield", False, "The catalyst suppresses competing side reactions while retaining high activity and selectivity."),
+    ("stability", True, "Many MOFs still suffer from drawbacks such as low thermal stability and weak metal-support interaction."),
+    ("stability", True, "However, the slow redox kinetics and polyiodide shuttling manifest slow switching and limited durability."),
+    ("stability", False, "The protective overlayers improve both methanol selectivity and long-term stability for a gas-phase reaction."),
+    ("delivery", True, "Its poor aqueous solubility and low bioavailability limited the clinical application."),
+    ("delivery", False, "The blood-brain barrier endothelial cells include the ABC subfamily B member 1 at their membrane."),
+    ("reproduce", True, "Batch-to-batch variability and poor reproducibility have held the assay back across sites."),
+    ("translation", True, "Clinical translation has been hindered because preclinical animal models rarely predict the human response."),
+]
+
+
+def test_the_complaints_medicine_and_chemistry_raise_are_recognised():
+    """A kind fires on a sentence that raises it, and not on one that reports the trouble solved."""
+    kinds = frontier.complaints()
+    missed = [(k, s) for k, want, s in COMPLAINTS
+              if (bool(kinds[k]["re"].search(s)) and not frontier._GOOD_NEWS.search(s)) is not want]
+    assert not missed, missed
+
+
+def test_every_complaint_kind_carries_what_the_interface_needs():
+    for name, c in frontier.complaints().items():
+        assert set(c) == {"zh", "en", "pattern", "search", "measure", "risk", "re"}, name
+        assert c["zh"] and c["en"] and c["search"], name
+        for field in ("measure", "risk"):
+            assert set(c[field]) == {"zh", "en"} and all(c[field].values()), (name, field)
+
+
+def test_good_news_is_not_counted_as_a_complaint():
+    # `shows no overt systemic toxicity` names a trouble without raising it
+    good = Paper("1", "A safer carrier", "The nanosystem suppresses tumour growth. It shows no overt systemic toxicity in the tested dose range. "
+                 "Results show the payload reaches the tumour.", [], "2026-06-01", "2026-06-01")
+    bad = Paper("2", "A toxic carrier", "We report a carrier for the same payload. Results show that dose-limiting toxicity prevents escalation "
+                "beyond 40 mg. The effect is lost at tolerated doses.", [], "2026-06-01", "2026-06-01")
+    raised = frontier.recurring([good, bad, bad, bad])
+    assert "toxicity" not in raised or all(q.paper.arxiv_id == "2" for q in raised["toxicity"])
