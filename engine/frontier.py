@@ -25,6 +25,7 @@ from typing import Callable, Dict, List, Sequence, Tuple
 import numpy as np
 
 from .analyze import _background
+from .arxiv import ArxivError
 from .models import Paper
 from .query import Concept, _BREAKS, _GENERIC, clause, mentions, stem, words
 from .sentences import split_sentences, tag
@@ -128,6 +129,7 @@ class Scan:
     total: int  # papers on the problem on all of arXiv
     newest: str
     tried: List[Tuple[str, int]] = field(default_factory=list)  # (method, papers) that turned out to be taken already
+    partial: bool = False  # some requests failed, so something may be missing
 
 
 def _text(p: Paper) -> str:
@@ -354,12 +356,16 @@ def scan(problem: Concept, search: Search, embed: Callable, today: date, limit: 
         return search(query, n, sort)
 
     relevant, total = call(target, 250)
-    newest, _ = call(target, 200, "submittedDate")
+    missed = False
+    try:
+        newest, _ = call(target, 200, "submittedDate")
+    except ArxivError:
+        newest, missed = [], True
     pool = list({p.arxiv_id: p for p in relevant + newest}.values())
     about = [p for p in pool if mentions(_text(p), problem)]
     recent = [p for p in about if p.published >= str(today - timedelta(days=RECENT_DAYS))]
     last = max((p.published for p in about), default="")
-    out = Scan(problem[0], [], [], [], [], len(about), len(recent), 0, total, last)
+    out = Scan(problem[0], [], [], [], [], len(about), len(recent), 0, total, last, partial=missed)
     if len(recent) < 12:
         return out
     out.failures = _failures(recent, embed([_text(p) for p in recent]), embed, problem)
@@ -369,6 +375,16 @@ def scan(problem: Concept, search: Search, embed: Callable, today: date, limit: 
     if not used or not raised:
         return out
 
+    try:
+        _pairings(out, about, used, raised, problem, call, embed, today, limit, checks)
+    except ArxivError:
+        out.partial = True  # keep what was verified; a pairing whose count could not be checked is never shown
+    return out
+
+
+def _pairings(out: Scan, about: Sequence[Paper], used: Sequence[Method], raised: Dict[str, List[Quote]], problem: Concept, call: Callable,
+              embed: Callable, today: date, limit: int, checks: int) -> None:
+    target = clause(problem, loose=False)
     outside = read_outside(list(raised), used, problem, call, today)
     out.outside = len({p.arxiv_id for v in outside.values() for p in v})
     for kind, shared, m in untried(about, outside, used, problem)[:checks]:
@@ -386,4 +402,3 @@ def scan(problem: Concept, search: Search, embed: Callable, today: date, limit: 
                                         now, before))
         if len(out.directions) == limit:
             break
-    return out

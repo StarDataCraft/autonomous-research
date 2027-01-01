@@ -37,7 +37,7 @@ def retrieve(concepts: Sequence[Concept], categories: Sequence[str] = (), since:
             except arxiv.ArxivError as exc:
                 last = exc
                 out.failed.append(exc.kind)
-                if exc.kind == "busy" and len(out.failed) >= 2:
+                if exc.kind in ("busy", "slow") and len(out.failed) >= 2:
                     break  # stop knocking when arXiv is overloaded
                 continue
             if sort == "relevance":

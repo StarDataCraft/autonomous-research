@@ -172,12 +172,14 @@ def paper_card(result: Result, it: Item, where: str) -> None:
 
 def error_text(kind: str) -> str:
     return {
-        "busy": t("arXiv 正在限流，几分钟后再试。下面的示例不需要联网检索，可以先看。",
-                  "arXiv is limiting requests. Try again in a few minutes. The examples below need no search."),
+        "busy": t("arXiv 正在限流，几分钟后再试。首页的示例不需要联网检索，可以先看。",
+                  "arXiv is limiting requests. Try again in a few minutes. The examples on the start page need no search."),
+        "slow": t("arXiv 现在响应很慢，这次等超时了。过几分钟再试，通常就好。",
+                  "arXiv is responding slowly and this request timed out. It usually recovers within minutes."),
         "query": t("arXiv 无法识别这次检索。检查“检索概念”里是否只有英文词语和逗号。",
                    "arXiv could not read this search. Use only English words and commas in the concepts field."),
-    }.get(kind, t("连不上 arXiv。检查网络后再试，或先看下面的示例。",
-                  "Could not reach arXiv. Try again, or open an example below."))
+    }.get(kind, t("连不上 arXiv。过几分钟再试，或先看首页的示例。",
+                  "Could not reach arXiv. Try again in a few minutes, or open an example on the start page."))
 
 
 def unique(items: Iterable) -> list:
