@@ -265,7 +265,7 @@ _GOOD_NEWS = re.compile(
     r"degradation severity|(rather than|instead of|not) (\w+ )?(degrad|fail|collaps|drop)\w*|only (small|minor|slight|modest|minimal)|"
     r"(small|minor|slight|modest|minimal|negligible) (degrad|drop|loss)\w*|prevents?|(no|without|minimal|negligible|low) (\w+ ){0,2}(toxicit|side[- ]effect|adverse (event|effect))\w*|well[- ]tolerated)\b", re.I)
 RECENT_DAYS, OUTSIDE_DAYS = 730, 540
-WORK = 600  # papers given the sentence-by-sentence reading, newest first
+WORK = 600  # papers whose abstracts are embedded, newest first
 FOLLOWED_UP = 0.5
 GROWTH = 1.2  # papers on the method in the last year over two years earlier; arXiv as a whole grows about this much
 BLANK = 2  # a pairing counts as untried when at most this many papers mention both
@@ -277,8 +277,12 @@ def _mask(text: str, problem: Concept) -> str:
     return re.sub(pattern, "the task", text, flags=re.I)
 
 
-def _failures(papers: Sequence[Paper], vectors: np.ndarray, embed: Callable, problem: Concept, limit: int = 4) -> List[Failure]:
+def _failures(papers: Sequence[Paper], later: Sequence[Paper], vectors: np.ndarray, embed: Callable, problem: Concept,
+              limit: int = 4) -> List[Failure]:
     """Failures that papers measured themselves, newest first, each with the closest paper that came after it.
+
+    Quotes are looked for across every paper read; the follow-up is looked for among `later`, whose `vectors`
+    line up with it. Embedding is what costs, so that pool is the one worth keeping small.
 
     "X remains unexplored" early in an abstract is nearly always the gap that same paper goes on to fill, so only findings
     reported after the authors have said what they did are kept.
@@ -299,9 +303,9 @@ def _failures(papers: Sequence[Paper], vectors: np.ndarray, embed: Callable, pro
         return []
     out = []
     for q, v in zip(quotes, embed([_mask(q.text, problem) for q in quotes])):
-        later = [(float(vectors[i] @ v), p) for i, p in enumerate(papers) if p.published > q.paper.published]
-        best = max(later, key=lambda t: t[0], default=(0.0, None))
-        out.append(Failure(q, best[1] if best[0] >= FOLLOWED_UP else None, len(later)))
+        after = [(float(vectors[i] @ v), p) for i, p in enumerate(later) if p.published > q.paper.published]
+        best = max(after, key=lambda t: t[0], default=(0.0, None))
+        out.append(Failure(q, best[1] if best[0] >= FOLLOWED_UP else None, len(after)))
     return out
 
 
@@ -423,11 +427,10 @@ def scan(problem: Concept, search: Search, embed: Callable, today: date, limit: 
     out = Scan(problem[0], [], [], [], [], len(about), len(recent), 0, total, last, partial=missed)
     if len(recent) < 12:
         return out
-    # Reading a paper sentence by sentence costs far more than fetching it, and the host this runs on is
-    # small, so the close reading stops at the newest WORK papers while the counts above stay honest.
-    about = sorted(about, key=lambda p: p.published, reverse=True)[:WORK]
-    recent = sorted(recent, key=lambda p: p.published, reverse=True)[:WORK]
-    out.failures = _failures(recent, embed([_text(p) for p in recent]), embed, problem)
+    # Embedding every abstract is what costs on a small host, so only the newest WORK papers are embedded.
+    # Looking for the failure sentences themselves is cheaper, and runs over everything that was read.
+    work = sorted(recent, key=lambda p: p.published, reverse=True)[:WORK]
+    out.failures = _failures(recent, work, embed([_text(p) for p in work]), embed, problem)
     used, raised = established(about, problem, which=src.key), recurring(recent)
     out.methods = [u.name for u in used]
     out.complaints = [(k, len({q.paper.arxiv_id for q in v})) for k, v in raised.items()]
