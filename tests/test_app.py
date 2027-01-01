@@ -103,3 +103,9 @@ def test_experiment_plan_and_verdict():
     at.session_state["view"] = "test"
     ok(at.run())
     assert at.text_area(key="hypothesis").value == "B beats A"  # inputs survive leaving the view
+
+
+def test_empty_search_says_what_to_do():
+    at = ok(app())
+    ok(next(b for b in at.button if b.label == "找论文").click().run())
+    assert "研究问题" in at.warning[0].value

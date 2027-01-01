@@ -119,6 +119,7 @@ def test_too_specific_concept_is_widened():
 def test_split_keeps_abbreviations_and_decimals():
     text = "We use data, e.g. ImageNet, from Smith et al. (2020). It gains 3.5 points. Then we stop."
     assert len(split_sentences(text)) == 3
+    assert split_sentences("This is a known phenomenon.Recently, models improved. See Node.js and v2.Next here.")[1] == "Recently, models improved."
 
 
 @pytest.mark.parametrize("sentence,wanted,unwanted", [
@@ -127,6 +128,7 @@ def test_split_keeps_abbreviations_and_decimals():
     ("It remains unclear whether these gains transfer to larger models.", "open", "number"),
     ("Our method improves accuracy by 4.2% over the baseline.", "number", "problem"),
     ("The signal is band-limited.", None, "problem"),
+    ("We not only benchmark frequencies across models, but also critically assess the effectiveness of several methods.", None, "problem"),
     ("We discuss open problems and future directions.", None, "open"),
 ])
 def test_tags(sentence, wanted, unwanted):
@@ -166,9 +168,23 @@ def test_leads_come_from_the_papers(protein):
     for lead in found:
         for n, quote in lead.quotes:
             assert quote in [s.text for s in protein.item(n).sentences]
+        if lead.kind == "transfer":
+            first, second = (protein.item(n).paper.published for n in lead.cites)
+            assert first <= second
     text = report.markdown(protein, False, embed=embed.TfidfEmbedder())
     for stale in ("gradient variance", "FID", "flow matching", "CIFAR"):
         assert not re.search(rf"\b{stale}\b", text, re.I)
+
+
+def test_wording_differences_are_not_reported_as_gaps():
+    a = [_paper(i, "We measure data contamination of LLM benchmark suites in detail.") for i in range(8)]
+    b = [_paper(i + 50, "We study LLM benchmark scores and how they vary.") for i in range(4)]
+    r = analyze.analyze("contamination", [["data contamination"], ["llm benchmark scores"]], a + b, embed.TfidfEmbedder())
+    assert gaps.coverage(r)[1][0].both == 0
+    assert not [lead for lead in gaps.leads(r) if lead.kind == "pair"]
+    c = [_paper(i + 70, "Protein folding with long chains.") for i in range(8)]
+    r = analyze.analyze("x", [["data contamination"], ["protein folding"]], a + c, embed.TfidfEmbedder())
+    assert [lead for lead in gaps.leads(r) if lead.kind == "pair"]
 
 
 def test_coverage_counts(protein):

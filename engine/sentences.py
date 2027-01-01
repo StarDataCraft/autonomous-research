@@ -15,7 +15,9 @@ _ABBREV = re.compile(r"\b(e\.g|i\.e|et al|vs|cf|etc|fig|figs|eq|eqs|sec|resp|app
 
 
 def split_sentences(text: str) -> List[str]:
-    parts = re.split(r"(?<=[.!?])\s+(?=[\"'(\[]?[A-Z0-9$\\])", " ".join((text or "").split()))
+    text = " ".join((text or "").split())
+    text = re.sub(r"(?<=[a-z)\]]{2})([.!?])(?=[A-Z][a-z]+[ ,])", r"\1 ", text)  # "phenomenon.Recently, we"
+    parts = re.split(r"(?<=[.!?])\s+(?=[\"'(\[]?[A-Z0-9$\\])", text)
     out: List[str] = []
     for part in parts:
         if out and _ABBREV.search(out[-1]):
@@ -82,6 +84,7 @@ _FIXES = re.compile(
 
 
 def _is_problem(s: str) -> bool:
+    s = re.sub(r"\bnot only\b", "", s, flags=_I)  # "not only X but also Y" is praise, not a turn
     if re.match(r"(however|unfortunately|yet),? ", s, _I):
         return True  # in abstracts this opening almost always introduces a shortcoming
     strong, weak = ([m for m in pat.finditer(s) if not _FIXES.search(s[max(0, m.start() - 50):m.start()])]

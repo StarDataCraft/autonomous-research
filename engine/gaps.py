@@ -15,6 +15,7 @@ from .models import Item, Result
 from .query import mentions
 
 _OFFERS = re.compile(r"\b(propos|introduc|present|develop|design)\w*\b", re.I)
+_NOT_A_REMEDY = re.compile(r"\b(overview|survey|review|benchmark|dataset|corpus|taxonomy|tutorial|comparison)s?\b", re.I)
 
 
 @dataclass
@@ -48,6 +49,14 @@ def coverage(result: Result) -> Tuple[List[int], List[Pair]]:
     return single, pairs
 
 
+def _holds_loosely(result: Result, p: Pair) -> bool:
+    """A gap that closes once wording is allowed to vary is not a gap."""
+    texts = [f"{x.title}. {x.abstract}" for x in result.pool]
+    a = [mentions(x, result.concepts[p.a], window=8, slack=1) for x in texts]
+    b = [mentions(x, result.concepts[p.b], window=8, slack=1) for x in texts]
+    return sum(x and y for x, y in zip(a, b)) <= 0.15 * min(sum(a), sum(b))
+
+
 def tagged(result: Result, kind: str) -> List[Tuple[Item, str]]:
     return [(it, s.text) for it in result.items for s in it.sentences if kind in s.tags]
 
@@ -63,6 +72,8 @@ def leads(result: Result, embed: Callable | None = None) -> List[Lead]:
     for p in pairs:
         if p.only_a < 3 or p.only_b < 3 or p.both > 0.15 * min(single[p.a], single[p.b]):
             continue
+        if not _holds_loosely(result, p):
+            continue
         near_a = [it.n for it in result.items if p.a in it.concepts and p.b not in it.concepts][:2]
         near_b = [it.n for it in result.items if p.b in it.concepts and p.a not in it.concepts][:2]
         if near_a and near_b:
@@ -72,13 +83,15 @@ def leads(result: Result, embed: Callable | None = None) -> List[Lead]:
 
     # One paper reports a weakness; another introduces something close to it. Worth reading together.
     problems = [(it, s) for it, s in tagged(result, "problem") if 60 < len(s) < 420][:60]
-    offers = [(it, s) for it, s in tagged(result, "claim") if 60 < len(s) < 420 and _OFFERS.search(s)][:80]
+    offers = [(it, s) for it, s in tagged(result, "claim") if 60 < len(s) < 420 and _OFFERS.search(s)
+              and not _NOT_A_REMEDY.search(s)][:80]
     if embed and problems and offers:
         vecs = embed([s for _, s in problems] + [s for _, s in offers])
         sims = vecs[: len(problems)] @ vecs[len(problems):].T
         for i, (it, _) in enumerate(problems):
             for j, (other, _) in enumerate(offers):
-                if other.n == it.n:
+                # Only later work can be a response to the problem.
+                if other.n == it.n or other.paper.published < it.paper.published:
                     sims[i, j] = -1
         used: set = set()
         for flat in np.argsort(-sims, axis=None):
