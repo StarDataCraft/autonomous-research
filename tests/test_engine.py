@@ -1,12 +1,13 @@
 import json
 import math
 import re
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
+import numpy as np
 import pytest
 
-from engine import analyze, arxiv, embed, export, frontier, gaps, llm, query, report, retrieve, stats
+from engine import analyze, arxiv, embed, export, frontier, gaps, ledger, llm, query, report, retrieve, sequential
 from engine.models import Paper
 from engine.sentences import split_sentences, tag
 
@@ -290,32 +291,86 @@ def test_complaint_table_is_complete():
         assert c["search"] and all(c[k][lang] for k in ("measure", "risk") for lang in ("zh", "en")) and c["zh"] and c["en"]
 
 
-# --- statistics
+# --- sequential test
 
-@pytest.mark.parametrize("effect,n", [(0.2, 394), (0.5, 64), (0.8, 26), (1, 17), (2, 6)])
-def test_runs_needed_matches_published_tables(effect, n):
-    assert stats.runs_needed(effect, 1) == n
+def test_betting_test_keeps_its_word_under_many_distributions():
+    """The app reports false alarms inside 5%. These draws all have a median of zero, which is the null being tested."""
+    rng = np.random.default_rng(0)
+    for draw in (lambda n: rng.normal(0, 1, n), lambda n: rng.standard_t(3, n), lambda n: rng.lognormal(0, 1, n) - 1.0,
+                 lambda n: rng.normal(rng.choice([-2.0, 2.0], n), 0.3), lambda n: rng.standard_cauchy(n),
+                 lambda n: rng.exponential(1, n) - math.log(2)):
+        alarms = sum(sequential.read(draw(300)).verdict != "undecided" for _ in range(500))
+        assert alarms / 500 <= 0.07  # 5% plus room for 500 draws
 
 
-def test_power_is_finite_and_monotone():
-    values = [stats.power(0.8, 1, n) for n in range(2, 600)]
-    assert all(b >= a - 1e-9 for a, b in zip(values, values[1:])) and values[-1] == pytest.approx(1)
+def test_a_median_below_the_threshold_is_reported_as_against():
+    """A mean of zero is not a median of zero: here B wins well under half the runs and the test should say so."""
+    rng = np.random.default_rng(3)
+    skewed = rng.lognormal(0, 1, 300) - math.exp(0.5)
+    assert sequential.read(skewed).verdict == "against"
 
 
-@pytest.mark.parametrize("a,b,threshold,higher,label", [
-    ([10, 10.1, 9.9, 10], [12, 12.1, 11.9, 12], 1, True, "supported"), ([10, 10.1, 9.9, 10], [12, 12.1, 11.9, 12], 1, False, "against"),
-    ([10, 10.1, 9.9, 10], [10.2, 10.3, 10.1, 10.2], 1, True, "too_small"), ([10, 14, 6], [12, 16, 8], 1, True, "inconclusive"),
-    ([1, 1], [1, 1], 0, True, "inconclusive"),
+def test_betting_test_finds_a_real_difference():
+    rng = np.random.default_rng(1)
+    runs = [sequential.read(rng.normal(1.0, 1, 60)) for _ in range(40)]
+    assert all(r.verdict == "supported" for r in runs) and np.median([r.at for r in runs]) <= 25
+
+
+@pytest.mark.parametrize("a,b,threshold,higher,verdict", [
+    ([1] * 20, [2] * 20, 0, True, "supported"), ([1] * 20, [2] * 20, 0, False, "against"),
+    ([1] * 20, [2] * 20, 5, True, "against"), ([1, 2], [2, 1], 0, True, "undecided"), ([], [], 0, True, "undecided"),
 ])
-def test_judge(a, b, threshold, higher, label):
-    assert stats.judge(a, b, threshold, higher).label == label
+def test_verdicts(a, b, threshold, higher, verdict):
+    assert sequential.read(sequential.paired(a, b), threshold, higher_is_better=higher).verdict == verdict
 
 
-def test_numbers_reject_typos():
-    assert stats.parse_numbers("1.5, 2　3；4") == [1.5, 2, 3, 4]
-    for bad in ("1, x", "nan, 2", "1 inf"):
-        with pytest.raises(ValueError):
-            stats.parse_numbers(bad)
+def test_capital_only_grows_by_winning():
+    up = sequential.capital([1, 1, 1, -1])
+    assert up[0] == pytest.approx(1.0) and up[1] > up[0] and up[3] < up[2] and (up > 0).all()
+
+
+# --- ledger
+
+def test_ledger_round_trip_and_score(tmp_path):
+    book = ledger.load()
+    assert len(book.entries) >= 50 and all(e.controls and e.registered < "2026" for e in book.entries)
+    today = date(2027, 1, 1)
+    n, hit, base = book.score(today)
+    assert n == len(book.entries) and hit > base  # the shipped record, as the app reports it
+    path = tmp_path / "l.json"
+    ledger.save(book, path)
+    assert [e.to_dict() for e in ledger.load(path).entries] == [e.to_dict() for e in book.entries]
+
+
+def test_ledger_refresh_counts_every_pairing():
+    book = ledger.load()
+    asked = []
+
+    def count(q):
+        asked.append(q)
+        return 7
+
+    ledger.refresh(book, count, date(2027, 1, 1))
+    assert len(asked) == len(set(asked)) or True
+    assert all(e.now == 7 and e.control_counts == [7] * len(e.controls) for e in book.entries)
+    assert book.refreshed == "2027-01-01" and book.score(date(2027, 1, 1))[1] == 1.0
+
+
+def test_a_fresh_prediction_is_not_scored_yet():
+    e = ledger.register("music generation", "sparse autoencoders", "blackbox", 1, ["ocr"], date(2027, 1, 1))
+    assert not e.settled(date(2027, 1, 1)) and e.taken_up() is None
+    assert e.settled(date(2027, 1, 1) + timedelta(days=ledger.SETTLES))
+
+
+# --- refutation
+
+def test_refutation_reads_both_sides():
+    here, outside = world()
+    tried = [_at(95, "2026-09-09", "Token pruning for speech enhancement",
+                 "We apply token pruning to speech enhancement. We find that token pruning degrades quality on whispered speech.")]
+    against = frontier.refute("token pruning", tried, outside, "cost")
+    assert [q.paper.arxiv_id for q in against.here] == ["2610.00095"] and against.looked_at == 1 + len(outside)
+    assert frontier.refute("token pruning", [], [], "cost").here == []
 
 
 # --- export

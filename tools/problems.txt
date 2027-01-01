@@ -1,0 +1,142 @@
+weather forecasting
+climate model
+music generation
+speech recognition
+speech synthesis
+speech enhancement
+speaker verification
+audio classification
+time series forecasting
+anomaly detection
+fraud detection
+traffic forecasting
+trajectory prediction
+autonomous driving
+robotic manipulation
+robot navigation
+legged locomotion
+drug discovery
+molecule generation
+protein design
+protein structure
+single cell
+genomics
+medical image segmentation
+medical image classification
+mri reconstruction
+ct reconstruction
+histopathology
+ecg
+eeg
+electronic health record
+clinical note
+chest x ray
+sepsis
+recommender system
+click through rate
+session based recommendation
+machine translation
+text summarization
+question answering
+sentiment analysis
+named entity recognition
+information extraction
+text classification
+hate speech
+fake news
+code generation
+program repair
+vulnerability detection
+malware detection
+intrusion detection
+text to sql
+theorem proving
+mathematical reasoning
+legal
+education
+essay scoring
+knowledge tracing
+image super resolution
+image denoising
+image restoration
+object detection
+semantic segmentation
+image captioning
+visual question answering
+text to image
+video generation
+video understanding
+action recognition
+face recognition
+person re identification
+pose estimation
+depth estimation
+remote sensing
+hyperspectral image
+crop
+earthquake
+fluid dynamics
+partial differential equation
+inverse problem
+materials discovery
+battery
+power grid
+load forecasting
+wind power
+channel estimation
+beamforming
+wireless network
+satellite
+radar
+indoor localization
+combinatorial optimization
+vehicle routing
+job shop scheduling
+portfolio optimization
+stock prediction
+financial risk
+causal effect
+survival analysis
+tabular data
+missing data
+graph classification
+link prediction
+node classification
+community detection
+knowledge graph completion
+document understanding
+ocr
+handwriting
+sign language
+emotion recognition
+human activity recognition
+wearable
+digital twin
+predictive maintenance
+industrial defect
+additive manufacturing
+chip design
+quantum error correction
+quantum chemistry
+astronomy
+gravitational wave
+particle physics
+continual learning
+long tailed
+out of distribution detection
+adversarial robustness
+fairness
+hallucination
+jailbreak
+long context
+low resource language
+dialogue system
+game playing
+animation
+3d reconstruction
+novel view synthesis
+slam
+camouflage
+deepfake
+copyright
+privacy

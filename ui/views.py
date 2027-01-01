@@ -1,18 +1,20 @@
 """The six views of a finished search."""
 from __future__ import annotations
 
+import re
+
 from datetime import datetime, timezone
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-from engine import export, frontier, gaps, llm, stats
+from engine import export, frontier, gaps, ledger, llm, sequential
 from engine.analyze import second_cluster, top_bridges
 from engine.arxiv import ArxivError
 from engine.models import Result
 from engine.query import pair_query
-from engine.report import direction_text, failure_text, markdown
+from engine.report import against_text, direction_text, failure_text, markdown
 
 from .common import (cite_link, clock, embedder, error_text, forget_answers, group_name, highlight, legend, live_search, paper_card, plain,
                      rich, secret, t, zh)
@@ -173,6 +175,43 @@ def _run_scan(concept: list, key: tuple) -> None:
         bar.empty()
 
 
+@st.cache_resource(show_spinner=False)
+def _ledger():
+    return ledger.load()
+
+
+def _check_row(e) -> None:
+    try:
+        st.session_state.checked[(e.problem, e.method)] = live_search(ledger.count_query(e.problem, e.method), 1)[1]
+    except ArxivError as exc:
+        st.session_state.checked[(e.problem, e.method)] = exc.kind
+
+
+def _record() -> None:
+    """How often this app's own pairings were taken up, counted from arXiv rather than claimed."""
+    book = _ledger()
+    today = datetime.now(timezone.utc).date()
+    text = ledger.summary(book, today, zh())
+    with st.expander(text["head"]):
+        st.markdown(rich(text["body"]))
+        done = book.settled(today)
+        if not done:
+            return
+        rows = sorted(done, key=lambda e: (-(e.gained or 0), e.registered))
+        for e in rows[:6] + rows[-3:]:
+            got = e.gained or 0
+            mark = "✓" if e.taken_up() else "·"
+            live = st.session_state.checked.get((e.problem, e.method))
+            extra = "" if live is None else (t("　现查：", "　live: ") + (str(live) if isinstance(live, int) else t("查不到", "unavailable")))
+            row = st.container(horizontal=True, vertical_alignment="center", wrap=False)
+            row.markdown(t(f"{mark} {e.registered} 登记：**{rich(e.problem)} × {rich(e.method)}** → {got} 篇{extra}",
+                           f"{mark} {e.registered}: **{rich(e.problem)} × {rich(e.method)}** → {got} papers{extra}"), width="stretch")
+            row.button(t("现查", "Check"), key=f"chk_{e.registered}_{e.problem}_{e.method}", on_click=_check_row, args=(e,), type="tertiary")
+        st.caption(t(f"登记时这些组合在 arXiv 上最多 {ledger.HIT - 1} 篇。计数每周自动从 arXiv 刷新，也可以点“现查”当场核对。",
+                     f"Each pairing had at most {ledger.HIT - 1} papers on arXiv when registered. Counts refresh from arXiv weekly; "
+                     "Check queries one row now."))
+
+
 def directions(result: Result) -> None:
     S = st.session_state
     names = [c[0] for c in result.concepts]
@@ -196,6 +235,7 @@ def directions(result: Result) -> None:
         forget_answers()
         S.scans.pop(key)
         st.rerun()
+    _record()
     if scan.partial:
         st.warning(t("arXiv 中途变慢，有些查询没完成，下面的结果可能不全。过几分钟点“重新查”。",
                      "arXiv slowed down partway, so some queries did not finish and results may be incomplete. Query again in a few minutes."))
@@ -239,13 +279,13 @@ def directions(result: Result) -> None:
                               f"Elsewhere: {d.uses} of {d.sampled} papers that raise the same trouble and also use {rich(d.shared)} use it."
                               f" It is gaining ground: {d.now:,} papers on arXiv last year, {d.before:,} two years earlier."))
                 _quote(d.offer.text, "claim", d.offer.paper)
+                st.markdown("**" + rich(against_text(d, zh())) + "**")
+                for qz in (d.against.here + d.against.elsewhere if d.against else []):
+                    _quote(qz.text, "problem", qz.paper)
                 st.markdown(t(f"看什么：{x['measure']}。  \n最可能的失败：{x['risk']}。", f"Measure: {x['measure']}.  \nLikeliest failure: {x['risk']}."))
                 st.button(t("拿去设计实验", "Design a test for this"), key=f"dir_{i}", on_click=_design,
                           args=(x["claim"], t(f"现有的 {d.shared} 做法", f"current {d.shared} approach"), d.method, x["measure"]))
-        st.caption(t("这套找法用旧论文检验过：只读 2021 到 2023 年底以前的论文提出 78 个组合，之后不到三年里有 41% 出现了至少 3 篇论文；"
-                     "同样的方法配上规模相近的其他问题，是 24%。有人跟进不等于值得做。",
-                     "Checked against the past: reading only papers up to the ends of 2021, 2022 and 2023, this proposed 78 pairings, and 41% had at least "
-                     "3 papers within three years. The same methods paired with other problems of similar size: 24%. Followed up does not mean worthwhile."))
+        st.caption(rich(ledger.summary(_ledger(), datetime.now(timezone.utc).date(), zh())["body"]))
     elif scan.tried:
         st.caption(t("别处常用的方法这里都试过了：", "Methods common elsewhere have been tried here: ")
                    + t("、", ", ").join(t(f"{rich(m)}（{n} 篇）", f"{rich(m)} ({n})") for m, n in scan.tried))
@@ -280,8 +320,17 @@ def directions(result: Result) -> None:
 
 # ---------------------------------------------------------------- experiment
 
+def _numbers(text: str):
+    try:
+        return sequential.np.asarray([float(x) for x in re.split(r"[\s,;，；、]+", text.strip()) if x], dtype=float)
+    except ValueError:
+        return None
+
+
 def experiment(result: Result) -> None:
-    st.markdown(t("先写清楚什么结果算支持、什么结果算推翻，再去跑实验。", "Decide what would count for and against the idea before running anything."))
+    st.markdown(t("先写清楚什么结果算支持、什么算推翻，然后一次跑一个种子，贴进来。够判定了它会告诉你，不用事先定次数。",
+                  "Decide what would count for and against before you start, then run one seed at a time and paste it in. "
+                  "It tells you when the evidence settles, so you do not have to fix the number of runs in advance."))
     st.text_area(t("要检验的说法", "Claim to test"), key="hypothesis", height=100,
                  placeholder=t("例如：批大小为 8 时，方法 B 的梯度方差比方法 A 低至少 10%。",
                                "For example: at batch size 8, method B has at least 10% lower gradient variance than method A."))
@@ -292,68 +341,66 @@ def experiment(result: Result) -> None:
     a.text_input(t("主要指标，只选一个", "One primary metric"), key="metric", placeholder="FID")
     better = b.radio(t("指标方向", "Direction"), ["high", "low"], key="better", horizontal=True,
                      format_func={"high": t("越高越好", "Higher is better"), "low": t("越低越好", "Lower is better")}.get)
-    a, b = st.columns(2)
-    effect = a.number_input(t("至少差多少才有意义", "Smallest difference that matters"), min_value=0.0, value=None, step=0.1, format="%.4g", key="effect",
-                            placeholder="0.5") or 0.0
-    sd = b.number_input(t("不同随机种子间的标准差（估计）", "Spread between seeds (SD, estimated)"), min_value=0.0, value=None, step=0.1,
-                        format="%.4g", key="sd", placeholder="0.4") or 0.0
+    effect = st.number_input(t("至少差多少才算有意义", "Smallest difference that matters"), min_value=0.0, value=None, step=0.1,
+                             format="%.4g", key="effect", placeholder="0.5") or 0.0
     name_a, name_b = st.session_state.arm_a or "A", st.session_state.arm_b or "B"
-    need = None
-    if effect > 0 and sd > 0:
-        need = stats.runs_needed(effect, sd)
-        if need is None:
-            st.warning(t("差异相对波动太小，每组跑 2000 次也不够。换一个波动更小的指标，或放宽要检验的差异。",
-                         "The difference is too small next to the spread: even 2,000 runs per arm fall short. Use a steadier metric or a larger difference."))
-        else:
-            at3 = stats.power(effect, sd, 3)
-            st.markdown(t(f"**每组至少跑 {need} 次**，这样如果真实差异就是 {effect:g}，有八成机会检测出来。常见的每组 3 次只有 {at3:.0%} 的机会。",
-                          f"**Run each arm at least {need} times.** If the true difference is {effect:g}, that gives an 80% chance of detecting it. "
-                          f"The usual 3 runs per arm give {at3:.0%}."))
-            top = max(10, min(need * 2, 400))
-            xs = sorted({max(2, round(2 + (top - 2) * i / 40)) for i in range(41)} | {need})
-            curve = pd.DataFrame({"n": xs, "p": [stats.power(effect, sd, n) for n in xs]})
-            c = _palette()
-            base = alt.Chart(curve).encode(x=alt.X("n:Q", title=t("每组运行次数", "Runs per arm"), axis=alt.Axis(tickMinStep=1, grid=False)),
-                                           y=alt.Y("p:Q", title=t("检测出差异的机会", "Chance of detecting it"), scale=alt.Scale(domain=[0, 1]),
-                                                   axis=alt.Axis(format="%", tickCount=5)),
-                                           tooltip=[alt.Tooltip("n:Q", title=t("次数", "Runs")), alt.Tooltip("p:Q", format=".0%", title=t("机会", "Chance"))])
-            point = base.transform_filter(alt.datum.n == need)
-            st.altair_chart(_style(base.mark_line(strokeWidth=2, color=c["on"]) + base.mark_circle(size=200, opacity=0)
-                                   + point.mark_circle(size=110, color=c["on"], stroke=c["bg"], strokeWidth=2, opacity=1)
-                                   + point.mark_text(dy=-14, color=c["ink"], fontSize=12).encode(text="n:Q"), 200), theme=None)
-    st.caption(t("按双侧 t 检验计算，显著性 0.05，假设两组波动相同。标准差最好来自你自己的试跑。",
-                 "Two-sided t-test at 0.05, assuming equal spread in both arms. Take the SD from a pilot of your own if you can."))
 
-    st.subheader(t("跑完以后，把结果贴进来", "Paste the results when you have them"))
+    st.subheader(t("每跑完一个种子，就把结果贴进来", "Paste each seed as you finish it"))
+    st.caption(t("同一个种子的两个结果要对齐：第 1 个数对第 1 个数。", "Line the runs up: the first number of each arm is the same seed."))
     a, b = st.columns(2)
-    raw_a = a.text_area(f"{name_a}", key="runs_a", height=90, placeholder="12.1, 12.4, 11.9")
-    raw_b = b.text_area(f"{name_b} ", key="runs_b", height=90, placeholder="11.2, 11.5, 11.0")
-    verdict = None
-    if raw_a.strip() and raw_b.strip():
-        try:
-            verdict = stats.judge(stats.parse_numbers(raw_a), stats.parse_numbers(raw_b), effect, better == "high")
-        except ValueError:
-            st.error(t("每组至少要两个数字，用逗号或空格隔开，不要带单位。", "Enter at least two numbers per arm, separated by commas or spaces, without units."))
-    if verdict:
-        v = verdict
-        span = t(f"{name_b} 比 {name_a} 好 {v.gain:.4g}，95% 区间 {v.low:.4g} 到 {v.high:.4g}（负数表示更差）。",
-                 f"{name_b} beats {name_a} by {v.gain:.4g}, 95% interval {v.low:.4g} to {v.high:.4g} (negative means worse).")
-        words = {
-            "supported": (st.success, t("支持：整个区间都达到了你定的门槛。", "Supported: the whole interval clears your threshold.")),
-            "against": (st.error, t("推翻：B 更差。", "Against: B is worse.")),
-            "too_small": (st.warning, t("即使有差异，也小于你定的门槛。", "Any gain is smaller than your threshold.")),
-            "inconclusive": (st.info, t("还分不出来：区间里既有达标的值，也有不达标的值。需要更多次运行。",
-                                        "Undecided: the interval holds values both above and below your threshold. More runs are needed.")),
-        }[v.label]
-        words[0](f"**{words[1]}** {rich(span)}")
-        if need and min(v.n_a, v.n_b) < need:
-            st.caption(t(f"计划是每组 {need} 次，目前最少的一组只有 {min(v.n_a, v.n_b)} 次。", f"The plan was {need} runs per arm; the smaller arm has {min(v.n_a, v.n_b)}."))
-    st.session_state.plan = _plan_text(name_a, name_b, effect, sd, better, need, verdict)
+    xs = _numbers(a.text_area(f"{name_a}", key="runs_a", height=95, placeholder="12.1, 12.4, 11.9"))
+    ys = _numbers(b.text_area(f"{name_b} ", key="runs_b", height=95, placeholder="11.2, 11.5, 11.0"))
+    if xs is None or ys is None:
+        st.error(t("只填数字，用逗号或空格隔开，不要带单位。", "Numbers only, separated by commas or spaces, without units."))
+        return
+    n = min(len(xs), len(ys))
+    reading = None
+    if n:
+        if len(xs) != len(ys):
+            st.caption(t(f"两边长度不同，按前 {n} 个配对。", f"The arms differ in length, so the first {n} of each are paired."))
+        reading = sequential.read(sequential.paired(xs[:n], ys[:n]), effect, higher_is_better=better == "high")
+        _verdict(reading, name_a, name_b, effect)
+    st.session_state.plan = _plan_text(name_a, name_b, effect, better, reading)
     if st.session_state.hypothesis.strip():
         st.download_button(t("下载实验计划", "Download the plan"), st.session_state.plan, "experiment-plan.md", "text/markdown")
+    st.caption(t("判定方式：每个种子下注一次，赌 B 赢；赢了加码，输了缩水。因为只有赢才能涨，所以你随时可以看、随时可以停，不必事先定次数。"
+                 "它问的是“B 是不是过半数地赢”，不是平均值，所以个别离群的运行不会左右结论。"
+                 "模拟检验：真实无差异时的误判率，正态 4.8%、t(3) 4.1%、对数正态 4.2%、双峰 4.9%、柯西 4.6%、指数 4.4%，都在 5% 以内"
+                 "（每种 4,000 次，每次 300 个种子，每个种子后都看一次）。正态数据下，相差一个标准差中位 14 个种子判定，半个标准差 46 个。",
+                 "How it decides: each seed is a bet that B wins, and the stake rises after a win and falls after a loss. Because the "
+                 "capital can only grow by winning, you may look whenever you like and stop whenever you like, with no number fixed in "
+                 "advance. It asks whether B wins more than half the runs, not about the average, so one wild run cannot carry the "
+                 "result. In simulation, with no real difference it cried wolf on 4.8% (normal), 4.1% (t with 3 df), 4.2% (lognormal), "
+                 "4.9% (bimodal), 4.6% (Cauchy) and 4.4% (exponential) — all inside the 5% promised, over 4,000 series of 300 runs each, "
+                 "read after every run. On normal data a difference of one standard deviation settles after a median of 14 runs, half a "
+                 "deviation after 46."))
 
 
-def _plan_text(name_a: str, name_b: str, effect: float, sd: float, better: str, need: int | None, v) -> str:
+def _verdict(r, name_a: str, name_b: str, effect: float) -> None:
+    pace = t(f"已跑 {r.runs} 个种子，{name_b} 赢了 {r.wins} 个。", f"{r.runs} seeds so far, {name_b} ahead in {r.wins}.")
+    if r.verdict == "supported":
+        st.success("**" + t(f"支持，可以停了。{name_b} 在第 {r.at} 个种子上就达到了判定线。",
+                            f"Supported, you can stop. It settled at seed {r.at}.") + "** " + pace)
+    elif r.verdict == "against":
+        st.error("**" + t(f"反过来了：{name_a} 更好，第 {r.at} 个种子上判定。", f"Against: {name_a} is better; it settled at seed {r.at}.") + "** " + pace)
+    else:
+        st.info("**" + t("还不够，继续跑。", "Not yet. Keep running.") + "** " + pace + " "
+                + t(f"证据强度 {r.best:.1f}，要到 {r.needed:.0f} 才算数。", f"Evidence stands at {r.best:.1f} of the {r.needed:.0f} needed."))
+    c = _palette()
+    frame = pd.DataFrame({"seed": list(range(1, r.runs + 1)) * 2,
+                          t("证据", "evidence"): list(r.for_b) + list(r.for_a),
+                          t("方向", "for"): [name_b] * r.runs + [name_a] * r.runs})
+    line = alt.Chart(frame).mark_line(strokeWidth=2).encode(
+        x=alt.X("seed:Q", title=t("跑到第几个种子", "Seeds run"), axis=alt.Axis(tickMinStep=1, grid=False)),
+        y=alt.Y(f"{t('证据', 'evidence')}:Q", title=t("证据强度", "Evidence"), scale=alt.Scale(type="log", domainMin=0.2)),
+        color=alt.Color(f"{t('方向', 'for')}:N", title=None, scale=alt.Scale(domain=[name_b, name_a], range=[c["on"], c["off"]]),
+                        legend=alt.Legend(orient="top")),
+        tooltip=["seed:Q", alt.Tooltip(f"{t('证据', 'evidence')}:Q", format=".2f")])
+    rule = alt.Chart(pd.DataFrame({"y": [r.needed]})).mark_rule(strokeDash=[4, 4], color=c["ink"], opacity=0.5).encode(y="y:Q")
+    st.altair_chart(_style(line + rule, 210), theme=None)
+
+
+def _plan_text(name_a: str, name_b: str, effect: float, better: str, r) -> str:
     s = st.session_state
     if not s.hypothesis.strip():
         return ""
@@ -361,13 +408,12 @@ def _plan_text(name_a: str, name_b: str, effect: float, sd: float, better: str, 
              t(f"- 对照：{name_a}；新方法：{name_b}", f"- Baseline: {name_a}. New: {name_b}"),
              t(f"- 主要指标：{s.metric or '（未填）'}，{'越高越好' if better == 'high' else '越低越好'}",
                f"- Primary metric: {s.metric or '(not set)'}, {'higher' if better == 'high' else 'lower'} is better"),
-             t(f"- 有意义的最小差异：{effect:g}；估计标准差：{sd:g}", f"- Smallest difference that matters: {effect:g}. Estimated SD: {sd:g}"),
-             t(f"- 每组运行次数：{need or '未定'}（双侧 0.05，把握度 80%）", f"- Runs per arm: {need or 'not set'} (two-sided 0.05, 80% power)"),
-             t(f"- 支持：差异的 95% 区间整体不低于 {effect:g}", f"- Supported if the whole 95% interval is at least {effect:g}"),
-             t("- 推翻：95% 区间整体低于 0", "- Against if the whole 95% interval is below 0")]
-    if v:
-        lines += ["", t(f"结果：改进 {v.gain:.4g}，95% 区间 {v.low:.4g} 到 {v.high:.4g}，p = {v.p:.3g}，n = {v.n_a} / {v.n_b}。",
-                        f"Result: gain {v.gain:.4g}, 95% interval {v.low:.4g} to {v.high:.4g}, p = {v.p:.3g}, n = {v.n_a} / {v.n_b}.")]
+             t(f"- 有意义的最小差异：{effect:g}", f"- Smallest difference that matters: {effect:g}"),
+             t("- 判定：逐个种子下注，证据达到 20 倍即可停；到不了就继续跑",
+               "- Decision: bet one seed at a time and stop once the evidence reaches 20; otherwise keep running")]
+    if r:
+        lines += ["", t(f"结果：{r.runs} 个种子，{name_b} 赢 {r.wins} 个，判定 {r.verdict}，证据 {r.best:.1f}。",
+                        f"Result: {r.runs} seeds, {name_b} ahead in {r.wins}, verdict {r.verdict}, evidence {r.best:.1f}.")]
     return "\n".join(lines) + "\n"
 
 

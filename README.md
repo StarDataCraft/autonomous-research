@@ -146,26 +146,33 @@ A rule matching “SLA” inside “translation” can produce a misleading risk
 
 写下研究问题（中文或英文），应用会实时检索 arXiv，把相关论文分组，标出摘要里的问题、结论和数字，从最新论文里找可以做的方向，并算出你的实验每组要跑几次。每次都显示查询时间和最新一篇论文的日期。不需要密钥。AI 综述是可选的，用你自己的密钥。 / Write a question in Chinese or English. The app queries arXiv live, groups the papers, highlights problems, claims and numbers in the abstracts, looks for directions in the newest papers, and works out how many runs your experiment needs. Every result shows when it was queried and how recent the newest paper is. No key required; an AI brief is optional and uses your own.
 
-**方向从哪来，靠得住吗 / Do the directions hold up?** 应用不带任何预置的方法名单，全部从当时取回的论文里读出来。 / No list of methods is stored; everything is read from the papers fetched at that moment.
+**方向从哪来 / Where the directions come from.** 应用不带任何预置的方法名单，全部从当时取回的论文里读出来。 / No list of methods is stored; everything is read from the papers fetched at that moment.
 
 1. **刚被测出来的失败 / Failures just measured.** 作者做完实验后报告的坏消息，并附上之后最接近的论文。“X 尚未被研究”这类句子不算，因为它通常就是那篇论文自己要填的空。 / Bad news authors report after running the experiment, with the closest later paper. Sentences such as "X remains unexplored" are left out: that is usually the gap the same paper fills.
-2. **别处在用、这里还没试的方法 / Used elsewhere, untried here.** 条件有三个：两边都抱怨同一个毛病；arXiv 全库里最多 2 篇同时提到两者；这个方法仍在升温。 / Three conditions: both sides raise the same complaint, at most 2 papers on all of arXiv mention both, and the method is still gaining ground.
+2. **别处在用、这里还没试的方法 / Used elsewhere, untried here.** 条件有三个：两边都抱怨同一个毛病；arXiv 全库里最多 2 篇同时提到两者；这个方法仍在升温。每条都附一段**反证**：它在别处失败过吗，已经试过的那几篇怎么说。 / Three conditions: both sides raise the same complaint, at most 2 papers on all of arXiv mention both, and the method is still gaining ground. Each one carries **evidence against it**: has it failed elsewhere, and what do the few papers that already tried it say.
 
-第二类做过历史回测：只读截止日以前的论文来推荐，再数之后 1030 天里同时提到两者的论文是否达到 3 篇。 / The second kind was backtested: propose from papers before a cutoff, then count whether at least 3 papers mention both in the next 1,030 days.
+**它自己的战绩 / Its own record.** 每条推荐都写进 [`engine/ledger.json`](engine/ledger.json)：登记日期、配平的对照问题、以及此后论文数的变化。计数每周由 GitHub Action 从 arXiv 刷新，每月再登记一批新预测，所以这份记录会自己长大、自己打分，也可以在页面上逐条当场核对。 / Every proposal goes into [`engine/ledger.json`](engine/ledger.json) with its date, matched control problems, and the paper counts since. A GitHub Action refreshes the counts from arXiv weekly and registers a fresh batch monthly, so the record grows and scores itself, and any row can be checked live from the page.
 
-| 截止日 / Cutoff | 推荐 / Proposed | 后来被跟进 / Followed up | 同一方法配规模相近的其他问题 / Same method, other problems of similar size |
+起步的 78 条是历史回测：只读登记日以前的论文来推荐，再数之后的论文。 / The first 78 rows are a backtest: propose from papers before the registration date, then count what came after.
+
+| 登记于 / Registered | 条数 / Rows | 后来至少 3 篇 / Taken up | 同方法配同样没人做过的问题 / Same method, equally untried problems |
 |---|---:|---:|---:|
-| 2022-12, 2023-12（用来选定规则 / used to choose the rule） | 64 | 41% | 24% |
-| 2021-12（选定后才测 / tested afterwards） | 14 | 43% | 26% |
+| 2022-12、2023-12（用来选定规则 / used to choose the rule） | 64 | 44% | 27% |
+| 2021-12（选定后才测 / tested afterwards） | 14 | 64% | 41% |
 
-优势真实但不大，142 个问题里多数得不到推荐。有人跟进不等于值得做。语料是约 106 万篇计算机、统计、定量生物和电子工程论文的元数据。另一种做法，用句子相似度从别的领域借一篇论文，在 26 条推荐上与随机无异（p = 0.90），已经删除。第一类没有做过这种回测。 / The edge is real but modest, and most of the 142 problems got no proposal. Followed up does not mean worthwhile. The corpus was metadata for about 1.06 million computer science, statistics, quantitative biology and electrical engineering papers. Another approach, borrowing a single paper from another field by sentence similarity, did no better than chance on 26 proposals (p = 0.90) and was removed. The first kind has not been backtested this way.
+2021 那一批多积累了两年，所以两栏都更高；要比的是同一行内部的两个数字。 / The 2021 rows have had two more years to accumulate, which lifts both columns; the comparison that matters is within a row.
+
+优势真实但不大，142 个问题里多数得不到推荐。有人跟进不等于值得做。另一种做法，用句子相似度从别的领域借一篇论文，在 26 条推荐上与随机无异（p = 0.90）；从摘要里挖“两篇论文互相矛盾”，20 条里只有 1-3 条成立。两者都已删除。 / The edge is real but modest, and most of the 142 problems get no proposal. Followed up does not mean worthwhile. Two other approaches were dropped: borrowing a single paper from another field by sentence similarity did no better than chance (26 proposals, p = 0.90), and mining abstracts for pairs of papers that contradict each other gave only 1 to 3 real disagreements in 20.
+
+**实验怎么判 / How the test decides.** 不必事先定跑几次。每跑完一个种子就下一注赌新方法赢，证据到 20 倍就可以停。模拟里真实无差异时的误判率，在正态、t(3)、对数正态、双峰、柯西、指数六种分布下是 4.1% 到 4.9%，都在 5% 以内；正态数据下相差一个标准差，中位 14 个种子就能判定。 / No need to fix the number of runs in advance. Each seed is a bet that the new method wins, and you may stop once the evidence reaches 20. In simulation, with no real difference, it cried wolf on 4.1% to 4.9% across normal, t(3), lognormal, bimodal, Cauchy and exponential draws, all inside the 5% promised; on normal data a one-deviation difference settles after a median of 14 seeds.
 
 **它的局限 / Limits.** 只读标题和摘要，不读全文。句子按措辞规则分类：在 120 句盲测样本上，识别“问题句”的查准率和查全率都是 13/21（约 62%），旧版分别是 6/13 和 6/21；样本由 AI 标注，数量不大。方向是待检验的想法，不是结论。 / It reads titles and abstracts, not full papers. Sentences are sorted by wording rules: on a blind sample of 120 sentences, labelled by an AI, precision and recall for problem statements were both 13/21 (about 62%), against 6/13 and 6/21 for the previous rules. Directions are ideas to test, not conclusions.
 
 ```bash
 pip install -r requirements.txt
 streamlit run streamlit_app.py
-python -m pytest tests        # no network needed
+python -m pytest tests          # no network needed
+python tools/refresh_ledger.py  # update the record from arXiv
 ```
 
 可选设置写在 Streamlit 的 secrets 里 / Optional Streamlit secrets:

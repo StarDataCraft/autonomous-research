@@ -9,6 +9,19 @@ from .models import Result
 from .query import format_concepts
 
 
+def against_text(d: Direction, zh: bool) -> str:
+    a = d.against
+    if a is None or not (a.here or a.elsewhere):
+        return ("我按“它会失败”去找过反证，在读到的论文里没找到。这不说明它可行，只说明这一轮没撞上。" if zh else
+                "Looked for evidence that this fails and found none in the papers read. That is not support: it only means none turned up.")
+    bits = []
+    if a.here:
+        bits.append("已经试过的那几篇里有人报告了麻烦" if zh else "someone who already tried it here reports trouble")
+    if a.elsewhere:
+        bits.append("别的领域用它对付同样毛病时报告了麻烦" if zh else "someone using it on this trouble elsewhere reports trouble")
+    return ("先看反证：" if zh else "Evidence against, read it first: ") + ("；".join(bits) if zh else "; ".join(bits)) + ("。" if zh else ".")
+
+
 def direction_text(d: Direction, problem: str, zh: bool) -> Dict[str, str]:
     """Claim to test, how untried it is, what to measure and the likeliest way to fail."""
     k, lang = complaints()[d.complaint], "zh" if zh else "en"
@@ -73,8 +86,10 @@ def markdown(result: Result, zh: bool, starred: Iterable[str] = (), notes: Dict[
             out += [f"- {t('刚被测出来的失败', 'Failure just measured')}: {failure_text(f, zh)[0]}", f"  > {f.found.text} ({f.found.paper.title}, {f.found.paper.url})"]
         for d in scan.directions:
             x = direction_text(d, scan.problem, zh)
-            out += [f"- {x['claim']} {x['blank']}", f"  > {d.wanted.text} ({d.wanted.paper.url})", "", f"  > {d.offer.text} ({d.offer.paper.url})", "",
-                    "  " + t(f"看什么：{x['measure']}。最可能的失败：{x['risk']}。", f"Measure: {x['measure']}. Likeliest failure: {x['risk']}.")]
+            out += [f"- {x['claim']} {x['blank']}", f"  > {d.wanted.text} ({d.wanted.paper.url})", "", f"  > {d.offer.text} ({d.offer.paper.url})", ""]
+            for q in (d.against.here + d.against.elsewhere if d.against else []):
+                out += [t(f"  反证：> {q.text} ({q.paper.url})", f"  Against: > {q.text} ({q.paper.url})")]
+            out += ["  " + t(f"看什么：{x['measure']}。最可能的失败：{x['risk']}。", f"Measure: {x['measure']}. Likeliest failure: {x['risk']}.")]
     if plan:
         out += ["", plan]
     out += ["", t("## 论文", "## Papers"), ""]
