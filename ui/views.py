@@ -196,6 +196,9 @@ def directions(result: Result) -> None:
         forget_answers()
         S.scans.pop(key)
         st.rerun()
+    if scan.partial:
+        st.warning(t("arXiv 中途变慢，有些查询没完成，下面的结果可能不全。过几分钟点“重新查”。",
+                     "arXiv slowed down partway, so some queries did not finish and results may be incomplete. Query again in a few minutes."))
     if scan.recent < 12:
         st.info(t(f"近两年只有 {scan.recent} 篇论文提到 {scan.problem}，太少，看不出规律。换一个更常见的说法，或选另一个概念。",
                   f"Only {scan.recent} papers from the last two years mention {scan.problem}, too few to see a pattern. Try a more common phrase "

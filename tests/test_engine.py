@@ -242,6 +242,21 @@ def test_thin_fields_return_nothing():
     assert s.directions == [] and s.failures == [] and s.recent == 5
 
 
+@pytest.mark.parametrize("fail_from,failures,directions", [(2, 1, 1), (3, 1, 0), (6, 1, 0)])
+def test_a_stall_partway_keeps_only_what_was_verified(fail_from, failures, directions):
+    here, outside = world()
+    inner, calls = _search(here, outside, []), []
+
+    def search(q, n=80, sort="relevance"):
+        calls.append(q)
+        if len(calls) == 2 == fail_from or 2 < fail_from <= len(calls):
+            raise arxiv.ArxivError("slow")
+        return inner(q, n, sort)
+
+    s = frontier.scan(["speech enhancement"], search, embed.TfidfEmbedder(), TODAY)
+    assert s.partial and len(s.failures) == failures and len(s.directions) == directions
+
+
 def test_report_contains_only_what_was_found(protein):
     """The first version proposed the same gradient-variance studies whatever the question was."""
     here, outside = world()

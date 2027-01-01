@@ -24,7 +24,7 @@ _last = 0.0
 
 
 class ArxivError(RuntimeError):
-    """kind is one of: busy, network, query."""
+    """kind is one of: busy, slow, network, query."""
 
     def __init__(self, kind: str, detail: str = ""):
         super().__init__(f"{kind}: {detail}")
@@ -38,10 +38,10 @@ def _get(params: dict, attempts: int = 3) -> str:
         with _lock:
             time.sleep(max(0.0, _last + SPACING - time.monotonic()))
             try:
-                resp = requests.get(API, params=params, timeout=(8, 30), headers={
+                resp = requests.get(API, params=params, timeout=(10, 60), headers={
                     "User-Agent": "autonomous-research/2 (github.com/StarDataCraft/autonomous-research)"})
             except requests.RequestException as exc:
-                resp, error = None, ArxivError("network", type(exc).__name__)
+                resp, error = None, ArxivError("slow" if isinstance(exc, requests.Timeout) else "network", type(exc).__name__)
             finally:
                 _last = time.monotonic()
         if resp is not None:
@@ -52,7 +52,7 @@ def _get(params: dict, attempts: int = 3) -> str:
             error = ArxivError("busy", f"HTTP {resp.status_code}")
         if attempt < attempts - 1:
             wait = resp.headers.get("Retry-After", "") if resp is not None else ""
-            time.sleep(min(20.0, float(wait) if wait.isdigit() else SPACING * (attempt + 1)))
+            time.sleep(min(20.0, float(wait) if wait.isdigit() else SPACING * 3 * (attempt + 1)))
     raise error
 
 
