@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, timedelta
@@ -249,7 +250,7 @@ _FAILS = re.compile(
 _GOOD_NEWS = re.compile(
     r"\b(resilient|outperform\w*|remains? (effective|stable|robust)|graceful\w*|compensat\w+|superior|state-of-the-art|surpass\w*|effectively|"
     r"significantly (improv|reduc|better)\w*|our (method|framework|approach|model|system)|can reveal|coach\w*|mitigat\w+|without (degrad|sacrific)\w+|"
-    r"degradation severity|only (small|minor|slight|modest|minimal)|(small|minor|slight|modest|minimal|negligible) (degrad|drop|loss)\w*|prevents?)\b", re.I)
+    r"degradation severity|(rather than|instead of|not) (\w+ )?(degrad|fail|collaps|drop)\w*|only (small|minor|slight|modest|minimal)|(small|minor|slight|modest|minimal|negligible) (degrad|drop|loss)\w*|prevents?)\b", re.I)
 RECENT_DAYS, OUTSIDE_DAYS = 730, 540
 FOLLOWED_UP = 0.5
 GROWTH = 1.2  # papers on the method in the last year over two years earlier; arXiv as a whole grows about this much
@@ -270,6 +271,8 @@ def _failures(papers: Sequence[Paper], vectors: np.ndarray, embed: Callable, pro
     """
     quotes = []
     for p in sorted(papers, key=lambda p: p.published, reverse=True):
+        if not mentions(p.title, problem) and sum(mentions(x, problem) for x in split_sentences(p.abstract)) < 2:
+            continue  # names the problem in passing
         started = False
         for x in split_sentences(p.abstract):
             if started and 60 < len(x) < 420 and _FINDS.search(x) and _FAILS.search(x) and "problem" in tag(x) and not _GOOD_NEWS.search(x):
@@ -342,14 +345,17 @@ def recurring(recent: Sequence[Paper]) -> Dict[str, List[Quote]]:
     return {k: raised[k] for k in sorted(raised, key=lambda k: -len({q.paper.arxiv_id for q in raised[k]}))[:3]}
 
 
-def scan(problem: Concept, search: Search, embed: Callable, today: date, limit: int = 3, checks: int = 5,
+def scan(problem: Concept, search: Search, embed: Callable, today: date, limit: int = 3, checks: int = 5, patience: float = 120.0,
          progress: Callable[[int, int], None] | None = None) -> Scan:
     """One live pass: five arXiv requests, plus up to three per candidate."""
     target = clause(problem, loose=False)
     done = 0
+    deadline = time.monotonic() + patience
 
     def call(query: str, n: int, sort: str = "relevance") -> Tuple[List[Paper], int]:
         nonlocal done
+        if done and time.monotonic() > deadline:  # hand over what is verified rather than keep the reader waiting
+            raise ArxivError("slow", "out of time")
         if progress:
             progress(min(done, 4 + checks), 5 + checks)
         done += 1

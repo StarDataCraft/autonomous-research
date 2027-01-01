@@ -225,6 +225,16 @@ def test_a_gap_the_paper_fills_itself_is_not_a_direction():
     assert not any("unexplored" in f.found.text for f in s.failures)
 
 
+def test_passing_mentions_and_good_news_are_not_failures():
+    here, outside = world()
+    here += [_at(93, "2026-10-05", "Adapting classifiers", "We study domain shift. We find that our probe fails on rotated digits and on most other "
+                 "inputs we tried. We also run speech enhancement."),
+             _at(94, "2026-10-06", "Speech enhancement under shift", "We study speech enhancement. These findings show that errors come from boundary "
+                 "misalignment rather than feature degradation in every setting.")]
+    s = frontier.scan(["speech enhancement"], _search(here, outside, []), embed.TfidfEmbedder(), TODAY)
+    assert [f.found.paper.arxiv_id for f in s.failures] == ["2610.00090"]
+
+
 def test_what_the_field_already_has_is_not_offered():
     here, outside = world()
     known = [_at(92 + i, "2026-08-01", "Token pruning in practice", "We use token pruning for speech enhancement.") for i in range(2)]
@@ -255,6 +265,13 @@ def test_a_stall_partway_keeps_only_what_was_verified(fail_from, failures, direc
 
     s = frontier.scan(["speech enhancement"], search, embed.TfidfEmbedder(), TODAY)
     assert s.partial and len(s.failures) == failures and len(s.directions) == directions
+
+
+def test_a_crawling_arxiv_does_not_hold_the_reader():
+    here, outside = world()
+    log = []
+    s = frontier.scan(["speech enhancement"], _search(here, outside, log), embed.TfidfEmbedder(), TODAY, patience=-1)
+    assert len(log) == 1 and s.partial and len(s.failures) == 1 and s.directions == []
 
 
 def test_report_contains_only_what_was_found(protein):

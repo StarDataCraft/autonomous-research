@@ -38,7 +38,7 @@ def _get(params: dict, attempts: int = 3) -> str:
         with _lock:
             time.sleep(max(0.0, _last + SPACING - time.monotonic()))
             try:
-                resp = requests.get(API, params=params, timeout=(10, 60), headers={
+                resp = requests.get(API, params=params, timeout=(10, 40), headers={
                     "User-Agent": "autonomous-research/2 (github.com/StarDataCraft/autonomous-research)"})
             except requests.RequestException as exc:
                 resp, error = None, ArxivError("slow" if isinstance(exc, requests.Timeout) else "network", type(exc).__name__)
