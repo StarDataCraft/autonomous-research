@@ -261,6 +261,11 @@ def directions(result: Result) -> None:
             st.caption(t(f"读到的论文用了 {'、'.join(scan.methods[:3])} 这些方法，但没有三篇以上抱怨同一件事，所以配不出组合。",
                          f"The papers read use {', '.join(scan.methods[:3])}, but no three of them raise the same complaint, "
                          "so there is nothing to pair a method against."))
+        elif scan.outside:
+            st.caption(t(f"方法和毛病两边都有（{'、'.join(scan.methods[:3])}），也读了 {scan.outside} 篇其他领域的论文，"
+                         "但候选组合都没通过检验：要么这里已经有人试过，要么那个方法本身正在降温。",
+                         f"Both halves were there ({', '.join(scan.methods[:3])}) and {scan.outside} papers from other fields were read, "
+                         "but no candidate pairing passed: each was either already tried here, or the method itself is cooling off."))
 
     if scan.failures:
         st.subheader(t("刚被测出来的失败", "Failures just measured"))
