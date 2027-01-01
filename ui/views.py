@@ -251,6 +251,7 @@ def directions(result: Result) -> None:
     if not scan.failures and not scan.directions:
         st.info(t("这次没有找到证据够硬的方向，所以不硬凑。可以换一个概念，或过几天再查。",
                   "Nothing here had strong enough evidence, so nothing is shown. Try another concept, or come back in a few days."))
+    if not scan.directions:  # why the pairing half came back empty, whether or not a failure was found
         if not scan.methods:
             # Papers on one problem have to converge on a few named methods before a pairing can be proposed.
             st.caption(t(f"读到的 {scan.read} 篇论文没有共用几种点得出名字的方法——各写各的基因、药物、材料。"
