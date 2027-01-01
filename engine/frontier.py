@@ -261,7 +261,7 @@ _GOOD_NEWS = re.compile(
     r"\b(resilient|outperform\w*|remains? (effective|stable|robust)|graceful\w*|compensat\w+|superior|state-of-the-art|surpass\w*|effectively|"
     r"significantly (improv|reduc|better)\w*|our (method|framework|approach|model|system)|can reveal|coach\w*|mitigat\w+|without (degrad|sacrific)\w+|"
     r"degradation severity|(rather than|instead of|not) (\w+ )?(degrad|fail|collaps|drop)\w*|only (small|minor|slight|modest|minimal)|"
-    r"(small|minor|slight|modest|minimal|negligible) (degrad|drop|loss)\w*|prevents?)\b", re.I)
+    r"(small|minor|slight|modest|minimal|negligible) (degrad|drop|loss)\w*|prevents?|(no|without|minimal|negligible|low) (\w+ ){0,2}(toxicit|side[- ]effect|adverse (event|effect))\w*|well[- ]tolerated)\b", re.I)
 RECENT_DAYS, OUTSIDE_DAYS = 730, 540
 FOLLOWED_UP = 0.5
 GROWTH = 1.2  # papers on the method in the last year over two years earlier; arXiv as a whole grows about this much
@@ -371,10 +371,15 @@ def read_outside(top: Sequence[str], used: Sequence[Method], problem: Concept, c
 
 
 def recurring(recent: Sequence[Paper]) -> Dict[str, List[Quote]]:
-    """The three complaints most papers on the problem raise, with the sentences that raise them."""
+    """The three complaints most papers on the problem raise, with the sentences that raise them.
+
+    Good news is screened out: `shows no overt systemic toxicity` and `improves long-term stability`
+    both name a trouble, and neither is a paper complaining about it.
+    """
     raised: Dict[str, List[Quote]] = {}
     for kind, c in complaints().items():
-        quotes = [Quote(x, p) for p in recent for x in _sentences(p) if c["re"].search(x) and "problem" in tag(x)]
+        quotes = [Quote(x, p) for p in recent for x in _sentences(p)
+                  if c["re"].search(x) and "problem" in tag(x) and not _GOOD_NEWS.search(x)]
         if len({q.paper.arxiv_id for q in quotes}) >= 3:
             raised[kind] = quotes
     return {k: raised[k] for k in sorted(raised, key=lambda k: -len({q.paper.arxiv_id for q in raised[k]}))[:3]}

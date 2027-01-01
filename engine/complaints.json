@@ -268,5 +268,157 @@
    "zh": "误差只是推迟出现，并没有消失",
    "en": "errors are delayed, not removed"
   }
+ },
+ "mechanism": {
+  "zh": "说不清为什么会这样",
+  "en": "the cause is not understood",
+  "pattern": "(remains?|are|is|stay) (largely |poorly |incompletely |still |not )?(unclear|unknown|elusive|undefined|unresolved|uncharacteri[sz]ed)|(poorly|incompletely|not fully) understood|mechanisms? (underlying|remain|are unclear)|underlying mechanisms? (of|remain|are)",
+  "search": [
+   "causal inference",
+   "mechanistic model",
+   "perturbation screen",
+   "interpretable model"
+  ],
+  "measure": {
+   "zh": "能不能预测出一个此前没测过的扰动结果",
+   "en": "whether it predicts the outcome of a perturbation nobody has run"
+  },
+  "risk": {
+   "zh": "讲得通的故事不等于真的机理",
+   "en": "a plausible story is not the mechanism"
+  }
+ },
+ "resistance": {
+  "zh": "用着用着就不管用了",
+  "en": "it stops working over time",
+  "pattern": "(acquired|innate|intrinsic|therapeutic|treatment|drug|antimicrobial|antibiotic|multidrug) resistance|resistan\\w+ (emerges?|develops?|arises?)|treatment failure|relapse|immune (escape|evasion)|escape\\w* (from )?(immune|therapy|treatment)",
+  "search": [
+   "resistance mechanism",
+   "combination therapy",
+   "adaptive therapy",
+   "clonal evolution"
+  ],
+  "measure": {
+   "zh": "耐受出现的时间，以及耐受后还剩多少效果",
+   "en": "time until resistance appears and how much effect is left after"
+  },
+  "risk": {
+   "zh": "把耐受压下去的代价是更大的毒性",
+   "en": "holding resistance back costs more toxicity"
+  }
+ },
+ "toxicity": {
+  "zh": "伤到了不该伤的地方",
+  "en": "it harms what it should not",
+  "pattern": "(systemic|off-target|adverse|dose-limiting|severe|unacceptable|serious|substantial) (toxicit|side[- ]effect|event|reaction)\\w*|toxicit\\w+ (remains?|is|are|limits?|restricts?|hinders?|prevents?|precludes?|poses?)|(dose|treatment|therapy|drug|radiation|chemotherapy)[- ]?(limiting|related|induced|associated) (toxicit|adverse|side)\\w*|off-target (effect|binding|activit)\\w*|(hepato|nephro|cardio|neuro|myelo)toxicit\\w*|damage to (normal|healthy|surrounding) \\w+|harm\\w* (to )?(normal|healthy) \\w+",
+  "search": [
+   "targeted delivery",
+   "selectivity",
+   "off target",
+   "therapeutic window"
+  ],
+  "measure": {
+   "zh": "治疗窗：有效剂量和出现毒性的剂量差多少",
+   "en": "the gap between the dose that works and the dose that harms"
+  },
+  "risk": {
+   "zh": "把毒性降下来的同时效果也没了",
+   "en": "the effect goes away along with the toxicity"
+  }
+ },
+ "translation": {
+  "zh": "实验室成立，到人身上就不成立",
+  "en": "it holds in the lab but not in people",
+  "pattern": "clinical translation|translational (gap|challenge|barrier)s?|(failed?|failure) (in|to translate)|bench[- ]to[- ]bedside|(in vitro|preclinical|animal model)\\w* .{0,40}(do(es)? not|fail|poorly|rarely) (translat|predict|recapitulat)\\w*|poor(ly)? (translat|predict)\\w* (to|into) (the )?clinic",
+  "search": [
+   "organoid",
+   "patient derived",
+   "translational model",
+   "external validation"
+  ],
+  "measure": {
+   "zh": "在一个没参与开发的独立人群上重测",
+   "en": "retest in an independent population that took no part in building it"
+  },
+  "risk": {
+   "zh": "新模型同样离真实病人很远",
+   "en": "the new model is just as far from real patients"
+  }
+ },
+ "yield": {
+  "zh": "产率或选择性上不去",
+  "en": "yield or selectivity stays low",
+  "pattern": "(low|poor|limited|modest|insufficient|unsatisfactory|inadequate) (yield|selectivit|conversion|efficienc|activit|turnover|faradaic)\\w*|(yield|selectivity|conversion|turnover|activity|efficiency) (remains?|is|are|stays?) (low|poor|limited|modest|insufficient)|(suffers? from|hampered by|hindered by|limited by) (\\w+ ){0,2}(low |poor )?(selectivit|yield|conversion|activit)\\w*|(unwanted|competing|undesired) side[- ]reactions? (remain|are|limit|reduce|plague)\\w*",
+  "search": [
+   "selectivity",
+   "catalyst design",
+   "reaction condition",
+   "mechanistic study"
+  ],
+  "measure": {
+   "zh": "同一条件下的产率和选择性，要有平行重复",
+   "en": "yield and selectivity under one set of conditions, with repeats"
+  },
+  "risk": {
+   "zh": "产率提上去了，但只在很窄的条件下成立",
+   "en": "the gain holds only in a narrow window of conditions"
+  }
+ },
+ "stability": {
+  "zh": "放一阵或跑一阵就坏了",
+  "en": "it degrades with time or use",
+  "pattern": "(poor|limited|low|insufficient|inadequate|compromised) (\\w+ ){0,2}(stabilit|durabilit|shelf[- ]life|half[- ]life|longevit)\\w*|(deactivat|degrad|denatur|leach|sinter|foul)\\w+ (over time|during|after|rapidly)|(stabilit|durabilit)\\w* (remains?|is|are) (a |an |the )?(poor|limited|low|challeng|issue|concern|problem|bottleneck)\\w*|(suffers? from|hampered by|limited by|hindered by) (\\w+ ){0,2}(instabilit|degradation|deactivation)\\w*|rapid (clearance|degradation|deactivation)",
+  "search": [
+   "long term stability",
+   "durability",
+   "degradation mechanism",
+   "accelerated aging"
+  ],
+  "measure": {
+   "zh": "跑满规定时长或循环次数后还剩多少性能",
+   "en": "how much performance is left after the full run or cycle count"
+  },
+  "risk": {
+   "zh": "加速老化测出来的寿命和真实使用对不上",
+   "en": "accelerated ageing does not match real use"
+  }
+ },
+ "reproduce": {
+  "zh": "换一批、换一家就做不出来",
+  "en": "it does not come out the same twice",
+  "pattern": "(poor|low|lack of|limited) reproducibilit\\w+|irreproducib\\w+|batch[- ]to[- ]batch|batch effects?|inter[- ]?(laborator|observer|site|rater|assay)\\w* variab\\w+|(could|can) not be reproduc\\w+|replication (crisis|failure)|high(ly)? variab\\w+ (across|between) (batch|site|lab|operator)\\w*",
+  "search": [
+   "batch effect correction",
+   "standardization",
+   "reference material",
+   "round robin"
+  ],
+  "measure": {
+   "zh": "同一个方案在不同批次或不同实验室跑出来的差异",
+   "en": "the spread across batches or laboratories running the same protocol"
+  },
+  "risk": {
+   "zh": "校正手段把真实的生物差异一起抹掉了",
+   "en": "the correction removes real biological difference along with the noise"
+  }
+ },
+ "delivery": {
+  "zh": "送不到该去的地方",
+  "en": "it does not reach where it is needed",
+  "pattern": "(poor|limited|inefficient|inadequate|low|insufficient) (delivery|penetration|bioavailabilit|uptake|biodistribution|permeabilit|solubilit)\\w*|(cross|penetrat|traverse)\\w* the (blood[- ]brain |blood[- ]tumou?r |intestinal |cell(ular)? )?barrier|blood[- ]brain barrier (remains?|limits?|restricts?|prevents?|poses?|is a|hinders?)|(rapid|fast) (clearance|elimination)|short (circulation|residence) time|(limited|poor) tissue penetration",
+  "search": [
+   "targeted delivery",
+   "nanocarrier",
+   "pharmacokinetics",
+   "biodistribution"
+  ],
+  "measure": {
+   "zh": "到达目标组织的比例，以及和其他组织的对比",
+   "en": "the fraction that reaches the target tissue, against other tissues"
+  },
+  "risk": {
+   "zh": "送到了，但载体本身带来新的毒性",
+   "en": "it arrives, but the carrier brings its own toxicity"
+  }
  }
 }
