@@ -9,6 +9,8 @@ import pytest
 
 from engine import analyze, arxiv, embed, errors, europepmc, export, frontier, gaps, ledger, llm, query, report, retrieve, sequential, sources
 from engine.models import Paper
+from dataclasses import replace
+
 from engine.sentences import split_sentences, tag
 
 
@@ -609,9 +611,9 @@ def test_a_scan_reads_as_much_of_a_library_as_that_library_allows():
     assert asked[:2] == [250, 200]  # unchanged: the arXiv numbers the backtest was run with
 
     asked.clear()
-    big = sources.Source("europepmc", "", "", "", "", query.EUROPEPMC, watch, reach=1000, reach_newest=1000)
-    frontier.scan(["speech enhancement"], big, embed.TfidfEmbedder(), TODAY)
-    assert asked[:2] == [1000, 1000]
+    big = sources.get("europepmc")
+    frontier.scan(["speech enhancement"], replace(big, client=watch), embed.TfidfEmbedder(), TODAY)
+    assert asked[:2] == [big.reach, big.reach_newest] and big.reach > 250
 
 
 def test_a_scan_records_which_half_was_missing():

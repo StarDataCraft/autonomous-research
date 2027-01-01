@@ -7,6 +7,11 @@ from streamlit.testing.v1 import AppTest
 
 from engine import arxiv, citations, embed, europepmc, export
 from engine.models import Paper
+from engine.sources import get as _source
+
+
+def europepmc_reach():
+    return _source("europepmc").reach
 
 ROOT = Path(__file__).resolve().parents[1]
 VIEWS = ["read", "map", "evidence", "gaps", "test", "report"]
@@ -230,4 +235,4 @@ def test_a_live_scan_is_written_in_the_language_of_the_library_it_reads(monkeypa
     assert asked, "the scan made no request"
     assert all("ti:" not in q and "abs:" not in q and "ANDNOT" not in q for q, _ in asked), asked[0][0]
     assert all("HAS_ABSTRACT:Y" in q for q, _ in asked)
-    assert asked[0][1] == 1000  # and it reads as much as this library allows, not arXiv's 250
+    assert asked[0][1] == europepmc_reach()  # and it reads as much as this library allows, not arXiv's 250
