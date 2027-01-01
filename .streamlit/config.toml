@@ -1,0 +1,24 @@
+[theme]
+font = "sans-serif"
+headingFont = "serif"
+baseRadius = "small"
+
+[theme.light]
+primaryColor = "#1F4E9E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F4F8"
+textColor = "#1B2330"
+linkColor = "#1F4E9E"
+
+[theme.dark]
+primaryColor = "#7FAAF0"
+backgroundColor = "#161A20"
+secondaryBackgroundColor = "#222832"
+textColor = "#E8ECF2"
+linkColor = "#9ABDF5"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 20

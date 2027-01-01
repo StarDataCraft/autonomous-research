@@ -1,0 +1,161 @@
+from __future__ import annotations
+
+import html
+import re
+from typing import Iterable, List
+
+import streamlit as st
+
+from engine import arxiv, citations, embed
+from engine.models import Cluster, Item, Result, Sentence
+
+CSS = """
+<style>
+.block-container {max-width: 860px; padding-top: 3.2rem;}
+h1 {font-size: 2rem !important; letter-spacing: -0.01em;} h2 {font-size: 1.5rem !important; line-height: 1.35 !important;}
+h3 {font-size: 1.15rem !important; line-height: 1.45 !important;}
+mark {color: inherit; padding: 0.08em 0.15em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone;}
+mark.claim {background: rgba(255, 214, 0, 0.36);}
+mark.problem {background: rgba(255, 92, 122, 0.28);}
+mark.number {background: rgba(38, 166, 255, 0.26);}
+.paper {font-family: "Source Serif 4", "Source Serif Pro", Georgia, "Songti SC", "Noto Serif CJK SC", serif; font-size: 1.12rem;
+        line-height: 1.4; font-weight: 600; padding-bottom: 1rem;} /* offsets Streamlit's -1rem, which clips long titles */
+.paper a {text-decoration: none;} .paper a:hover {text-decoration: underline;}
+.meta {font-size: 0.875rem; opacity: 0.78; line-height: 1.5;}
+.abstract {line-height: 1.8;}
+@media (max-width: 640px) {.block-container {padding-left: 1rem; padding-right: 1rem;} h1 {font-size: 1.6rem !important;}
+  [data-testid="stButtonGroup"] button {padding-left: 0.66rem; padding-right: 0.66rem;} h2 {font-size: 1.3rem !important;}}
+</style>
+"""
+
+
+def zh() -> bool:
+    return st.session_state.get("lang", "中文") == "中文"
+
+
+def t(chinese: str, english: str) -> str:
+    return chinese if zh() else english
+
+
+@st.cache_resource(show_spinner=False)
+def embedder():
+    return embed.load()
+
+
+@st.cache_data(ttl=86400, max_entries=400, show_spinner=False)
+def cached_search(query: str, max_results: int):
+    return arxiv.search(query, max_results)  # errors propagate, so they are never cached
+
+
+@st.cache_data(ttl=86400, max_entries=200, show_spinner=False)
+def cached_citations(ids: tuple, _key: str):
+    found = citations.citation_counts(ids, _key)
+    if not found:
+        raise LookupError  # do not cache a failure for a day
+    return found
+
+
+def secret(name: str) -> str:
+    try:
+        return str(st.secrets.get(name, "") or "")
+    except Exception:  # no secrets file at all
+        return ""
+
+
+_TEX = [(r"\\(?:textbf|textit|emph|texttt|textsc|text|underline|mbox)\{([^{}]*)\}", r"\1"), (r"\\([%&#_$])", r"\1"),
+        (r"``|''", '"'), (r"\{?\\[\"'`^~]\{?([A-Za-z])\}?\}?", r"\1"), (r"~", " "), (r"\\url\{([^{}]*)\}", r"\1")]
+
+
+def plain(text: str) -> str:
+    """Drop the LaTeX text commands that arXiv leaves in abstracts."""
+    for pattern, repl in _TEX:
+        text = re.sub(pattern, repl, text)
+    return text
+
+
+def rich(text: str) -> str:
+    """Untrusted text as safe markdown: math kept, everything else escaped."""
+    out = []
+    for piece in re.split(r"(\$[^$\n]{1,300}\$)", text):
+        inner = piece[1:-1]
+        if len(piece) > 2 and piece[0] == piece[-1] == "$" and not re.match(r"[\d.,]+\s+[a-z]{2,}|\s", inner) and "<" not in inner:
+            out.append(piece)
+        else:
+            out.append(re.sub(r"[\\`*_{}\[\]()#+!|~:$>-]", lambda m: f"&#{ord(m.group())};", html.escape(plain(piece), quote=False)
+                              .replace("&amp;", "\0a").replace("&lt;", "\0l").replace("&gt;", "\0g"))
+                       .replace("\0a", "&amp;").replace("\0l", "&lt;").replace("\0g", "&gt;"))
+    return "".join(out)
+
+
+def highlight(s: Sentence) -> str:
+    kind = next((k for k in ("problem", "number", "claim") if k in s.tags or (k == "problem" and "open" in s.tags)), "")
+    return f'<mark class="{kind}">{rich(s.text)}</mark>' if kind else rich(s.text)
+
+
+def legend() -> None:
+    st.markdown(t('<span class="meta"><mark class="problem">指出的问题</mark> <mark class="claim">作者的结论或做法</mark> '
+                  '<mark class="number">报告的数字</mark>　按措辞自动标注，会有漏标和错标，引用前请看原文。</span>',
+                  '<span class="meta"><mark class="problem">Stated problem</mark> <mark class="claim">What the authors did or found</mark> '
+                  '<mark class="number">Reported number</mark> Tagged from wording alone, so some are missed or wrong. Check the paper '
+                  'before citing.</span>'), unsafe_allow_html=True)
+
+
+def group_name(c: Cluster) -> str:
+    return t(f"第 {c.id + 1} 组", f"Group {c.id + 1}") + (t("：", ": ") + ", ".join(c.terms) if c.terms else "")
+
+
+def authors(names: List[str], n: int = 3) -> str:
+    return ", ".join(names[:n]) + (t(" 等", " et al.") if len(names) > n else "")
+
+
+def cite_link(it: Item) -> str:
+    return f"&#91;{it.n}&#93; [{rich(it.paper.title)}]({it.paper.url})"
+
+
+def toggle_star(arxiv_id: str) -> None:
+    st.session_state.starred ^= {arxiv_id}
+
+
+def paper_card(result: Result, it: Item, where: str) -> None:
+    p = it.paper
+    row = st.container(horizontal=True, vertical_alignment="top", wrap=False)
+    row.markdown(f'<div class="paper">{it.n}. <a href="{p.url}" target="_blank">{html.escape(plain(p.title))}</a></div>',
+                 unsafe_allow_html=True, width="stretch")
+    on = p.arxiv_id in st.session_state.starred
+    row.button("★" if on else "☆", key=f"star_{where}_{p.arxiv_id}", on_click=toggle_star, args=(p.arxiv_id,), type="tertiary",
+                 help=t("取消收藏", "Remove star") if on else t("收藏", "Star"))
+    bits = [authors([plain(a) for a in p.authors]), p.published[:7], p.category]
+    if p.citations is not None:
+        bits.append(t(f"被引 {p.citations}", f"{p.citations} citations"))
+    st.markdown(f'<div class="meta">{html.escape("　".join(b for b in bits if b))}</div>', unsafe_allow_html=True)
+    picks = [next((s for s in it.sentences if k in s.tags), None) for k in ("claim", "number", "problem")]
+    shown = []
+    for s in picks:
+        if s and s not in shown:
+            shown.append(s)
+    shown.sort(key=it.sentences.index)
+    if shown:
+        st.markdown('<span class="abstract">' + " … ".join(highlight(s) for s in shown[:2]) + "</span>", unsafe_allow_html=True)
+    with st.expander(t("完整摘要", "Full abstract")):
+        st.markdown('<span class="abstract">' + " ".join(highlight(s) for s in it.sentences) + "</span>", unsafe_allow_html=True)
+        st.markdown(f"[PDF]({p.pdf})　[{t('全文网页版', 'HTML version')}](https://arxiv.org/html/{p.arxiv_id})")
+        note = st.text_area(t("我的笔记", "My note"), value=st.session_state.notes.get(p.arxiv_id, ""),
+                            key=f"note_{where}_{p.arxiv_id}", height=80)
+        if note.strip():
+            st.session_state.notes[p.arxiv_id] = note
+        else:
+            st.session_state.notes.pop(p.arxiv_id, None)
+
+
+def error_text(kind: str) -> str:
+    return {
+        "busy": t("arXiv 正在限流，几分钟后再试。下面的示例不需要联网检索，可以先看。",
+                  "arXiv is limiting requests. Try again in a few minutes. The examples below need no search."),
+        "query": t("arXiv 无法识别这次检索。检查“检索概念”里是否只有英文词语和逗号。",
+                   "arXiv could not read this search. Use only English words and commas in the concepts field."),
+    }.get(kind, t("连不上 arXiv。检查网络后再试，或先看下面的示例。",
+                  "Could not reach arXiv. Try again, or open an example below."))
+
+
+def unique(items: Iterable) -> list:
+    return list(dict.fromkeys(items))
