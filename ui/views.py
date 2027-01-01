@@ -250,6 +250,16 @@ def directions(result: Result) -> None:
     if not scan.failures and not scan.directions:
         st.info(t("这次没有找到证据够硬的方向，所以不硬凑。可以换一个概念，或过几天再查。",
                   "Nothing here had strong enough evidence, so nothing is shown. Try another concept, or come back in a few days."))
+        if not scan.methods:
+            # Papers on one problem have to converge on a few named methods before a pairing can be proposed.
+            st.caption(t(f"读到的 {scan.read} 篇论文没有共用几种点得出名字的方法——各写各的基因、药物、材料。"
+                         "“别处在用、这里还没试的方法”这一步需要先有共用的方法，所以这次跳过了。“证据”一栏仍然可用。",
+                         f"The {scan.read} papers read share no handful of named methods; each names its own genes, drugs or materials. "
+                         "Pairing a method from elsewhere needs shared methods to start from, so that step was skipped. Evidence still works."))
+        elif not scan.complaints:
+            st.caption(t(f"读到的论文用了 {'、'.join(scan.methods[:3])} 这些方法，但没有三篇以上抱怨同一件事，所以配不出组合。",
+                         f"The papers read use {', '.join(scan.methods[:3])}, but no three of them raise the same complaint, "
+                         "so there is nothing to pair a method against."))
 
     if scan.failures:
         st.subheader(t("刚被测出来的失败", "Failures just measured"))

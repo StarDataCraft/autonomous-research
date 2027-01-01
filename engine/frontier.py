@@ -359,13 +359,13 @@ def span(today: date, newest: int, oldest: int, d: Dialect = ARXIV) -> str:
 
 
 def read_outside(top: Sequence[str], used: Sequence[Method], problem: Concept, call: Callable, today: date,
-                 d: Dialect = ARXIV) -> Dict[str, List[Paper]]:
+                 d: Dialect = ARXIV, reach: int = 250) -> Dict[str, List[Paper]]:
     context = " OR ".join(clause([u.name], loose=False, d=d) for u in used)
     out = {}
     for kind in top:
         terms = " OR ".join(d.in_abstract(t) for t in complaints()[kind]["search"])
         keep = f"({terms}) AND ({context})"
-        papers, _ = call(f"{d.but_not(keep, clause(problem, loose=False, d=d))} AND {span(today, 0, OUTSIDE_DAYS, d)}", 250)
+        papers, _ = call(f"{d.but_not(keep, clause(problem, loose=False, d=d))} AND {span(today, 0, OUTSIDE_DAYS, d)}", reach)
         out[kind] = [p for p in papers if not mentions(_text(p), problem)]
     return {k: v for k, v in out.items() if len(v) >= 30}
 
@@ -407,10 +407,10 @@ def scan(problem: Concept, search: Search, embed: Callable, today: date, limit: 
         done += 1
         return src.search(query, n, sort)
 
-    relevant, total = call(target, 250)
+    relevant, total = call(target, src.reach)
     missed = False
     try:
-        newest, _ = call(target, 200, "submittedDate")
+        newest, _ = call(target, src.reach_newest, "submittedDate")
     except ArxivError:
         newest, missed = [], True
     pool = list({p.arxiv_id: p for p in relevant + newest}.values())
@@ -428,16 +428,16 @@ def scan(problem: Concept, search: Search, embed: Callable, today: date, limit: 
         return out
 
     try:
-        _pairings(out, about, used, raised, problem, call, embed, today, limit, checks, d)
+        _pairings(out, about, used, raised, problem, call, embed, today, limit, checks, d, src.reach)
     except ArxivError:
         out.partial = True  # keep what was verified; a pairing whose count could not be checked is never shown
     return out
 
 
 def _pairings(out: Scan, about: Sequence[Paper], used: Sequence[Method], raised: Dict[str, List[Quote]], problem: Concept, call: Callable,
-              embed: Callable, today: date, limit: int, checks: int, d: Dialect = ARXIV) -> None:
+              embed: Callable, today: date, limit: int, checks: int, d: Dialect = ARXIV, reach: int = 250) -> None:
     target = clause(problem, loose=False, d=d)
-    outside = read_outside(list(raised), used, problem, call, today, d)
+    outside = read_outside(list(raised), used, problem, call, today, d, reach)
     out.outside = len({p.arxiv_id for v in outside.values() for p in v})
     for kind, shared, m in untried(about, outside, used, problem)[:checks]:
         papers, both = call(f"{clause([m.name], loose=False, d=d)} AND {target}", 5, "submittedDate")

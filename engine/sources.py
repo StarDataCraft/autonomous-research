@@ -19,6 +19,13 @@ Client = Callable[[str, int, str], Tuple[List[Paper], int]]
 
 @dataclass(frozen=True)
 class Source:
+    """A library, and how much of it one request may ask for.
+
+    arXiv asks for three seconds between requests, so a scan there stays small. Europe PMC sets no such
+    spacing and serves a thousand records a page, so a scan reads far more of it for the same wait. That
+    matters most for failures authors measured themselves: only about one paper in a hundred reports one.
+    """
+
     key: str
     zh: str
     en: str
@@ -26,6 +33,8 @@ class Source:
     credit_en: str
     dialect: Dialect
     client: Client
+    reach: int = 250  # papers one request may return
+    reach_newest: int = 200  # and how many when asking for the newest first
 
     def search(self, query: str, max_results: int = 80, sort: str = "relevance") -> Tuple[List[Paper], int]:
         return self.client(self.dialect.finish(query), max_results, sort)
@@ -44,7 +53,7 @@ EUROPEPMC_SOURCE = Source(
     "europepmc", "Europe PMC（医学、生物、化学）", "Europe PMC (medicine, biology, chemistry)",
     "论文信息来自 Europe PMC。",
     "Paper records from Europe PMC.",
-    EUROPEPMC, lambda q, n=80, sort="relevance": europepmc.search(q, n, sort),
+    EUROPEPMC, lambda q, n=80, sort="relevance": europepmc.search(q, n, sort), reach=1000, reach_newest=1000,
 )
 ALL: Dict[str, Source] = {s.key: s for s in (ARXIV_SOURCE, EUROPEPMC_SOURCE)}
 DEFAULT = ARXIV_SOURCE
