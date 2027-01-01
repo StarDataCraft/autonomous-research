@@ -1,0 +1,30 @@
+name: App tests
+on:
+  pull_request:
+    paths: ['streamlit_app.py', 'engine/**', 'ui/**', 'examples/**', 'tests/**', 'requirements.txt', '.github/workflows/app.yml']
+  push:
+    branches: [main]
+    paths: ['streamlit_app.py', 'engine/**', 'ui/**', 'examples/**', 'tests/**', 'requirements.txt', '.github/workflows/app.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            engine
+            ui
+            examples
+            tests
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -q -r requirements.txt pytest
+      - run: python -m pytest -q tests

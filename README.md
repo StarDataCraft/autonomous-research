@@ -138,13 +138,28 @@ On 442 observations from the scikit-learn diabetes dataset, the first split sugg
 
 A rule matching “SLA” inside “translation” can produce a misleading risk label. [The proposed change](https://github.com/StarDataCraft/ai-governance-lab/pull/3) uses word boundaries and explicit variants. All 41 tests passed locally. The [coverage audit](https://github.com/StarDataCraft/ai-governance-lab/blob/6e4e9c5f9877d0b5cb16c23cbb48d59322b4e270/docs/evidence.md) also found that 23 of 25 archived descriptions still lacked a direct category match.
 
-## Autonomous Research Mini-Pipeline · Streamlit
+## [从一个问题到一个能跑的实验 / From a question to a testable plan](https://autonomous-research-6d9ziskdbxl5nc5mphsnbg.streamlit.app/)
 
-A 20-minute research sprint assistant. Start with a hypothesis, condense the literature, challenge your assumptions and design a minimal experiment. Use the conclusion template to record what you learned.
+[![论文列表，摘要里的问题、结论和数字用荧光笔标出 / Papers with problems, claims and numbers highlighted in the abstracts](ui/screenshot.png)](https://autonomous-research-6d9ziskdbxl5nc5mphsnbg.streamlit.app/)
 
-### Run locally
+**[打开应用 / Open the app](https://autonomous-research-6d9ziskdbxl5nc5mphsnbg.streamlit.app/)**
+
+写下研究问题（中文或英文），应用会检索 arXiv，把相关论文分组，标出摘要里的问题、结论和数字，找出较少被一起研究的概念组合，并算出你的实验每组要跑几次。不需要密钥。AI 综述是可选的，用你自己的密钥。 / Write a question in Chinese or English. The app searches arXiv, groups the papers, highlights problems, claims and numbers in the abstracts, points to thinly covered combinations of concepts, and works out how many runs your experiment needs. No key required; an AI brief is optional and uses your own.
+
+**它的局限 / Limits.** 只读标题和摘要，不读全文。句子按措辞规则分类：在 120 句盲测样本上，识别“问题句”的查准率和查全率都是 13/21（约 62%），旧版分别是 6/13 和 6/21；样本由 AI 标注，数量不大。“空白”是线索，不是没人做过的证明。 / It reads titles and abstracts, not full papers. Sentences are sorted by wording rules: on a blind sample of 120 sentences, labelled by an AI, precision and recall for problem statements were both 13/21 (about 62%), against 6/13 and 6/21 for the previous rules. Gaps are leads, not proof that nobody has done the work.
 
 ```bash
 pip install -r requirements.txt
 streamlit run streamlit_app.py
+python -m pytest tests        # no network needed
 ```
+
+可选设置写在 Streamlit 的 secrets 里 / Optional Streamlit secrets:
+
+| Name | Purpose |
+|---|---|
+| `APP_PASSCODE` | 访客输入这个口令才能使用下面的密钥 / Visitors must enter this to use the keys below |
+| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | AI 综述。没有设置口令时不会启用，避免访客花你的钱 / For the AI brief. Ignored unless a passcode is set, so visitors cannot spend your credit |
+| `S2_API_KEY` | Semantic Scholar 被引数，不设也能用 / Citation counts; works without it, less reliably |
+
+`examples/` 与 `engine/background.json` 取自 CC0 的 arXiv 元数据。 / `examples/` and `engine/background.json` are derived from CC0 arXiv metadata.

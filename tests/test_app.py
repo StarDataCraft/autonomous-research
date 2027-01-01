@@ -1,0 +1,105 @@
+"""Drive the real interface end to end, with the network replaced."""
+from pathlib import Path
+
+import pytest
+import streamlit as st
+from streamlit.testing.v1 import AppTest
+
+from engine import arxiv, citations, embed, export
+
+ROOT = Path(__file__).resolve().parents[1]
+VIEWS = ["read", "map", "evidence", "gaps", "test", "report"]
+
+
+@pytest.fixture(autouse=True)
+def offline(monkeypatch):
+    st.cache_data.clear()
+    st.cache_resource.clear()
+    monkeypatch.setattr(embed, "load", lambda prefer_onnx=True: embed.TfidfEmbedder())
+    monkeypatch.setattr(citations, "citation_counts", lambda ids, key="", timeout=0: {i: 7 for i in ids})
+
+
+def app():
+    return AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=90).run()
+
+
+def ok(at):
+    assert not at.exception, at.exception[0].message
+    return at
+
+
+def view(at, name):
+    return next(b for b in at.get("button_group") if b.key == "view").set_value([name]).run()
+
+
+def text(at):
+    return " ".join(m.value for m in at.markdown)
+
+
+@pytest.mark.parametrize("lang", ["中文", "English"])
+def test_every_view_of_an_example(lang):
+    at = ok(app())
+    at.session_state["lang"] = lang
+    ok(at.run())
+    ok(at.button(key="ex_protein-gnn").click().run())
+    assert at.session_state["result"] is not None
+    for name in VIEWS:
+        at.session_state["view"] = name
+        ok(at.run())
+
+
+def test_search_star_note_and_restart(monkeypatch):
+    pool = export.load_project((ROOT / "examples/rag-hallucination.json").read_bytes())["papers"]
+    monkeypatch.setattr(arxiv, "search", lambda q, n=80: (pool[:80], 1234))
+    at = ok(app())
+    at.text_area(key="question").set_value("检索增强能减少大语言模型的幻觉吗？").run()
+    assert at.session_state["concepts"] == "retrieval augmented, large language model, hallucination"
+    ok(next(b for b in at.button if b.label == "找论文").click().run())
+    assert at.session_state["result"].items[0].paper.citations == 7
+    first = at.session_state["result"].items[0].paper.arxiv_id
+    ok(at.button(key=f"star_read_{first}").click().run())
+    assert at.session_state["starred"] == {first}
+    ok(at.text_area(key=f"note_read_{first}").set_value("重要").run())
+    at.session_state["view"] = "report"
+    ok(at.run())
+    assert at.session_state["notes"] == {first: "重要"}
+    ok(next(b for b in at.button if b.label == "换一个问题").click().run())
+    assert at.session_state["result"] is None and at.session_state["question"] == ""
+
+
+def test_arxiv_down_is_explained(monkeypatch):
+    def down(q, n=80):
+        raise arxiv.ArxivError("busy")
+
+    monkeypatch.setattr(arxiv, "search", down)
+    at = ok(app())
+    at.text_area(key="question").set_value("graph neural networks for weather").run()
+    ok(next(b for b in at.button if b.label == "找论文").click().run())
+    assert "限流" in at.error[0].value
+    assert at.button(key="ex_protein-gnn")  # the offline examples stay available
+
+
+def test_unknown_chinese_terms_ask_for_english():
+    at = ok(app())
+    at.text_area(key="question").set_value("茶叶发酵有什么规律").run()
+    assert "英文" in at.warning[0].value
+
+
+def test_experiment_plan_and_verdict():
+    at = ok(app())
+    ok(at.button(key="ex_rag-hallucination").click().run())
+    at.session_state["view"] = "test"
+    ok(at.run())
+    at.text_area(key="hypothesis").set_value("B beats A")
+    at.number_input(key="effect").set_value(1.0)
+    at.number_input(key="sd").set_value(1.0)
+    at.text_area(key="runs_a").set_value("10, 10.1, 9.9")
+    at.text_area(key="runs_b").set_value("13, 13.1, 12.9")
+    ok(at.run())
+    assert "17" in text(at) and "支持" in at.success[0].value
+    at.session_state["view"] = "report"
+    ok(at.run())
+    assert "B beats A" in at.session_state["plan"]
+    at.session_state["view"] = "test"
+    ok(at.run())
+    assert at.text_area(key="hypothesis").value == "B beats A"  # inputs survive leaving the view

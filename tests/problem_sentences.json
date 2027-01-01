@@ -1,0 +1,605 @@
+{
+"about": "120 sentences drawn at random from 120 arXiv abstracts (2023-2026, CC0 metadata). `problem` was labelled by an AI from the sentence alone, before the tagger was run on them.",
+"rows": [
+{
+"arxiv_id": "2601.22977",
+"problem": true,
+"text": "Third, we demonstrate that cooperative game-theoretic methods, such as Shapley values, fundamentally fail to detect redundancy."
+},
+{
+"arxiv_id": "2512.03927",
+"problem": false,
+"text": "Experimental results show that: 1) OD-MoE achieves 99.94% expert activation prediction accuracy, substantially surpassing all existing methods; and 2) OD-MoE delivers approximately 75% of the decoding speed of a fully GPU-cached MoE deployment while using only 1/3 of the GPU memory."
+},
+{
+"arxiv_id": "2410.02465",
+"problem": false,
+"text": "To verify this, we propose Response Tuning (RT), which removes the instruction and its corresponding mapping to the response from instruction tuning."
+},
+{
+"arxiv_id": "2408.00278",
+"problem": false,
+"text": "Our optimizations also significantly improve the performance of both im2win and direct convolutions."
+},
+{
+"arxiv_id": "2412.14328",
+"problem": false,
+"text": "Our highest scoring system achieves an F1 of 91.74% using \"gold\" parses from the Penn Treebank and 91.12% when using the Berkeley Neural parser."
+},
+{
+"arxiv_id": "2502.08029",
+"problem": false,
+"text": "We prove exponential lower bounds on the number of queries needed to estimate various properties, including the trace and the top eigenvalue of $\\mathbf{A}$."
+},
+{
+"arxiv_id": "2403.18309",
+"problem": false,
+"text": "We hypothesize that adversarial malware exploits the low-confidence regions of models and can be identified using epistemic uncertainty of ML approaches -- epistemic uncertainty in a machine learning-based malware detector is a result of a lack of similar training samples in regions of the problem space."
+},
+{
+"arxiv_id": "2311.02040",
+"problem": false,
+"text": "This work concerns elementwise-transformations of spiked matrices: $Y_n = n^{-1/2} f( \\sqrt{n} X_n + Z_n)$."
+},
+{
+"arxiv_id": "2502.12769",
+"problem": false,
+"text": "We also manually annotate gold data for five high-resource languages; we then demonstrate, for these languages, that the estimates of hallucination rates are similar between silver (LLM-generated) and gold test sets, validating the use of silver data for estimating hallucination rates for other languages."
+},
+{
+"arxiv_id": "2512.08498",
+"problem": false,
+"text": "Our method incrementally fuses dense RGB streams from multiple overlapping cameras into a unified Gaussian representation, achieving drift-free trajectory estimation and efficient online reconstruction."
+},
+{
+"arxiv_id": "2609.15855",
+"problem": false,
+"text": "A frozen GPT-4o judge achieved 94.2% exact agreement with clinician consensus across 6,751 eligible item comparisons from 151 clinician-rated transcripts."
+},
+{
+"arxiv_id": "2609.30728",
+"problem": true,
+"text": "Existing methods are largely tailored to specific degradations and remain constrained by the limited scale and quality of polarization data."
+},
+{
+"arxiv_id": "2311.08646",
+"problem": false,
+"text": "Extensive experiments demonstrate that our method could achieve more harmonious and visually appealing results than previous methods."
+},
+{
+"arxiv_id": "2606.31446",
+"problem": false,
+"text": "Remediation sees improvements in classification accuracy when errors are removed, but sees decreases in accuracy when duplicates are removed."
+},
+{
+"arxiv_id": "2410.01419",
+"problem": false,
+"text": "We also present a novel optimization framework to obtain the optimal one- and two-sided ASK modulation schemes that minimize the SEP under constraints on the available average transmit power for both the blocked and unblocked direct channel scenarios."
+},
+{
+"arxiv_id": "2603.05576",
+"problem": false,
+"text": "We demonstrate the extrapolation capabilities of our framework through ablation studies and experiments in simulated and real-world environments that require complex manipulation skills with a diverse set of objects and tools, where we outperform diffusion-based and multimodal VAE alternatives."
+},
+{
+"arxiv_id": "2411.08144",
+"problem": false,
+"text": "We establish the stability of SVT by extending the average dwell time theorem from switched systems theory, which may be of independent interest."
+},
+{
+"arxiv_id": "2511.15046",
+"problem": false,
+"text": "To address this, we propose UniHOI, which jointly models HOI detection and generation via a unified token space, thereby effectively promoting knowledge sharing and enhancing generalization."
+},
+{
+"arxiv_id": "2512.18674",
+"problem": false,
+"text": "We incorporate three key techniques: (1) a Similar Prompts Searching (SPS) algorithm to predict expert activation patterns based on semantic similarity of inputs; (2) a Main Model Pre-allocation (MMP) algorithm to ensure service-level objectives (SLOs) via worst-case memory estimation; and (3) a joint memory and replica optimization framework leveraging Lagrangian duality and the Longest Processing Time (LPT) algorithm."
+},
+{
+"arxiv_id": "2411.00400",
+"problem": false,
+"text": "Finally, using the proposed model, we discuss the design trade-off on building a multi-robot team with heterogeneous capabilities."
+},
+{
+"arxiv_id": "2405.14644",
+"problem": false,
+"text": "As part of this effort, and within the context of CMS computing, the Submission Infrastructure group is in the process of phasing out the GSI part of its authentication layers, in favor of IDTokens and Scitokens."
+},
+{
+"arxiv_id": "2605.15552",
+"problem": true,
+"text": "Furthermore, we show that removing linearity from CFLOBDDs leads to a significant blowup in representation size, resulting in degraded performance in the domain of quantum-circuit simulation."
+},
+{
+"arxiv_id": "2408.00675",
+"problem": false,
+"text": "For CLS, we propose to use off-the-shelf cross-lingual Natural Language Inference (X-NLI) to evaluate faithfulness of reference and model generated summaries."
+},
+{
+"arxiv_id": "2509.07286",
+"problem": false,
+"text": "Given a stream $x_1,x_2,\\dots,x_n$ of items from a Universe $U$ of size poly$(n)$, and a parameter $\\epsilon>0$, an item $i\\in U$ is said to be an $\\ell_2$ heavy hitter if its frequency $f_i$ in the stream is at least $\\sqrt{\\epsilon F_2}$, where $F_2={\\sum_{i\\in U} f_i^2}$."
+},
+{
+"arxiv_id": "2310.15533",
+"problem": true,
+"text": "However, this approach has a limitation: the clean set selected by the Deep Neural Network (DNN) classifier, trained through self-training, inevitably contains noisy samples."
+},
+{
+"arxiv_id": "2609.11900",
+"problem": true,
+"text": "Every MLLM performs better on reasoning than on planning, and the best-performing model remains far below observed human performance."
+},
+{
+"arxiv_id": "2311.04457",
+"problem": false,
+"text": "However, it is noteworthy that the results derived from Bayesian methods, based on our observations, tend to display a higher degree of certainty in their predictions as compared to those obtained using the DE."
+},
+{
+"arxiv_id": "2605.28104",
+"problem": false,
+"text": "However, we argue that malicious agents may exhibit collaborative behaviors, enabling more effective attacks through internal information exchange."
+},
+{
+"arxiv_id": "2507.11730",
+"problem": true,
+"text": "Outdoor advertisements remain a critical medium for modern marketing, yet accurately verifying billboard text visibility under real-world conditions is still challenging."
+},
+{
+"arxiv_id": "2601.20764",
+"problem": false,
+"text": "The framework is guaranteed to converge and remain stable under asynchronous updates, bounded-rational best-response dynamics, and node failures."
+},
+{
+"arxiv_id": "2306.03832",
+"problem": false,
+"text": "Each of them receives a payoff based on the state and their joint action, and the environment transitions to a new state."
+},
+{
+"arxiv_id": "2503.24021",
+"problem": false,
+"text": "With the dataset, we further identify track combination patterns, and utilize Large Language Model (LLM) to provide domain-specific design recommendations and configuration references to navigate the design of circos plots."
+},
+{
+"arxiv_id": "2610.23195",
+"problem": false,
+"text": "Together, these findings provide a practical blueprint for selecting fuzzing configurations that balance efficiency, behavioral exploration, and model hardening."
+},
+{
+"arxiv_id": "2302.03204",
+"problem": true,
+"text": "Achieving the map with deterministic latency performance is, however, challenging due to the unpredictable resource competition and distributional resource demands."
+},
+{
+"arxiv_id": "2603.11805",
+"problem": false,
+"text": "An interactive web application accompanies this work."
+},
+{
+"arxiv_id": "2410.08893",
+"problem": true,
+"text": "Currently, recurrent neural network (RNN)-based world models struggle with vanishing gradients and capturing long-term dependencies."
+},
+{
+"arxiv_id": "2510.21998",
+"problem": false,
+"text": "To address this gap, we develop a framework for building models that are causally interpretable by design."
+},
+{
+"arxiv_id": "2609.22534",
+"problem": false,
+"text": "We further show that audit intensity is a quantity to be tuned rather than maximized: welfare is single-peaked in it, and a firm and a social planner disagree on the mix of detection and penalty that delivers a given level of deterrence."
+},
+{
+"arxiv_id": "2310.11428",
+"problem": true,
+"text": "While SGD noise is benign in the single-step action prediction objective, it results in catastrophic error accumulation over long horizons, an effect we term gradient variance amplification (GVA)."
+},
+{
+"arxiv_id": "2605.16519",
+"problem": false,
+"text": "Extensive experiments demonstrate that DepthPolyp achieves strong cross-dataset generalization when trained on degraded data and evaluated on both clean and noisy target domains, consistently outperforming lightweight baselines and remaining competitive with substantially larger models."
+},
+{
+"arxiv_id": "2608.23850",
+"problem": false,
+"text": "In this work, we demonstrate that by re-distilling these multi-view models---their internal knowledge of 3D geometry---into a single-view estimator, we can obtain enhanced 3D consistent foundational features."
+},
+{
+"arxiv_id": "2409.19366",
+"problem": false,
+"text": "Brain tumor segmentation is often based on multiple magnetic resonance imaging (MRI)."
+},
+{
+"arxiv_id": "2605.17489",
+"problem": false,
+"text": "It ensures only reliable samples are processed to maintain system accuracy."
+},
+{
+"arxiv_id": "2307.03524",
+"problem": false,
+"text": "Here, we present a study with 12 participants playing 4 different minigames with either altered graphics or mechanics to make the game more difficult."
+},
+{
+"arxiv_id": "2510.13169",
+"problem": false,
+"text": "Equivariant Graph Neural Networks (GNNs) have demonstrated significant success across various applications."
+},
+{
+"arxiv_id": "2403.11054",
+"problem": false,
+"text": "Effectiveness of the proposed Shapley mutual insurance design is validated via case studies."
+},
+{
+"arxiv_id": "2411.06417",
+"problem": false,
+"text": "Radio Frequency Fingerprinting (RFF) techniques allow a receiver to authenticate a transmitter by analyzing the physical layer of the radio spectrum."
+},
+{
+"arxiv_id": "2406.08679",
+"problem": false,
+"text": "This work introduces an innovative program for training the next generation of software engineers within university settings, addressing the limitations of traditional software engineering courses."
+},
+{
+"arxiv_id": "2604.10442",
+"problem": false,
+"text": "To further ensure harmonious transitions across region boundaries, ReContraster integrates the hybrid denoising strategy during the diffusion process."
+},
+{
+"arxiv_id": "2407.19637",
+"problem": false,
+"text": "We analyze tradeoffs and overheads associated with data movement for PiC versus write overheads for PiM using STT-RAMs for various workloads."
+},
+{
+"arxiv_id": "2607.25312",
+"problem": false,
+"text": "To overcome these difficulties, Bayesian Deep Ensembles, i.e., warmstarting the sampling from several optimized solutions, have proven to be an effective strategy."
+},
+{
+"arxiv_id": "2407.16552",
+"problem": false,
+"text": "Preliminary qualitative experiments demonstrate that in a new Explainable Multimodal Emotion Recognition (EMER) task that exploits multi-modal and multi-faceted clues to predict emotions in an open-vocabulary (OV) manner, MicroEmo demonstrates its effectiveness compared with the latest methods."
+},
+{
+"arxiv_id": "2305.14094",
+"problem": false,
+"text": "To mitigate this problem, we propose energy-adaptive dynamic early exiting (EE) to enable efficient and accurate inference in an EH edge intelligence system."
+},
+{
+"arxiv_id": "2401.12244",
+"problem": true,
+"text": "However, these models are susceptible to implicit biases that arise from web-scale text-image training pairs and may inaccurately model aspects of images we care about."
+},
+{
+"arxiv_id": "2304.01975",
+"problem": true,
+"text": "The literature lacks mathematical models for key parameter estimates of TB transmission dynamics in Burundi."
+},
+{
+"arxiv_id": "2407.07630",
+"problem": false,
+"text": "Through an examination of current methodologies for data cleaning, pre-processing, bias detection and mitigation, we highlight the gaps in existing approaches and suggest directions for future research."
+},
+{
+"arxiv_id": "2606.04050",
+"problem": false,
+"text": "This flexibility is transformative: LiftQuant enables a 70B LLM to be compressed to 2.4 bits to precisely fit a 24GB GPU, where its performance significantly surpasses state-of-the-art 2-bit models fitted on the same device."
+},
+{
+"arxiv_id": "2603.01057",
+"problem": false,
+"text": "Finally, $M_{\\max}$ correlates strongly with $\\varepsilon_{\\max}$ and ensemble cross-correlations reveal a reproducible phase offset, consistent with an empirical association between high-curvature activity and dissipation bursts."
+},
+{
+"arxiv_id": "2310.12095",
+"problem": false,
+"text": "In this respect, deep autoencoders play a fundamental role, as they provide an extremely flexible tool for reducing the dimensionality of a given problem by leveraging on the nonlinear capabilities of neural networks."
+},
+{
+"arxiv_id": "2603.12228",
+"problem": false,
+"text": "We show that in small models such expert solutions occupy a negligible fraction of the volume of this distribution, making their discovery reliant on structured optimization methods such as gradient descent."
+},
+{
+"arxiv_id": "2311.00936",
+"problem": false,
+"text": "We additionally provide environmental data and species range maps for each location."
+},
+{
+"arxiv_id": "2404.16370",
+"problem": false,
+"text": "This method uses SVGD to collectively update particle states with gradient and neighborhood information, which provides efficient particle sampling."
+},
+{
+"arxiv_id": "2506.23506",
+"problem": false,
+"text": "To assess structural lung damage in CF imaging, CT scoring systems provide valuable quantitative insights for disease diagnosis and progression."
+},
+{
+"arxiv_id": "2301.13098",
+"problem": true,
+"text": "While the first question can often be addressed by image segmentation and motion tracking algorithms, our capability to model and to answer the second question is still limited."
+},
+{
+"arxiv_id": "2512.04528",
+"problem": false,
+"text": "Specifically, in a process of iterative 3D reconstruction and scanning, Auto3R can make efficient and accurate prediction of uncertainty distribution over potential scanning viewpoints, without knowing the ground truth geometry and appearance."
+},
+{
+"arxiv_id": "2508.11739",
+"problem": false,
+"text": "Qualitatively, for EvtPhys, model predictions align with ground truth."
+},
+{
+"arxiv_id": "2404.02761",
+"problem": false,
+"text": "We demonstrate that the AQuA score can be computed easily from pre-trained adapters and aligns well with annotations on other datasets that have not be seen during training."
+},
+{
+"arxiv_id": "2609.01410",
+"problem": false,
+"text": "Overall, this work establishes generative augmentation as a distributional perturbation process whose reliability can be quantified through Wasserstein-based measures and supported by finite-sample generalization guarantees."
+},
+{
+"arxiv_id": "2602.01728",
+"problem": false,
+"text": "Experiments on seven public EEG benchmarks across different tasks show that SREA consistently outperforms state-of-the-art methods and EEG foundation models."
+},
+{
+"arxiv_id": "2410.03654",
+"problem": true,
+"text": "Classical controllers are hard to generalize broadly while the learning-based methods have primarily focused on gentle terrains."
+},
+{
+"arxiv_id": "2307.11968",
+"problem": false,
+"text": "This includes improving the calculation of capture regions for bipedal locomotion to better consider how step constraints affect the ability to recover."
+},
+{
+"arxiv_id": "2410.22492",
+"problem": false,
+"text": "We introduce RealCQA-V2, a large-scale benchmark that reformulates chart question answering as Visual Premise Proving (VPP): a structured logical entailment task over chart-grounded visual predicates."
+},
+{
+"arxiv_id": "2604.12555",
+"problem": false,
+"text": "By leveraging the most recent disturbance data, we construct a set of distributions with similar statistical properties contained within a Wasserstein ball, thereby accounting for the worst-case impacts on constraint satisfaction."
+},
+{
+"arxiv_id": "2503.02556",
+"problem": false,
+"text": "Our characterization is model-independent, working under varying synchronicity, failures and message adversaries, as long as the model produces runs composed of global states of the system."
+},
+{
+"arxiv_id": "2610.01377",
+"problem": false,
+"text": "We also give an explore--then--exploit procedure tuned using $V_\\star$ and an adaptive algorithm that does not require its value."
+},
+{
+"arxiv_id": "2601.23148",
+"problem": false,
+"text": "In simulated multichannel ultrasound imaging across multiple Signal-to-Noise Ratios (SNRs), C-BC-LISTA requires substantially fewer parameters and smaller model size than other state-of-the-art (SOTA) methods while improving reconstruction accuracy."
+},
+{
+"arxiv_id": "2403.05962",
+"problem": false,
+"text": "Furthermore, we formulate our approaches for continuous and high-dimensional state and observation spaces, and provide experimental results for active multi-robot visual SLAM with real robots."
+},
+{
+"arxiv_id": "2510.06675",
+"problem": false,
+"text": "Extensive experiments on a real-world testbed demonstrate that REACH reduces average end-to-end latency by 7.9%, 10%, and 8% across three benchmark MSA applications, while effectively mitigating latency fluctuations and spikes."
+},
+{
+"arxiv_id": "2606.08039",
+"problem": false,
+"text": "MuJoCo-Drones-Gym supports an arbitrary number of Bitcraze Crazyflie 2.x nano-quadcopters and exposes a modular API for selecting (i)~the physics model (rigid-body MuJoCo, explicit Python dynamics, or any subset of ground effect, blade drag, and inter-drone downwash), (ii)~the action interface (per-motor RPMs, collective normalized thrust, velocity setpoints, or PID waypoint commands), and (iii)~the observation space (kinematic state vectors, RGB / depth / segmentation cameras, or neighbourhood adjacency information)."
+},
+{
+"arxiv_id": "2307.12804",
+"problem": true,
+"text": "Highly switch loss due to hard switching is an important constraint of forward topology to increase frequency."
+},
+{
+"arxiv_id": "2403.14198",
+"problem": false,
+"text": "Our code and models will be released on https://github.com/liguopeng0923/UCVGL."
+},
+{
+"arxiv_id": "2405.11238",
+"problem": false,
+"text": "Experiments conducted on seven diverse time series datasets clearly demonstrate SimAD's superior performance compared to state-of-the-art methods, achieving relative improvements of $\\textbf{19.85%}$ on F1, $\\textbf{4.44%}$ on Aff-F1, $\\textbf{77.79%}$ on NAff-F1, and $\\textbf{9.69%}$ on AUC on six multivariate datasets."
+},
+{
+"arxiv_id": "2602.06546",
+"problem": false,
+"text": "MTQE.en-he and our experimental results enable future research on this under-resourced language pair."
+},
+{
+"arxiv_id": "2403.02142",
+"problem": false,
+"text": "This note is a continuation of the author's previous work on \"Sharp bounds for the max-sliced Wasserstein distance.\" We use the same technique to obtain an upper bound for the expected max-sliced 2-Wasserstein distance between a compactly supported symmetric probability measure on a Euclidean space and its symmetrized empirical distribution."
+},
+{
+"arxiv_id": "2312.02944",
+"problem": false,
+"text": "A collection of demonstration videos with real drone flying experiments can be accessed at https://www.youtube.com/playlist?list=PLQGtPFK17zUYkwFT-fr0a8E49R8Uq712l ."
+},
+{
+"arxiv_id": "2402.11105",
+"problem": true,
+"text": "Despite significant improvements in the field of QECCs, a unified methodology for evaluating them on a consistent basis has remained elusive."
+},
+{
+"arxiv_id": "2404.17807",
+"problem": true,
+"text": "While large language models (LLMs) have revealed remarkable in-context learning (ICL) capability for general zero and few-shot learning, recent studies indicate that current LLMs still struggle with zero and few-shot RE."
+},
+{
+"arxiv_id": "2505.24553",
+"problem": false,
+"text": "By systematically visualizing character networks, CREFT streamlines narrative comprehension and accelerates script review -- offering substantial benefits to the entertainment, publishing, and educational sectors."
+},
+{
+"arxiv_id": "2407.12956",
+"problem": false,
+"text": "Specifically, jumpstart sampling allows one to skip many reverse time steps, significantly reducing the reconstruction time as well as the sampling variability."
+},
+{
+"arxiv_id": "2407.19668",
+"problem": false,
+"text": "We construct multiple high-level risk prediction tasks to enhance model's ability to cope with sparsity."
+},
+{
+"arxiv_id": "2602.09148",
+"problem": true,
+"text": "Although this enables ordering of two events, the probabilistic comparator is intransitive, making global ordering non-trivial."
+},
+{
+"arxiv_id": "2405.01492",
+"problem": false,
+"text": "Mission critical communication (MCC) involves the exchange of information and data among emergency services, including the police, fire brigade, and other first responders, particularly during emergencies, disasters, or critical incidents."
+},
+{
+"arxiv_id": "2410.15341",
+"problem": false,
+"text": "It is a common problem in robotics to specify the position of each joint of the robot so that the endpoint reaches a certain target in space."
+},
+{
+"arxiv_id": "2610.28563",
+"problem": false,
+"text": "The pairs show concordant, RMSE-only, FEDE-only, and mixed responses. \"loss of smell\" -> reported cases is accuracy-dominant, with mean log-RMSE gain 0.104 (about 9.9% equivalent RMSE reduction) and DPRS 100, whereas the reverse direction is FEDE-dominant (D_FEDE=0.048; DPRS=42). \"covid test\" -> positive rate is FEDE-dominant (D_FEDE=0.039; positive in 72% of windows; DPRS=98) despite negative RMSE gain, while \"lockdown\" -> stringency is the clearest concordant case (DPRS=78)."
+},
+{
+"arxiv_id": "2507.16815",
+"problem": false,
+"text": "ThinkAct trains a multimodal LLM to generate embodied reasoning plans guided by reinforcing action-aligned visual rewards based on goal completion and trajectory consistency."
+},
+{
+"arxiv_id": "2607.17913",
+"problem": true,
+"text": "Distributed Fine-Tuning (DFT) of large-scale Foundation Models (FMs) on resource-constrained edge devices is limited by local compute constraints and communication overhead."
+},
+{
+"arxiv_id": "2501.00216",
+"problem": true,
+"text": "Most existing solutions to these problems focus on algorithmic improvements that alter the FL algorithm but sacrificing the training performance."
+},
+{
+"arxiv_id": "2503.02597",
+"problem": false,
+"text": "Recent Multimodal Large Language Models (MLLMs) have demonstrated significant progress in perceiving and reasoning over multimodal inquiries, ushering in a new research era for foundation models."
+},
+{
+"arxiv_id": "2402.08343",
+"problem": false,
+"text": "The motivation behind this research is driven by the imperative need for SNCF RESEAU to optimally address and mitigate the challenges posed by electrical component obsolescence in railway infrastructure."
+},
+{
+"arxiv_id": "2510.20521",
+"problem": false,
+"text": "Overall, this study reveals the strengths, limitations, and practical trade-offs of LLMs in statement-level fault localization, providing empirical evidence for model selection and application in software engineering practice."
+},
+{
+"arxiv_id": "2408.13866",
+"problem": false,
+"text": "This paper presents a reproducible laboratory experiment that demonstrates various \\dt concepts."
+},
+{
+"arxiv_id": "2309.12818",
+"problem": false,
+"text": "Designing automated market makers (AMMs) is crucial for decentralized token exchanges in cryptoeconomic systems."
+},
+{
+"arxiv_id": "2607.21814",
+"problem": false,
+"text": "We find that the One-Versus-Rest model produces the lowest misclassification error of 0.0572 and the lowest median log-rank test of 0.380 statistic measuring the similarity between its Kaplan-Meier curves and the discovery set's true Kaplan-Meier curves."
+},
+{
+"arxiv_id": "2505.11854",
+"problem": false,
+"text": "Our analysis reveals that human performance does not mirror model failure distributions."
+},
+{
+"arxiv_id": "2302.10499",
+"problem": false,
+"text": "Unlike the taskspecific methods, the tests generated by NLPLego have derivation relations and different degrees of variation, which makes constructing appropriate metamorphic relations easier."
+},
+{
+"arxiv_id": "2306.13797",
+"problem": false,
+"text": "We analyse Twitter sentiments from the beginning of the COVID-19 pandemic and study the public behaviour during the planning, development and deployment of vaccines expressed in tweets worldwide using a sentiment analysis framework via deep learning models."
+},
+{
+"arxiv_id": "2509.04490",
+"problem": false,
+"text": "Data was collected from 32 participants, consisting of continuous subjective comfort ratings, motion, webcam footage for facial expression, skin conductance, heart rate, and eye tracking."
+},
+{
+"arxiv_id": "2411.07378",
+"problem": false,
+"text": "The continued increase in publicly available regulatory data requires scalable methods for analysis."
+},
+{
+"arxiv_id": "2511.20399",
+"problem": true,
+"text": "We evaluate eight frontier LLMs from major providers under zero-shot and few-shot chain-of-thought prompting, revealing consistent weaknesses in metaphorical and culturally specific reasoning."
+},
+{
+"arxiv_id": "2601.14272",
+"problem": false,
+"text": "The integration of cryptocurrencies into institutional portfolios necessitates the adoption of robust risk modeling frameworks."
+},
+{
+"arxiv_id": "2509.03058",
+"problem": false,
+"text": "Extensive experiments across architectures demonstrate EverTracer's state-of-the-art effectiveness, stealthness, and resilience, establishing it as a practical solution for securing LLM intellectual property."
+},
+{
+"arxiv_id": "2601.14865",
+"problem": false,
+"text": "Explanations are essential in software engineering (SE) and requirements communication, helping stakeholders clarify ambiguities, justify design choices, and build shared understanding."
+},
+{
+"arxiv_id": "2512.14166",
+"problem": false,
+"text": "The evolution of Large Language Models (LLMs) into Agentic AI has established the Model Context Protocol (MCP) as the standard for connecting reasoning engines with external tools."
+},
+{
+"arxiv_id": "2602.16530",
+"problem": false,
+"text": "For function approximation, we systematically compare FEKAN against a broad family of KAN variants, FastKAN, WavKAN, ReLUKAN, HRKAN, ChebyshevKAN, RBFKAN, and the original SplineKAN."
+},
+{
+"arxiv_id": "2511.09864",
+"problem": false,
+"text": "By averaging the rewards of the top-uncertain samples over a short training window, our method produces a stable and discriminative signal without additional forward passes or significant computation overhead."
+},
+{
+"arxiv_id": "2609.22641",
+"problem": false,
+"text": "We formulate consistency as routing evidence from committed multi-agent history and concurrently generated peer views to the tokens being generated."
+},
+{
+"arxiv_id": "2311.14156",
+"problem": false,
+"text": "This tokenization technique alleviates the drawback of the long sequential sampling procedure which is inherent to autoregressive methods without sacrificing expressivity."
+},
+{
+"arxiv_id": "2408.05052",
+"problem": false,
+"text": "Compared to the baseline U-Net and its variants (i.e) the Attention U-Net and the U-Net++, the models that learn integrated edges along with the optic disc and cup regions performed well in both validation and testing datasets."
+},
+{
+"arxiv_id": "2305.14915",
+"problem": false,
+"text": "The main analytical result is the existence of weak solutions in two and three space dimensions in the case of additional stress diffusion."
+},
+{
+"arxiv_id": "2511.13242",
+"problem": true,
+"text": "While recent studies leverage general-purpose multimodal large language models (MLLMs) to achieve remarkable results in detection, they encounter two critical limitations: (1) Insufficient reasoning, where general-purpose MLLMs often follow the uniform reasoning paradigm but generate inaccurate explanations and judgments, due to the lack of the task-specific knowledge of multimodal misinformation detection."
+}
+]
+}
