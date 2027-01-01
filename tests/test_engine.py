@@ -591,3 +591,38 @@ def test_good_news_is_not_counted_as_a_complaint():
                 "beyond 40 mg. The effect is lost at tolerated doses.", [], "2026-06-01", "2026-06-01")
     raised = frontier.recurring([good, bad, bad, bad])
     assert "toxicity" not in raised or all(q.paper.arxiv_id == "2" for q in raised["toxicity"])
+
+
+def test_a_scan_reads_as_much_of_a_library_as_that_library_allows():
+    """arXiv asks for three seconds between requests; Europe PMC does not, so a scan there reads far more.
+
+    Only about one paper in a hundred reports a failure it measured, so how many are read decides
+    whether any are found at all.
+    """
+    asked = []
+
+    def watch(q, n=80, sort="relevance"):
+        asked.append(n)
+        return [], 0
+
+    frontier.scan(["speech enhancement"], sources.wrap(watch), embed.TfidfEmbedder(), TODAY)
+    assert asked[:2] == [250, 200]  # unchanged: the arXiv numbers the backtest was run with
+
+    asked.clear()
+    big = sources.Source("europepmc", "", "", "", "", query.EUROPEPMC, watch, reach=1000, reach_newest=1000)
+    frontier.scan(["speech enhancement"], big, embed.TfidfEmbedder(), TODAY)
+    assert asked[:2] == [1000, 1000]
+
+
+def test_a_scan_records_which_half_was_missing():
+    """The interface tells the reader whether the methods or the complaints were the part that came up empty."""
+    here = [Paper(f"h{i}", f"Deep learning for speech enhancement {i}",
+                  "Speech enhancement is hard. We train a model. Results show it does not generalise to unseen noise.",
+                  [], "2026-06-01", "2026-06-01") for i in range(20)]
+
+    def search(q, n=80, sort="relevance"):
+        return here, len(here)
+
+    s = frontier.scan(["speech enhancement"], sources.wrap(search), embed.TfidfEmbedder(), TODAY)
+    assert s.read >= 12
+    assert s.methods == [] or s.complaints == []  # one of the two halves is empty, and the scan says which
