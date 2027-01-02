@@ -31,6 +31,17 @@ class Paper:
     def year(self) -> int:
         return int(self.published[:4]) if self.published[:4].isdigit() else 0
 
+    def asof(self, today: str) -> str:
+        """The publication date, or "" when the paper claims one that has not arrived.
+
+        Journals give Europe PMC the issue date, which can sit months ahead of the day the paper
+        appeared: a chapter indexed last October can carry next August. Such a date is no evidence
+        of how new the work is, and taken at face value it would head every newest-first list, be
+        reported as the newest paper read, and count as a follow-up to work it never saw. Empty
+        sorts before every real date, so such a paper is read but never counted as the recent one.
+        """
+        return "" if self.published > today else self.published
+
     def to_dict(self) -> dict:
         return asdict(self)
 

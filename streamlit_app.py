@@ -182,7 +182,8 @@ if S.origin:
     parts.append(t("这是示例，论文截至 2026 年 10 月；“方向”一栏仍会实时查询。", "An example with papers up to October 2026; Directions still queries live.")
                  if S.origin == "example" else t(f"项目保存于 {S.origin}。", f"Project saved {S.origin}."))
 if S.searched:
-    newest = max(p.published for p in result.pool)
+    day = S.searched.date().isoformat()
+    newest = max((p.asof(day) for p in result.pool), default="") or max(p.published for p in result.pool)
     parts.append(t(f"检索于 {clock(S.searched)}，最新一篇 {newest}。", f"Searched {clock(S.searched)}; newest paper {newest}."))
 if result.embedder == "TF-IDF":
     parts.append(t("语义模型没能加载，这次按词语重合排序，结果会粗糙一些。", "The semantic model did not load, so papers are ranked by shared words, which is rougher."))

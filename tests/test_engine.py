@@ -669,3 +669,24 @@ def test_a_failure_found_outside_the_embedded_window_is_still_reported():
 
     s = frontier.scan(["speech enhancement"], sources.wrap(search), embed.TfidfEmbedder(), TODAY)
     assert [f.found.paper.arxiv_id for f in s.failures] == ["old"]
+
+
+def test_a_journal_issue_dated_ahead_of_today_is_not_treated_as_the_newest_work():
+    """Europe PMC carries the issue date, which can sit months ahead. Such a paper must not head the
+    newest-first list, be reported as the newest read, or count as a follow-up to work it never saw."""
+    here, outside = world()
+    ahead = _at(95, "2027-08-02", "A chapter on speech enhancement",
+                "We review speech enhancement with diffusion models. However, diffusion models for speech enhancement suffer from "
+                "high computational cost because sampling needs many steps in every setting we surveyed.")
+    s = frontier.scan(["speech enhancement"], _search(here + [ahead], outside, []), embed.TfidfEmbedder(), TODAY)
+    assert s.newest == "2026-10-02"  # not 2027-08-02
+    assert all(f.followed is None or f.followed.arxiv_id != ahead.arxiv_id for f in s.failures)
+
+
+def test_papers_published_today_are_still_the_newest():
+    here, outside = world()
+    today = _at(96, str(TODAY), "Speech enhancement today",
+                "We study speech enhancement with diffusion models. However, diffusion models for speech enhancement suffer from high "
+                "computational cost because sampling needs many steps in this new setting.")
+    s = frontier.scan(["speech enhancement"], _search(here + [today], outside, []), embed.TfidfEmbedder(), TODAY)
+    assert s.newest == str(TODAY)

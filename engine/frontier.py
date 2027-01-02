@@ -278,7 +278,7 @@ def _mask(text: str, problem: Concept) -> str:
 
 
 def _failures(papers: Sequence[Paper], later: Sequence[Paper], vectors: np.ndarray, embed: Callable, problem: Concept,
-              limit: int = 4) -> List[Failure]:
+              today: str, limit: int = 4) -> List[Failure]:
     """Failures that papers measured themselves, newest first, each with the closest paper that came after it.
 
     Quotes are looked for across every paper read; the follow-up is looked for among `later`, whose `vectors`
@@ -288,7 +288,7 @@ def _failures(papers: Sequence[Paper], later: Sequence[Paper], vectors: np.ndarr
     reported after the authors have said what they did are kept.
     """
     quotes = []
-    for p in sorted(papers, key=lambda p: p.published, reverse=True):
+    for p in sorted(papers, key=lambda p: p.asof(today), reverse=True):
         if not mentions(p.title, problem) and sum(mentions(x, problem) for x in split_sentences(p.abstract)) < 2:
             continue  # names the problem in passing
         started = False
@@ -303,7 +303,7 @@ def _failures(papers: Sequence[Paper], later: Sequence[Paper], vectors: np.ndarr
         return []
     out = []
     for q, v in zip(quotes, embed([_mask(q.text, problem) for q in quotes])):
-        after = [(float(vectors[i] @ v), p) for i, p in enumerate(later) if p.published > q.paper.published]
+        after = [(float(vectors[i] @ v), p) for i, p in enumerate(later) if p.asof(today) > q.paper.asof(today)]
         best = max(after, key=lambda t: t[0], default=(0.0, None))
         out.append(Failure(q, best[1] if best[0] >= FOLLOWED_UP else None, len(after)))
     return out
@@ -325,7 +325,7 @@ def untried(about: Sequence[Paper], outside: Dict[str, List[Paper]], used: Seque
     return [(kind, shared, m) for _, kind, shared, m in sorted(found.values(), key=lambda f: -f[0])]
 
 
-def refute(method: str, here: Sequence[Paper], elsewhere: Sequence[Paper], kind: str, limit: int = 2) -> Against:
+def refute(method: str, here: Sequence[Paper], elsewhere: Sequence[Paper], kind: str, today: str = "9999-12-31", limit: int = 2) -> Against:
     """Look for the method failing, first where it was already tried on this problem, then on this complaint elsewhere.
 
     Costs no extra request: both sets were already fetched. An empty result is not evidence that the idea is sound.
@@ -334,7 +334,7 @@ def refute(method: str, here: Sequence[Paper], elsewhere: Sequence[Paper], kind:
 
     def bad(papers: Sequence[Paper], need_complaint: bool) -> List[Quote]:
         out = []
-        for p in sorted(papers, key=lambda p: p.published, reverse=True):
+        for p in sorted(papers, key=lambda p: p.asof(today), reverse=True):
             for x in _sentences(p):
                 if (mentions(x, [method], window=2) and "problem" in tag(x) and not _GOOD_NEWS.search(x)
                         and (pattern.search(x) or not need_complaint)):
@@ -423,14 +423,14 @@ def scan(problem: Concept, search: Search, embed: Callable, today: date, limit: 
     pool = list({p.arxiv_id: p for p in relevant + newest}.values())
     about = [p for p in pool if mentions(_text(p), problem)]
     recent = [p for p in about if p.published >= str(today - timedelta(days=RECENT_DAYS))]
-    last = max((p.published for p in about), default="")
+    last = max((p.asof(str(today)) for p in about), default="") or max((p.published for p in about), default="")
     out = Scan(problem[0], [], [], [], [], len(about), len(recent), 0, total, last, partial=missed)
     if len(recent) < 12:
         return out
     # Embedding every abstract is what costs on a small host, so only the newest WORK papers are embedded.
     # Looking for the failure sentences themselves is cheaper, and runs over everything that was read.
-    work = sorted(recent, key=lambda p: p.published, reverse=True)[:WORK]
-    out.failures = _failures(recent, work, embed([_text(p) for p in work]), embed, problem)
+    work = sorted(recent, key=lambda p: p.asof(str(today)), reverse=True)[:WORK]
+    out.failures = _failures(recent, work, embed([_text(p) for p in work]), embed, problem, str(today))
     used, raised = established(about, problem, which=src.key), recurring(recent)
     out.methods = [u.name for u in used]
     out.complaints = [(k, len({q.paper.arxiv_id for q in v})) for k, v in raised.items()]
@@ -464,6 +464,6 @@ def _pairings(out: Scan, about: Sequence[Paper], used: Sequence[Method], raised:
                  if not mentions(_text(q.paper), [m.name], window=0)][:60]  # let someone who has not tried it speak
         wanted, offer = _pair_quotes(wants, m, kind, embed, problem)
         out.directions.append(Direction(m.name, kind, wanted, offer, shared, len(m.docs), len(outside[kind]), both, papers[:both],
-                                        now, before, refute(m.name, papers[:both], m.docs, kind)))
+                                        now, before, refute(m.name, papers[:both], m.docs, kind, str(today))))
         if len(out.directions) == limit:
             break
